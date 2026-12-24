@@ -189,3 +189,4 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 .ouvir{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex:none}.rel .ouvir svg,.mesa .dupla .rel .ouvir svg{width:1.8rem;height:1.8rem}.mesa .hino b{font-size:1.9rem;margin-top:.7rem}.mesa .hino small{font-size:1.05rem;margin-bottom:.3rem}
 .cred{font-size:.95rem!important;opacity:.75}
 .mesa .dupla .hino q{font-size:.83em;line-height:1.2}.mesa .dupla .hino b{font-size:1.75rem;margin-top:.5rem}.mesa .dupla .comhino .ops{height:23.5rem}
+.ouvir{min-width:8.6rem;justify-content:center}.ouvir .quad,.ouvir.tocando .nota{display:none}.ouvir.tocando .quad{display:inline}.ouvir.tocando{background:var(--sol)}

@@ -192,6 +192,7 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 .ouvir{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex:none}.rel .ouvir svg,.mesa .dupla .rel .ouvir svg{width:1.8rem;height:1.8rem}.mesa .hino b{font-size:1.9rem;margin-top:.7rem}.mesa .hino small{font-size:1.05rem;margin-bottom:.3rem}
 .cred{font-size:.95rem!important;opacity:.75}
 .mesa .dupla .hino q{font-size:.83em;line-height:1.2}.mesa .dupla .hino b{font-size:1.75rem;margin-top:.5rem}.mesa .dupla .comhino .ops{height:23.5rem}
+.ouvir{min-width:8.6rem;justify-content:center}.ouvir .quad,.ouvir.tocando .nota{display:none}.ouvir.tocando .quad{display:inline}.ouvir.tocando{background:var(--sol)}
 </style></head>
 <body>
 <section id="inicio" class="tela">
@@ -10073,15 +10074,15 @@ function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push
  return{venceu,async seguir(){tirarGanho();Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
 
 /* toca o trecho do hino com um som de metais sintetizado; contexto próprio para poder pausar junto com o jogo */
-const Hino=(()=>{let A=null,saida,vivo=null;
+const Hino=(()=>{let A=null,saida,vivo=null;const avisar=()=>document.querySelectorAll('.ouvir').forEach(b=>{b.classList.toggle('tocando',!!vivo);b.lastChild.textContent=vivo?'Parar':'Ouvir'});
  function init(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;A=new C();const c=A.createDynamicsCompressor(),v=A.createConvolver(),w=A.createGain(),n=A.sampleRate*1.6|0,b=A.createBuffer(2,n,A.sampleRate);saida=A.createGain();saida.gain.value=.6;
   for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}v.buffer=b;w.gain.value=.2;saida.connect(c);saida.connect(v);v.connect(w);w.connect(c);c.connect(A.destination);return true}
  function nota(g,t,n,q,f){const h=440*Math.pow(2,(n-69)/12),e=A.createGain(),p=A.createBiquadFilter(),k=.13*Math.pow(f/7.800,1.400),z=t+Math.max(.06,q);p.type='lowpass';p.Q.value=.6;p.frequency.setValueAtTime(h*1.500,t);p.frequency.linearRampToValueAtTime(Math.min(h*5,7000),t+.06);p.frequency.linearRampToValueAtTime(h*3,z+.02);
   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(k,t+.03);e.gain.linearRampToValueAtTime(k*.7,z);e.gain.linearRampToValueAtTime(0,z+.14);[['sawtooth',-5],['sawtooth',6],['triangle',0]].forEach(([y,d])=>{const o=A.createOscillator();o.type=y;o.frequency.value=h;o.detune.value=d;o.connect(p);o.start(t);o.stop(z+.2)});p.connect(e);e.connect(g)}
- function parar(){if(!vivo)return;const g=vivo.g;clearInterval(vivo.t);vivo=null;try{g.gain.cancelScheduledValues(A.currentTime);g.gain.setTargetAtTime(0,A.currentTime,.05)}catch(e){}setTimeout(()=>g.disconnect(),500)}
+ function parar(){if(!vivo)return;const g=vivo.g;clearInterval(vivo.t);vivo=null;avisar();try{g.gain.cancelScheduledValues(A.currentTime);g.gain.setTargetAtTime(0,A.currentTime,.05)}catch(e){}setTimeout(()=>g.disconnect(),500)}
  function tocar(h){parar();try{if(!A&&!init())return;A.resume();const g=A.createGain(),z=A.currentTime+.12,n=h.n;let i=0;g.connect(saida);
   // agenda as notas aos poucos, para não pesar em tablets simples
-  const f=()=>{while(i<n.length&&z+n[i]/100<A.currentTime+.6){nota(g,Math.max(A.currentTime,z+n[i]/100),n[i+1],n[i+2]/100,n[i+3]);i+=4}if(i>=n.length&&vivo)clearInterval(vivo.t)};vivo={g,t:setInterval(f,120)};f()}catch(e){}}
+  const f=()=>{while(i<n.length&&z+n[i]/100<A.currentTime+.6){nota(g,Math.max(A.currentTime,z+n[i]/100),n[i+1],n[i+2]/100,n[i+3]);i+=4}if(vivo&&vivo.g===g&&A.currentTime>z+h.d)parar()};vivo={g,t:setInterval(f,120)};f();avisar()}catch(e){}}
  return{tocar,parar,pausar(p){if(A)p?A.suspend():A.resume()},ativo:()=>!!vivo}})();
 
 /* pergunta: até 5 tentativas alternadas, valendo 5, 4, 3, 2 e 1 */
@@ -10096,7 +10097,7 @@ function desafioHino(v,minha){let l=Object.keys(HINOS).filter(k=>!S.hinos.includ
  const e=embaralha(perto.slice(0,10)).slice(0,2);for(const o of embaralha(Object.keys(HINOS)))if(e.length<4&&o!==k&&!e.includes(o)&&!fora.includes(o))e.push(o);
  orientar(v);quiz({k,v,minha,cat:8,cor:'#0B7C93',enun:`<div class="hino"><small>${k==='ES'?'Sobre a letra':'Trecho da letra, em português'}</small><q>${h.l.map(esq).join('<br>')}</q><b>De que país é este hino?</b></div>`,f:h.l.join('').length>85?1.9:2.2,certa:PAISES[k].n,erradas:e.map(o=>PAISES[o].n),hino:h,sub:fim=>fim?`Hino: ${PAISES[k].n}`:'Desafio do hino',band:fim=>fim})}
 function quiz(P){const{k,v,minha}=P,ops=embaralha([P.certa,...P.erradas].map((x,i)=>({x,c:i===0})));let tent=0,quem=v,trava=true,rel=null,fim=false;Som.baixar(true);
- const lado=n=>`<div class="perg l${n}${P.hino?' comhino':''}" style="--t:${P.cor}"><div class="esq"><div class="quem"></div><div class="enun" style="--f:${P.f}">${P.enun}</div><div class="rel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="38" fill="none" stroke="#DCE6EC" stroke-width="10"/><circle class="arco" cx="50" cy="50" r="38" fill="none" stroke-width="10" stroke-dasharray="238.760" transform="rotate(-90 50 50)"/><text class="seg" x="50" y="61" text-anchor="middle" font-family="Lilita" font-size="31" fill="#17324D"></text></svg><div class="msg" role="status"></div>${P.hino?'<button class="bt branco ouvir"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.200" fill="currentColor"/><circle cx="18" cy="16" r="3.200" fill="currentColor"/></svg>Ouvir</button>':''}</div></div><div class="ops">${ops.map((o,i)=>`<button class="op" data-n="${i}" style="animation-delay:${i*.06}s"><span class="l">${LETRAS[i]}</span><span>${esq(o.x)}</span></button>`).join('')}</div></div>`;
+ const lado=n=>`<div class="perg l${n}${P.hino?' comhino':''}" style="--t:${P.cor}"><div class="esq"><div class="quem"></div><div class="enun" style="--f:${P.f}">${P.enun}</div><div class="rel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="38" fill="none" stroke="#DCE6EC" stroke-width="10"/><circle class="arco" cx="50" cy="50" r="38" fill="none" stroke-width="10" stroke-dasharray="238.760" transform="rotate(-90 50 50)"/><text class="seg" x="50" y="61" text-anchor="middle" font-family="Lilita" font-size="31" fill="#17324D"></text></svg><div class="msg" role="status"></div>${P.hino?'<button class="bt branco ouvir"><svg viewBox="0 0 24 24"><g class="nota"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.200" fill="currentColor"/><circle cx="18" cy="16" r="3.200" fill="currentColor"/></g><rect class="quad" x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/></svg><span>Ouvir</span></button>':''}</div></div><div class="ops">${ops.map((o,i)=>`<button class="op" data-n="${i}" style="animation-delay:${i*.06}s"><span class="l">${LETRAS[i]}</span><span>${esq(o.x)}</span></button>`).join('')}</div></div>`;
  modal(`<div class="dupla">${lado(0)}${lado(1)}</div>`);
  const L=[...document.querySelectorAll('.dupla .perg')],cada=(s,f)=>L.forEach((l,i)=>l.querySelectorAll(s).forEach(e=>f(e,i))),bts=n=>L.map(l=>l.querySelectorAll('.op')[n]);let cara0,txt=['',''];
  const daVez=i=>mesa?i===quem:i===0;
@@ -10104,12 +10105,13 @@ function quiz(P){const{k,v,minha}=P,ops=embaralha([P.certa,...P.erradas].map((x,
  const dizer=(a,b)=>{txt=[a,b==null?a:b];cada('.msg',(e,i)=>e.innerHTML=txt[daVez(i)?0:1])};
  const tempo=(s,p)=>{cada('.seg',e=>e.textContent=s);cada('.arco',e=>{e.setAttribute('stroke',corTempo(s));e.setAttribute('stroke-dashoffset',238.76*(1-p))})};
  aoVirarMesa=()=>cab(cara0);
- if(P.hino)cada('.ouvir',(b,i)=>b.onclick=()=>{if(!trava&&daVez(i)&&cron&&!cron.pausado&&rel&&!rel.ouvindo)Hino.tocar(P.hino)});
+ if(P.hino)cada('.ouvir',(b,i)=>b.onclick=()=>{if(trava||!daVez(i)||!cron||cron.pausado)return;if(!Hino.ativo()){Hino.tocar(P.hino);return}Hino.parar();if(rel.ouvindo){rel.parar();comecar()}}); // parar na primeira escuta já inicia a contagem
  cada('.ops',(o,i)=>o.onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled&&!trava&&daVez(i)&&cron&&!cron.pausado)responder(+b.dataset.n)});
  function tentar(){if(minha!==sessao)return;if(tent&&emPausa()){setTimeout(tentar,300);return}quem=tent%2?1-v:v;orientar(quem);cab();const vale=`Valendo ${pontos(VALOR[tent])}`;dizer(vale+(tent?'':'<br>Toque na resposta certa'),`Vez de ${nm(quem)}<br>${vale}`);
   tempo(TEMPO,1);if(tent)mostrarVez(quem,vale,minha,valer);else valer()}
  function valer(){trava=false;if(P.hino&&!tent){dizer('Ouça o hino!<br>Já pode responder',`${nm(quem)} está ouvindo<br>Valendo ${pontos(VALOR[0])}`);Hino.tocar(P.hino);cada('.seg',e=>e.textContent='♪');
-   rel=relogio(minha,()=>{},()=>{dizer(`Valendo ${pontos(VALOR[0])}<br>Toque na resposta certa`,`Vez de ${nm(quem)}<br>Valendo ${pontos(VALOR[0])}`);correr()},P.hino.d,true);rel.ouvindo=true;return}correr()}
+   rel=relogio(minha,()=>{},comecar,P.hino.d,true);rel.ouvindo=true;return}correr()}
+ function comecar(){dizer(`Valendo ${pontos(VALOR[0])}<br>Toque na resposta certa`,`Vez de ${nm(quem)}<br>Valendo ${pontos(VALOR[0])}`);correr()}
  function correr(){rel=relogio(minha,(s,p)=>{tempo(s,p);cada('.rel',e=>e.classList.toggle('fim',s<=4&&s>0))},()=>responder(-1))}
  function responder(n){if(trava)return;trava=true;rel.parar();Hino.parar();cada('.rel',e=>e.classList.remove('fim'));const ok=n>=0&&ops[n].c,st=S.p[quem].st[P.cat];st[1]++;cada('.op',b=>b.style.animation='none');
   if(ok){st[0]++;acabar(quem);return}
