@@ -1,5 +1,5 @@
 'use strict';
-const TEMPO=30,VALOR=[5,4,3,2,1],METAS=[30,100,10], // mínimo, máximo e passo da meta de pontos
+const TEMPO=15,VALOR=[5,4,3,2,1],METAS=[30,100,10], // mínimo, máximo e passo da meta de pontos
  $=s=>document.querySelector(s);
 const TEMAS=[
  {n:'Pontos Turísticos',c:'#E8466A',i:'<path d="M12 2l9 5v2H3V7zM5 11h3v7H5zM10.500 11h3v7h-3zM16 11h3v7h-3zM3 19.500h18V22H3z"/>'},
@@ -14,7 +14,7 @@ const espera=ms=>new Promise(r=>setTimeout(r,ms)),sorteia=n=>Math.floor(Math.ran
 function embaralha(a){for(let i=a.length-1;i>0;i--){const j=sorteia(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let S=null,sessao=0,usadas=guarda.ler('gm_usadas')||{},cron=null,tela='inicio';
 const av=(i,cara)=>avatarSvg(S.p[i].av,'rgba(255,255,255,.35)',cara),nm=i=>esq(S.p[i].nome);
-const urlB=k=>window.FLAGS?FLAGS[k]:`flags/${k}.${PAISES[k]?'svg':'webp'}`,bandeira=k=>`style="background-image:url(${urlB(k)})"`;
+const urlB=k=>window.FLAGS?FLAGS[k]:`flags/${k}.webp`,bandeira=k=>`style="background-image:url(${urlB(k)})"`;
 const pontos=n=>n+(n===1?' ponto':' pontos');
 const icone=(t,extra)=>`<svg viewBox="0 0 24 24" fill="#fff" ${extra||''}>${TEMAS[t].i}</svg>`;
 
@@ -93,10 +93,12 @@ function candidato(k){if(!resolvePais)return;if(!S.repetir&&S.jogados[k]){Som.er
  $('#mapaBox').appendChild(d);$('#cNao').onclick=()=>{Som.toque();fecharConf();Mapa.destacar(null)};$('#cSim').onclick=()=>{Som.tema();if(resolvePais)resolvePais(k)}}
 let toque=null; // recebe o toque no mapa durante o desafio
 Mapa.tocar(k=>toque?toque(k):candidato(k));
-$('#bLista').onclick=()=>{if(!resolvePais){aviso('Espere a hora de escolher o país');return}Som.toque();
- modal(`<div class="cx lista"><div class="cabl"><h2>Lista de países</h2><button class="bt branco" id="fLista">Voltar ao mapa</button></div><div class="cont">${Object.keys(CONT).map(c=>`<div style="--k:${CONT[c].c}"><h3>${CONT[c].n}</h3>${Object.keys(PAISES).filter(k=>PAISES[k].o===c).sort((a,b)=>PAISES[a].n.localeCompare(PAISES[b].n,'pt')).map(k=>`<button data-k="${k}" ${!S.repetir&&S.jogados[k]?'disabled':''}><span class="band" ${bandeira(k)}></span>${PAISES[k].n}</button>`).join('')}</div>`).join('')}</div></div>`);
- $('#fLista').onclick=()=>{Som.toque();modal('')};
- $('.cont').onclick=e=>{const b=e.target.closest('button');if(!b)return;modal('');candidato(b.dataset.k);Mapa.irPais(b.dataset.k,700)}};
+let abaLista='AM';
+function listaPaises(){const ks=Object.keys(PAISES).filter(k=>PAISES[k].o===abaLista).sort((a,b)=>PAISES[a].n.localeCompare(PAISES[b].n,'pt'));
+ modal(`<div class="cx lista"><div class="cabl"><h2>Lista de países</h2><button class="bt branco" id="fLista">Voltar ao mapa</button></div><div class="abal">${Object.keys(CONT).map(c=>`<button data-aba="${c}" class="${c===abaLista?'on':''}" style="--k:${CONT[c].c}">${CONT[c].n}</button>`).join('')}</div><div class="cont" style="grid-template-rows:repeat(${Math.max(6,Math.ceil(ks.length/5))},auto)">${ks.map(k=>`<button data-k="${k}" ${!S.repetir&&S.jogados[k]?'disabled':''}><span class="band" ${bandeira(k)}></span>${PAISES[k].n}</button>`).join('')}</div></div>`);
+ $('#fLista').onclick=()=>{Som.toque();modal('')};$('.abal').onclick=e=>{const b=e.target.closest('button');if(b){Som.toque();abaLista=b.dataset.aba;listaPaises()}};
+ $('.cont').onclick=e=>{const b=e.target.closest('button');if(!b)return;modal('');candidato(b.dataset.k);Mapa.irPais(b.dataset.k,700)}}
+$('#bLista').onclick=()=>{if(!resolvePais){aviso('Espere a hora de escolher o país');return}Som.toque();listaPaises()};
 
 /* roleta de temas */
 async function sortearTema(k,v,minha){orientar(v);$('#faixa').innerHTML=`Destino: ${PAISES[k].n}!`;Mapa.destacar(k);Som.voo();await Mapa.irPais(k,1100);if(minha!==sessao)return;await espera(250);if(minha!==sessao)return;
@@ -108,10 +110,10 @@ async function sortearTema(k,v,minha){orientar(v);$('#faixa').innerHTML=`Destino
  $('.res').innerHTML=`<span style="background:${TEMAS[t].c};color:#fff;border-radius:1rem;padding:.7rem 1.200rem;display:flex;gap:.7rem;align-items:center">${icone(t,'width="2rem" height="2rem" style="width:2rem;height:2rem"')}${TEMAS[t].n}</span>`;
  await espera(1500);return t}
 
-/* cronômetro de 30 segundos por tentativa; pausa com o menu aberto */
+/* cronômetro por tentativa; pausa com o menu aberto */
 function relogio(minha,aoMudar,aoFim){const c={pausado:!$('#menu').hidden,ativo:true,parar(){c.ativo=false;if(cron===c)cron=null}};cron=c;let resta=TEMPO,seg=TEMPO,ult=performance.now();aoMudar(TEMPO,1);
- const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0)Som.segundo(s<=10)}aoMudar(s,Math.max(0,resta)/TEMPO);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
-const corTempo=s=>s<=5?'#E0344B':s<=10?'#F08A00':'#1FA65A';
+ const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0)Som.segundo(s<=5)}aoMudar(s,Math.max(0,resta)/TEMPO);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
+const corTempo=s=>s<=4?'#E0344B':s<=8?'#F08A00':'#1FA65A';
 
 /* fecha a rodada: soma os pontos, salva e devolve a função do botão Continuar */
 function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push([k,pts]);Som.certo();festa.soltar(70)}else Som.errado();
@@ -125,7 +127,7 @@ function perguntar(k,t,v,minha){const q=sacar(k,t),ops=embaralha(q.slice(1,6).ma
  const arco=$('#arco'),sg=$('#seg'),bts=[...document.querySelectorAll('.op')],cab=cara=>{$('.quem').innerHTML=`${av(quem,cara)}<div><b>${nm(quem)} responde</b>${TEMAS[t].n}, ${PAISES[k].n}. Nível ${q[6]?'fácil':'médio ou difícil'}</div><div class="band" ${bandeira(k)}></div>`};
  $('.ops').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled&&!trava&&cron&&!cron.pausado)responder(+b.dataset.n)};
  function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;orientar(quem);cab();trava=false;$('.msg').innerHTML=`Valendo ${pontos(VALOR[tent])}`+(tent?'':'<br>Toque na resposta certa');
-  rel=relogio(minha,(s,p)=>{sg.textContent=s;arco.setAttribute('stroke',corTempo(s));arco.setAttribute('stroke-dashoffset',238.76*(1-p));$('.rel').classList.toggle('fim',s<=5&&s>0)},()=>responder(-1))}
+  rel=relogio(minha,(s,p)=>{sg.textContent=s;arco.setAttribute('stroke',corTempo(s));arco.setAttribute('stroke-dashoffset',238.76*(1-p));$('.rel').classList.toggle('fim',s<=4&&s>0)},()=>responder(-1))}
  function responder(n){if(trava)return;trava=true;rel.parar();$('.rel').classList.remove('fim');const ok=n>=0&&ops[n].c,st=S.p[quem].st[t];st[1]++;bts.forEach(b=>b.style.animation='none');
   if(ok){st[0]++;acabar(quem);return}
   if(n>=0){bts[n].disabled=true;bts[n].classList.add('ma')}cab(5);tent++;
@@ -138,32 +140,32 @@ function perguntar(k,t,v,minha){const q=sacar(k,t),ops=embaralha(q.slice(1,6).ma
 
 /* desafio do mapa: achar um país sorteado no mapa sem nomes, 5 chances alternadas */
 async function desafio(v,minha){let l=Object.keys(MUNDO).filter(k=>MUNDO[k][4]&&!S.marcados.includes(k));if(!l.length){S.marcados=[];l=Object.keys(MUNDO).filter(k=>MUNDO[k][4])}
- const alvo=l[sorteia(l.length)],nome=MUNDO[alvo][0],marcas={};S.marcados.push(alvo);orientar(v);Mapa.mudo(marcas);Mapa.todo();$('#faixa').textContent='';
+ const alvo=l[sorteia(l.length)],nome=MUNDO[alvo][0],marcas={},rotulos=[];S.marcados.push(alvo);orientar(v);Mapa.mudo(marcas,rotulos);Mapa.todo();$('#faixa').textContent='';
  modal(`<div class="cx"><h2>Desafio do mapa</h2><p>Encontre e marque este país:</p><div class="alvo lil">${nome}</div><p>São 5 chances alternadas, valendo 5, 4, 3, 2 e 1 ponto.<br>Arraste o mapa e use dois dedos para aproximar.</p><div class="botoes"><button class="bt grande sol" id="bVai">${nm(v)} começa</button></div></div>`);
  await clique('#bVai');if(minha!==sessao)return;modal('');Som.baixar(true);let tent=0,quem=v,trava=true,rel=null;
- function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;S.vez=quem;paineis();S.vez=v;orientar(quem);trava=false;Mapa.ativar(true);
+ function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;rotulos.forEach(o=>o.g=0);Mapa.pedir();S.vez=quem;paineis();S.vez=v;orientar(quem);trava=false;Mapa.ativar(true);
   $('#faixa').innerHTML=`<span class="cr" id="cr"></span><span>${nm(quem)}, marque no mapa: <u>${nome}</u><small>Valendo ${pontos(VALOR[tent])}</small></span>`;const cr=$('#cr');
   rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(null))}
  toque=k=>{if(trava||marcas[k])return;Som.toque();fecharConf();Mapa.destacar(k);const d=document.createElement('div');d.id='confirma';d.innerHTML='<h3>É este?</h3><button class="bt branco" id="cNao">Não</button><button class="bt sol" id="cSim">Marcar</button>';$('#mapaBox').appendChild(d);
   $('#cNao').onclick=()=>{Som.toque();fecharConf();Mapa.destacar(null)};$('#cSim').onclick=()=>marcar(k)};
  function marcar(k){if(trava)return;trava=true;rel.parar();fecharConf();Mapa.destacar(null);Mapa.ativar(false);const st=S.p[quem].st[5];st[1]++;
   if(k===alvo){st[0]++;acabar(quem);return}
-  if(k){marcas[k]='#E0344B';Mapa.atualizar()}tent++;const err=k?`Você marcou: ${MUNDO[k][0]}`:'O tempo acabou!';
+  if(k){marcas[k]='#E0344B';rotulos.push({k,t:MUNDO[k][0],c:'#C3203A',g:1});Mapa.atualizar()}tent++;const err=k?`Você marcou: ${MUNDO[k][0]}`:'O tempo acabou!';
   if(tent>=VALOR.length){acabar(-1,err);return}
-  Som.errado();$('#faixa').innerHTML=`<span>${err}<small>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}</small></span>`;setTimeout(tentar,2300)}
- async function acabar(g,err){toque=null;const pts=g<0?0:VALOR[tent];marcas[alvo]='#1FA65A';Mapa.atualizar();const f=fechar(g,pts,alvo,v,minha);
+  Som.errado();$('#faixa').innerHTML=`<span>${err}<small>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}</small></span>`;setTimeout(tentar,2800)}
+ async function acabar(g,err){toque=null;const pts=g<0?0:VALOR[tent];marcas[alvo]='#1FA65A';rotulos.forEach(o=>o.g=0);rotulos.push({k:alvo,t:nome,c:'#14804A',g:1});Mapa.atualizar();const f=fechar(g,pts,alvo,v,minha);
   $('#faixa').innerHTML=g>=0?`Acertou! Mais ${pontos(pts)} para ${nm(g)}`:`<span>${err}<small>Ninguém achou. O país está em verde</small></span>`;
   await Mapa.irPais(alvo,1100);if(minha!==sessao)return;const d=document.createElement('div');d.id='confirma';d.innerHTML=`<div class="band" ${bandeira(alvo)}></div><h3>${nome}</h3><button class="bt sol" id="cSegue">${f.venceu?'Ver o resultado':'Continuar'}</button>`;$('#mapaBox').appendChild(d);$('#cSegue').onclick=()=>f.seguir()}
  tentar()}
 
-/* desafios da bandeira e da capital: 20 opções, 5 chances alternadas */
+/* desafios da bandeira e da capital: 10 opções, 5 chances alternadas */
 const nomePais=k=>PAISES[k]?PAISES[k].n:MUNDO[k][0],lugar=k=>MUNDO[k]?[MUNDO[k][1],MUNDO[k][2]]:[PAISES[k].x,PAISES[k].y];
 function opcoesGrade(alvo,flag){const [x,y]=lugar(alvo),g=[alvo],cabe=k=>!g.includes(k)&&(flag||CAPITAIS[k])&&!(flag&&BANDEIRAS_GEMEAS.some(p=>p.includes(k)&&p.some(o=>o!==k&&g.includes(o))));
  const perto=Object.keys(CAPITAIS).filter(k=>k!==alvo).map(k=>{const l=lugar(k);return[Math.hypot(l[0]-x,l[1]-y),k]}).sort((a,b)=>a[0]-b[0]).map(l=>l[1]);
- for(const k of embaralha(perto.slice(0,22)))if(g.length<11&&cabe(k))g.push(k);for(const k of embaralha(perto.slice(22)))if(g.length<20&&cabe(k))g.push(k);return embaralha(g)}
+ for(const k of embaralha(perto.slice(0,22)))if(g.length<6&&cabe(k))g.push(k);for(const k of embaralha(perto.slice(22)))if(g.length<10&&cabe(k))g.push(k);return embaralha(g)}
 function desafioGrade(flag,v,minha){const usados=flag?S.bandeiras:S.capitais,todosK=Object.keys(CAPITAIS).filter(k=>flag||CAPITAIS[k]&&!CAPITAL_OBVIA.includes(k));let l=todosK.filter(k=>!usados.includes(k));if(!l.length){usados.length=0;l=todosK}
  const alvo=l[sorteia(l.length)],ops=opcoesGrade(alvo,flag),nome=nomePais(alvo),cat=flag?6:7;usados.push(alvo);let tent=0,quem=v,trava=true,rel=null;orientar(v);Som.baixar(true);
- modal(`<div class="perg gradeb" style="--t:${flag?'#C22F55':'#6A3FC0'}"><div class="cabg"><div class="quem"></div><div class="titg"><span>${flag?'Qual é a bandeira deste país?':'Qual é a capital deste país?'}</span><b class="lil" ${nome.length>18?'style="font-size:2.100rem"':''}>${nome}</b></div><div class="rel"><div class="msg" role="status"></div><span class="cr" id="cr"></span></div></div><div class="opg">${ops.map((k,i)=>flag?`<button class="bnd" data-n="${i}" aria-label="Bandeira ${i+1}"><span ${bandeira(k)}></span></button>`:`<button class="cap" data-n="${i}">${esq(CAPITAIS[k])}</button>`).join('')}</div></div>`);
+ modal(`<div class="perg gradeb" style="--t:${flag?'#C22F55':'#6A3FC0'}"><div class="cabg"><div class="quem"></div><div class="titg"><span>${flag?'Qual é a bandeira deste país?':'Qual é a capital deste país?'}</span><b class="lil" ${nome.length>18?'style="font-size:2.100rem"':''}>${nome}</b></div><div class="rel"><div class="msg" role="status"></div><span class="cr" id="cr"></span></div></div><div class="opg">${ops.map((k,i)=>flag?`<button class="bnd" data-n="${i}" aria-label="Bandeira ${i+1}"><span ${bandeira(k)}></span></button>`:`<button class="cap" data-n="${i}" ${CAPITAIS[k].split(' ').some(w=>w.length>10)?'style="font-size:1.550rem"':''}>${esq(CAPITAIS[k])}</button>`).join('')}</div></div>`);
  const cr=$('#cr'),bts=[...document.querySelectorAll('.opg button')],cab=c=>{$('.quem').innerHTML=`${av(quem,c)}<div><b>${nm(quem)}</b>${flag?'Desafio da bandeira':'Desafio da capital'}</div>`};
  $('.opg').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!trava&&cron&&!cron.pausado)marcar(+b.dataset.n)};
  function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;orientar(quem);cab();trava=false;$('.msg').textContent=`Valendo ${pontos(VALOR[tent])}`;rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(-1))}
@@ -191,7 +193,7 @@ function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pa
  $('#mMesa').onclick=()=>{Som.toque();mudarMesa(!mesa);$('#menu').hidden=true;abrirMenu()};
  $('#mReg').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true;abrirMenu()})};$('#mVolta').onclick=()=>{Som.toque();fecharMenu()};
  $('#mSair').onclick=()=>{Som.toque();sessao++;cron=null;resolvePais=null;Som.baixar(false);fecharConf();modal('');$('#menu').hidden=true;mostrar('inicio')}}
-function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e 30 segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa ou achar sua bandeira ou capital entre 20 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
+function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa ou achar sua bandeira ou capital entre 10 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
 
 $('#bJogar').onclick=()=>{Som.toque();travarPaisagem();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
 $('#bContinuar').onclick=()=>{Som.toque();travarPaisagem();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};

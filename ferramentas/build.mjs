@@ -43,10 +43,21 @@ console.log(Object.entries(MUNDO).map(([k,m])=>k+':'+m[0]+(m[4]?'*':'')).join(' 
 const Q={};const ler=(f,fn)=>{let c,i=0;for(const l of fs.readFileSync('../giramundo/perguntas/'+f+'.txt','utf8').split('\n')){if(!l.trim())continue;if(l[0]=='@'){c=l.slice(1).trim();i=0;continue}fn(c,i++,l.split('|').map(s=>s.trim()))}};
 for(const f of ['europa','america','africa','asia','oceania','novos'])ler(f,(c,i,p)=>{Q[c]=Q[c]||[[],[],[],[],[]];Q[c][Math.floor(i/5)].push(p)});
 for(const f of ['extras1','extras2'])ler(f,(c,i,p)=>{Q[c][Math.min(4,Math.floor(i/2))].push(i<10?[...p,1]:p)});
-const C={};for(const k in M){const [x,y]=proj([M[k][2],M[k][3]]);C[k]={n:PTN[k][0],o:M[k][1],x:+x.toFixed(1),y:+y.toFixed(1)}}
+// países restantes: 14 perguntas (a de capital ou continente é gerada) ou 15 quando não há capital sorteável
+const RESTO={EU:'AL AD AT BY BA BG HR CY CZ DK EE FI HU IS LV LI LT LU MT MD MC ME MK RO SM RS SK SI UA',AM:'AG BS BB BZ CR DM DO SV GD GT GY HT HN KN LC NI PA SR TT VC',AF:'DZ BJ BW BF BI CM CF TD KM CG CD CI DJ ER GQ SZ GA GM GN GW LS LR LY MW ML MR MU NE RW ST SC SL SO SS SD TG UG ZM ZW',AS:'AF AM AZ BH BD BT BN GE IQ IL JO KZ KP KW KG LA LB MY MV MM OM PK QA SG LK SY TJ TL TM UZ YE'};
+const NC={EU:'Europa',AM:'América',AF:'África',AS:'Ásia',OC:'Oceania'},CONTDE={};for(const c in RESTO)for(const k of RESTO[c].split(' '))CONTDE[k]=c;
+const {CAPITAIS,CAPITAL_OBVIA}=new Function(fs.readFileSync('../giramundo/app/src/main/assets/www/capitais.js','utf8')+';return{CAPITAIS,CAPITAL_OBVIA}')();
+const lug=k=>MUNDO[k]?[MUNDO[k][1],MUNDO[k][2]]:proj([M[k][2],M[k][3]]);
+const bruto={};for(const f of ['resto1','resto2','resto3'])ler(f,(c,i,p)=>{(bruto[c]=bruto[c]||[]).push(p)});
+for(const k in CONTDE){const b=bruto[k];if(!b||!MUNDO[k])throw k;if(b.length===14){let g;if(CAPITAL_OBVIA.includes(k))g=['Em que continente fica o país?',NC[CONTDE[k]],...Object.values(NC).filter(x=>x!==NC[CONTDE[k]])];
+  else{if(!CAPITAIS[k])throw 'cap '+k;const [x,y]=lug(k);g=['Qual é a capital do país?',CAPITAIS[k],...Object.keys(CAPITAIS).filter(o=>o!==k&&CAPITAIS[o]&&!CAPITAL_OBVIA.includes(o)).sort((a,b)=>Math.hypot(lug(a)[0]-x,lug(a)[1]-y)-Math.hypot(lug(b)[0]-x,lug(b)[1]-y)).slice(0,4).map(o=>CAPITAIS[o])]}b.splice(3,0,g)}
+ if(b.length!==15)throw 'n '+k;Q[k]=[0,1,2,3,4].map(t=>b.slice(t*3,t*3+3).map((p,i)=>i?p:[...p,1]))}
+if(Object.keys(bruto).length!==Object.keys(CONTDE).length)throw 'sobra';
+const C={};for(const k in CONTDE)C[k]={n:MUNDO[k][0],o:CONTDE[k],x:MUNDO[k][1],y:MUNDO[k][2]};
+for(const k in M){const [x,y]=proj([M[k][2],M[k][3]]);C[k]={n:PTN[k][0],o:M[k][1],x:+x.toFixed(1),y:+y.toFixed(1)}}
 const www='../giramundo/app/src/main/assets/www/';fs.mkdirSync(www+'flags',{recursive:true});fs.mkdirSync(www+'fonts',{recursive:true});
 fs.writeFileSync(www+'dados.js','const MAPA='+JSON.stringify(out)+';\nconst ESFERA='+JSON.stringify(path({type:'Sphere'}))+';\nconst GRADE='+JSON.stringify(path({type:'MultiLineString',coordinates:[-160,-130,-100,-70,-40,-10,20,50,80,110,140,170].map(x=>Array.from({length:35},(_,i)=>[x,-85+i*5])).concat([-60,-30,0,30,60].map(y=>Array.from({length:72},(_,i)=>[-168.9+i*5,y])))}))+';\nconst PAISES='+JSON.stringify(C)+';\n// código: [nome, x, y, área em km², pode ser sorteado no desafio do mapa]\nconst MUNDO='+JSON.stringify(MUNDO)+';\n');
 fs.writeFileSync(www+'perguntas.js','// [pergunta, resposta certa, 4 alternativas erradas, 1 se for fácil]; temas: Pontos Turísticos, Geografia, Curiosidades, História, Cultura\nconst PERGUNTAS={\n'+Object.entries(Q).map(([k,v])=>k+':[\n'+v.map(t=>' ['+t.map(q=>JSON.stringify(q)).join(',\n  ')+']').join(',\n')+']').join(',\n')+'};\n');
-let fs2=0;for(const k in M){const s=fs.readFileSync('node_modules/flag-icons/flags/4x3/'+k.toLowerCase()+'.svg');fs2+=s.length;fs.writeFileSync(www+'flags/'+k+'.svg',s)}
+let fs2=0;
 for(const [a,b] of [['lilita-one/files/lilita-one-latin-400-normal','lilita'],['nunito/files/nunito-latin-700-normal','nunito700'],['nunito/files/nunito-latin-900-normal','nunito900'],['nunito/files/nunito-vietnamese-700-normal','nunitovi700'],['nunito/files/nunito-vietnamese-900-normal','nunitovi900'],['nunito/files/nunito-latin-ext-700-normal','nunitoext700'],['nunito/files/nunito-latin-ext-900-normal','nunitoext900']])fs.copyFileSync('node_modules/@fontsource/'+a+'.woff2',www+'fonts/'+b+'.woff2');
-fs.writeFileSync('extra_flags.json',JSON.stringify(Object.keys(MUNDO).filter(k=>ONU.has(k)&&!M[k])));console.log('flags',fs2);execFileSync('ls',['-la',www],{stdio:'inherit'});
+fs.writeFileSync('extra_flags.json',JSON.stringify(Object.keys(C)));console.log('flags',fs2);execFileSync('ls',['-la',www],{stdio:'inherit'});
