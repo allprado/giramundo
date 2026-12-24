@@ -1,0 +1,215 @@
+'use strict';
+const TEMPO=30,VALOR=[5,4,3,2,1],METAS=[30,100,10], // mínimo, máximo e passo da meta de pontos
+ $=s=>document.querySelector(s);
+const TEMAS=[
+ {n:'Pontos Turísticos',c:'#E8466A',i:'<path d="M12 2l9 5v2H3V7zM5 11h3v7H5zM10.500 11h3v7h-3zM16 11h3v7h-3zM3 19.500h18V22H3z"/>'},
+ {n:'Geografia',c:'#12966B',i:'<path d="M1 20L9 5l4 7 2.500-4L23 20z"/><circle cx="18" cy="5" r="2.300"/>'},
+ {n:'Curiosidades',c:'#D9730D',i:'<path d="M12 1.500a7.500 7.500 0 0 0-4.200 13.700c.8.6 1.200 1.300 1.200 2.300h6c0-1 .4-1.700 1.200-2.300A7.500 7.500 0 0 0 12 1.500zM9 19h6v1.500a3 3 0 0 1-6 0z"/>'},
+ {n:'História',c:'#7A4FD0',i:'<path d="M5 2h14v3h-1.500c0 3.500-1.500 5.500-3.700 7 2.200 1.500 3.700 3.500 3.700 7H19v3H5v-3h1.500c0-3.500 1.500-5.500 3.700-7C8 10.500 6.500 8.500 6.500 5H5z"/>'},
+ {n:'Cultura',c:'#1577C9',i:'<path d="M9 3l12-2v14.500a3.500 3.500 0 1 1-2.500-3.300V6L11.500 7.200V18.500A3.500 3.500 0 1 1 9 15.200z"/>'}];
+const CORES=['#FF7A1A','#2F5BFF'],LETRAS='ABCDE';
+const esq=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const guarda={ler(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},por(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const espera=ms=>new Promise(r=>setTimeout(r,ms)),sorteia=n=>Math.floor(Math.random()*n);
+function embaralha(a){for(let i=a.length-1;i>0;i--){const j=sorteia(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+let S=null,sessao=0,usadas=guarda.ler('gm_usadas')||{},cron=null,tela='inicio';
+const av=(i,cara)=>avatarSvg(S.p[i].av,'rgba(255,255,255,.35)',cara),nm=i=>esq(S.p[i].nome);
+const urlB=k=>window.FLAGS?FLAGS[k]:`flags/${k}.${PAISES[k]?'svg':'webp'}`,bandeira=k=>`style="background-image:url(${urlB(k)})"`;
+const pontos=n=>n+(n===1?' ponto':' pontos');
+const icone=(t,extra)=>`<svg viewBox="0 0 24 24" fill="#fff" ${extra||''}>${TEMAS[t].i}</svg>`;
+
+/* modo mesa: cada painel fica de frente para seu dono e o centro vira para quem deve agir */
+let mesa=!!guarda.ler('gm_mesa'),ator=0;
+function orientar(i){ator=i;document.body.classList.toggle('mesa',mesa);document.body.classList.toggle('virado',mesa&&i===1&&tela==='jogo')}
+function mudarMesa(v){mesa=v;guarda.por('gm_mesa',v?1:null);$('#mesa').checked=v;orientar(ator)}
+function botoesMusica(){const on=Som.estado().musica;document.querySelectorAll('.bmus').forEach(b=>{b.setAttribute('aria-label',on?'Desligar a música':'Ligar a música');b.classList.toggle('off',!on);b.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor">${TEMAS[4].i}${on?'':'<path d="M3 3L21 21" stroke="#fff" stroke-width="6"/><path d="M3 3L21 21" stroke="#E0344B" stroke-width="3" stroke-linecap="round"/>'}</svg>Música ${on?'ligada':'desligada'}`})}
+document.querySelectorAll('.bmus').forEach(b=>b.onclick=()=>{Som.alternar('m');Som.init();Som.toque();botoesMusica()});
+$('#mesa').onchange=e=>{Som.toque();mudarMesa(e.target.checked)};
+function mostrar(t){tela=t;orientar(0);Mapa.mudo(null);toque=null;for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
+function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),2200)}
+function modal(h){const m=$('#modal');m.innerHTML=h;m.hidden=!h}
+
+/* ---------- início ---------- */
+const CT=['#FFD23F','#FF5D73','#C3DD32','#FF9F45','#5CE1C6','#FFD23F','#FF8FC0','#C3DD32','#FF9F45'];
+$('#titulo').innerHTML=[...'Giramundo'].map((l,i)=>`<span style="color:${CT[i]};animation-delay:${i*.07}s">${l}</span>`).join('');
+function fundoInicio(){const c=$('#fundo'),g=c.getContext('2d');let t0=0;$('#bContinuar').hidden=!guarda.ler('gm_partida3');
+ const f=t=>{if(tela!=='inicio')return;requestAnimationFrame(f);if(t-t0<33)return;t0=t;const w=innerWidth,h=innerHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const b=Mapa.base(),H2=h*1.450,W2=H2*b.width/b.height,d=(Math.sin(t/14000)+1)/2*(W2-w);g.fillStyle='#1799BD';g.fillRect(0,0,w,h);g.drawImage(b,-d,-h*.2,W2,H2)};
+ cancelAnimationFrame(fundoInicio.q);fundoInicio.q=requestAnimationFrame(f)}
+
+/* ---------- cadastro ---------- */
+let meta=guarda.ler('gm_meta')||50;
+function mudarMeta(d){meta=Math.max(METAS[0],Math.min(METAS[1],meta+d*METAS[2]));guarda.por('gm_meta',meta);$('#meta').textContent=meta;$('#metaMenos').disabled=meta<=METAS[0];$('#metaMais').disabled=meta>=METAS[1]}
+$('#metaMenos').onclick=()=>{Som.toque();mudarMeta(-1)};$('#metaMais').onclick=()=>{Som.toque();mudarMeta(1)};mudarMeta(0);
+let cad=null;
+function abrirCadastro(){const u=guarda.ler('gm_jogadores');cad=[0,1].map(i=>({nome:u&&u[i]?u[i].nome:'',av:u&&u[i]?u[i].av:avatarAleatorio(),aba:'cabelo'}));
+ $('#fichas').innerHTML=[0,1].map(i=>`<div class="ficha" style="--c:${CORES[i]}"><div class="topo"><div class="grd"></div><div style="flex:1"><label for="nome${i}">${i?'Segundo':'Primeiro'} jogador ou equipe</label><input id="nome${i}" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="Digite o nome" value="${esq(cad[i].nome)}"><button class="bt branco" data-sorte="${i}">Sortear avatar</button></div></div><div class="abas"></div><div class="grade"></div></div>`).join('');
+ [0,1].forEach(ficha);mostrar('cadastro')}
+function ficha(i){const f=$('#fichas').children[i],c=cad[i],p=PARTES.find(p=>p.k===c.aba),bg='rgba(255,255,255,.35)';
+ f.querySelector('.grd').innerHTML=avatarSvg(c.av,bg);
+ f.querySelector('.abas').innerHTML=PARTES.map(q=>`<button data-aba="${q.k}" data-i="${i}" class="${q.k===c.aba?'on':''}">${q.t}</button>`).join('');
+ f.querySelector('.grade').innerHTML=Array.from({length:p.n},(_,n)=>`<button data-op="${n}" data-i="${i}" aria-label="${p.t} ${n+1}" class="${c.av[p.k]===n?'on':''}">${avatarSvg(Object.assign({},c.av,{[p.k]:n}),bg)}</button>`).join('')}
+$('#fichas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Som.toque();const d=b.dataset;if(d.sorte){cad[d.sorte].av=avatarAleatorio();ficha(+d.sorte);return}const i=+d.i;if(d.aba)cad[i].aba=d.aba;else cad[i].av[cad[i].aba]=+d.op;ficha(i)});
+$('#fichas').addEventListener('input',e=>{cad[+e.target.id.slice(4)].nome=e.target.value});
+$('#fichas').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('#bComecar').onclick=()=>{Som.toque();const n=cad.map(c=>c.nome.trim());const f=n.findIndex(x=>!x);
+ if(f>=0){aviso(`Falta o nome do ${f?'segundo':'primeiro'} jogador ou equipe`);$('#nome'+f).focus();return}
+ if(n[0].toLowerCase()===n[1].toLowerCase()){aviso('Os dois nomes precisam ser diferentes');$('#nome1').focus();return}
+ if(document.activeElement)document.activeElement.blur();
+ const js=cad.map((c,i)=>({nome:n[i],av:c.av}));guarda.por('gm_jogadores',js);iniciar(js,$('#repetir').checked)};
+
+/* ---------- partida ---------- */
+function iniciar(js,repetir){S={p:js.map(j=>({nome:j.nome,av:j.av,pts:0,selos:[],st:Array.from({length:8},()=>[0,0])})),vez:sorteia(2),jogados:{},marcados:[],bandeiras:[],capitais:[],meta,rodada:1,repetir:!!repetir};abrirJogo()}
+function abrirJogo(){Som.init();Mapa.mudo(null);festa.parar();Mapa.definirEstado(k=>{const j=S.jogados[k];return j?{cor:j.ok?CORES[j.i]:'#8A9AA6',ok:j.ok}:0});Mapa.destacar(null);modal('');mostrar('jogo');Mapa.atualizar();Mapa.todo();paineis();rodada()}
+function paineis(novo){[0,1].forEach(i=>{const p=S.p[i],e=$('#painel'+i);e.classList.toggle('vez',S.vez===i);const u=p.selos.slice(-15);
+ e.innerHTML=`${av(i)}<div class="nome lil">${nm(i)}</div><div class="etq">Vez de jogar</div><div class="pontos ${novo===i?'bum':''}">${p.pts}<small>de ${S.meta}</small></div><div class="prog"><i style="width:${Math.min(100,p.pts/S.meta*100)}%"></i></div><div class="passaporte" aria-label="Países conquistados">${Array.from({length:15},(_,n)=>u[n]?`<div class="selo ok ${novo===i&&n===u.length-1?'novo':''}" style="--r:${(n*37)%31-15}deg;background-image:url(${urlB(u[n][0])})"><b>${u[n][1]}</b></div>`:'<div class="selo"></div>').join('')}</div>`})}
+const salvar=()=>guarda.por('gm_partida3',S);
+const livres=()=>Object.keys(PAISES).filter(k=>S.repetir||!S.jogados[k]);
+async function rodada(){const minha=++sessao;fecharConf();if(!livres().length){S.jogados={};aviso('Todos os países foram visitados. O mapa foi reaberto!')}
+ salvar();paineis();Mapa.destacar(null);Mapa.atualizar();Mapa.ativar(false);
+ const v=S.vez;orientar(v);$('#faixa').innerHTML=`Rodada ${S.rodada}: vez de ${nm(v)}`;
+ const arco=(a,b,c)=>{const p=g=>`${(100+96*Math.sin(g*Math.PI/180)).toFixed(2)} ${(100-96*Math.cos(g*Math.PI/180)).toFixed(2)}`;return `<path d="M100 100L${p(a)}A96 96 0 0 1 ${p(b)}Z" fill="${c}" stroke="#FFF9E8" stroke-width="2.500"/>`};
+ modal(`<div class="cx"><h2>Rodada de ${nm(v)}: o que a bússola decide?</h2><div class="bus"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#17324D"/>${arco(-36,36,'#12966B')}${arco(36,108,CORES[1])}${arco(108,180,'#7A4FD0')}${arco(180,252,'#E8466A')}${arco(252,324,CORES[0])}<g font-family="Lilita" font-size="12" text-anchor="middle" fill="#fff"><g transform="translate(83 14) scale(1.400)" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g><text x="100" y="60">Mapa</text><path transform="translate(5 -1)" d="M49 134v30M50 135c8-6 14 5 24 0v15c-10 5-16-6-24 0z" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="175">Bandeira</text><path transform="translate(-6 -1)" d="M139 134l14 8v3h-28v-3zM128 147h4v11h-4zM137 147h4v11h-4zM146 147h4v11h-4zM125 160h28v4h-28z"/><text x="130" y="175">Capital</text></g></svg>${av(0)}${av(1)}<div class="gira" style="transform:rotate(180deg)"><svg viewBox="0 0 200 200" width="100%" height="100%"><path d="M100 22L111 100H89Z" fill="#FFD23F" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><path d="M100 150L111 100H89Z" fill="#fff" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="100" r="9" fill="#17324D"/></svg></div></div><div class="res lil"><button class="bt grande sol" id="bGirar">${nm(v)}, gire a bússola</button></div></div>`);
+ await clique('#bGirar');if(minha!==sessao)return;
+ const quem=sorteia(5),alvo=360*5+[288,72,360,216,144][quem]+(Math.random()*56-28);$('.res').textContent='';
+ await girar($('.gira'),alvo,3200,15,180);if(minha!==sessao)return;Som.tema();
+ $('.res').innerHTML=quem>1?['Desafio do mapa!','Desafio da bandeira!','Desafio da capital!'][quem-2]:quem===v?`${nm(v)} escolhe o próprio país!`:`${nm(quem)} escolhe o país!`;
+ await espera(1700);if(minha!==sessao)return;modal('');
+ if(quem===2){desafio(v,minha);return}if(quem>2){desafioGrade(quem===3,v,minha);return}
+ const k=await escolher(quem,v,minha);if(minha!==sessao)return;
+ const t=await sortearTema(k,v,minha);if(minha!==sessao)return;
+ perguntar(k,t,v,minha)}
+const clique=s=>new Promise(r=>{$(s).addEventListener('click',()=>{Som.toque();r()},{once:true})});
+function girar(el,alvo,ms,passo,ini){ini=ini||0;return new Promise(ok=>{const t0=performance.now();let u=0;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms)),a=ini+(alvo-ini)*(1-Math.pow(1-p,3.200));el.style.transform=`rotate(${a}deg)`;const q=Math.floor(a/passo);if(q!==u){u=q;Som.giro()}if(p<1)requestAnimationFrame(f);else ok()};requestAnimationFrame(f)})}
+
+/* escolha do país */
+let resolvePais=null,conf=null;
+function fecharConf(){const c=$('#confirma');if(c)c.remove();conf=null}
+function escolher(quem,v,minha){orientar(quem);$('#faixa').innerHTML=quem===v?`${nm(v)}, escolha um país no mapa ou na lista`:`${nm(quem)}, escolha um país para ${nm(v)}`;
+ Mapa.ativar(true);return new Promise(r=>{resolvePais=k=>{resolvePais=null;Mapa.ativar(false);fecharConf();r(k)}})}
+function candidato(k){if(!resolvePais)return;if(!S.repetir&&S.jogados[k]){Som.errado();aviso(PAISES[k].n+' já foi jogado');return}
+ Som.toque();fecharConf();conf=k;Mapa.destacar(k);const d=document.createElement('div');d.id='confirma';
+ d.innerHTML=`<div class="band" ${bandeira(k)}></div><div><h3>${PAISES[k].n}</h3>${CONT[PAISES[k].o].n}</div><button class="bt branco" id="cNao">Trocar</button><button class="bt sol" id="cSim">Escolher este</button>`;
+ $('#mapaBox').appendChild(d);$('#cNao').onclick=()=>{Som.toque();fecharConf();Mapa.destacar(null)};$('#cSim').onclick=()=>{Som.tema();if(resolvePais)resolvePais(k)}}
+let toque=null; // recebe o toque no mapa durante o desafio
+Mapa.tocar(k=>toque?toque(k):candidato(k));
+$('#bLista').onclick=()=>{if(!resolvePais){aviso('Espere a hora de escolher o país');return}Som.toque();
+ modal(`<div class="cx lista"><div class="cabl"><h2>Lista de países</h2><button class="bt branco" id="fLista">Voltar ao mapa</button></div><div class="cont">${Object.keys(CONT).map(c=>`<div style="--k:${CONT[c].c}"><h3>${CONT[c].n}</h3>${Object.keys(PAISES).filter(k=>PAISES[k].o===c).sort((a,b)=>PAISES[a].n.localeCompare(PAISES[b].n,'pt')).map(k=>`<button data-k="${k}" ${!S.repetir&&S.jogados[k]?'disabled':''}><span class="band" ${bandeira(k)}></span>${PAISES[k].n}</button>`).join('')}</div>`).join('')}</div></div>`);
+ $('#fLista').onclick=()=>{Som.toque();modal('')};
+ $('.cont').onclick=e=>{const b=e.target.closest('button');if(!b)return;modal('');candidato(b.dataset.k);Mapa.irPais(b.dataset.k,700)}};
+
+/* roleta de temas */
+async function sortearTema(k,v,minha){orientar(v);$('#faixa').innerHTML=`Destino: ${PAISES[k].n}!`;Mapa.destacar(k);Som.voo();await Mapa.irPais(k,1100);if(minha!==sessao)return;await espera(250);if(minha!==sessao)return;
+ const R=94,pt=a=>[100+R*Math.sin(a*Math.PI/180),100-R*Math.cos(a*Math.PI/180)].map(n=>n.toFixed(2)).join(' ');
+ const fat=TEMAS.map((t,i)=>`<path d="M100 100L${pt(i*72)}A${R} ${R} 0 0 1 ${pt(i*72+72)}Z" fill="${t.c}" stroke="#FFF9E8" stroke-width="2.500"/><g transform="rotate(${i*72+36} 100 100)"><g transform="translate(86 16) scale(1.170)" fill="#fff">${t.i}</g>${t.n.split(' ').map((w,j,a)=>`<text x="100" y="${a.length>1?57+j*10:58}" text-anchor="middle" font-family="Lilita" font-size="${i===2?9.5:10}" fill="#fff">${w}</text>`).join('')}</g>`).join('');
+ modal(`<div class="cx"><div class="lado"><div class="roda"><div class="gira"><svg viewBox="0 0 200 200" width="100%" height="100%"><circle cx="100" cy="100" r="99" fill="#17324D"/>${fat}<circle cx="100" cy="100" r="13" fill="#FFD23F" stroke="#17324D" stroke-width="4"/></svg></div><svg viewBox="0 0 200 200" style="position:absolute;top:-.9rem;left:0"><path d="M88 0H112L100 25Z" fill="#fff" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/></svg></div><div class="txt"><div class="band g" style="margin:0 0 1rem;background-image:url(${urlB(k)})"></div><h2>${PAISES[k].n}</h2><div class="res lil" style="justify-content:flex-start;min-height:6rem"><button class="bt grande sol" id="bGirar">Girar a roleta</button></div></div></div></div>`);
+ await clique('#bGirar');if(minha!==sessao)return;const t=sorteia(5);$('.res').textContent='';
+ await girar($('.gira'),360*6-(t*72+36)+(Math.random()*54-27),4200,24);if(minha!==sessao)return;Som.tema();
+ $('.res').innerHTML=`<span style="background:${TEMAS[t].c};color:#fff;border-radius:1rem;padding:.7rem 1.200rem;display:flex;gap:.7rem;align-items:center">${icone(t,'width="2rem" height="2rem" style="width:2rem;height:2rem"')}${TEMAS[t].n}</span>`;
+ await espera(1500);return t}
+
+/* cronômetro de 30 segundos por tentativa; pausa com o menu aberto */
+function relogio(minha,aoMudar,aoFim){const c={pausado:!$('#menu').hidden,ativo:true,parar(){c.ativo=false;if(cron===c)cron=null}};cron=c;let resta=TEMPO,seg=TEMPO,ult=performance.now();aoMudar(TEMPO,1);
+ const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0)Som.segundo(s<=10)}aoMudar(s,Math.max(0,resta)/TEMPO);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
+const corTempo=s=>s<=5?'#E0344B':s<=10?'#F08A00':'#1FA65A';
+
+/* fecha a rodada: soma os pontos, salva e devolve a função do botão Continuar */
+function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push([k,pts]);Som.certo();festa.soltar(70)}else Som.errado();
+ const venceu=g>=0&&p.pts>=S.meta;S.rodada++;S.vez=1-v;guarda.por('gm_partida3',venceu?null:S);
+ return{venceu,async seguir(){Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
+
+/* pergunta: até 5 tentativas alternadas, valendo 5, 4, 3, 2 e 1 */
+function sacar(k,t){const id=k+t,b=PERGUNTAS[k][t];let u=usadas[id]||[];if(u.length>=b.length)u=u.slice(-1);const l=b.map((_,i)=>i).filter(i=>!u.includes(i)),f=l.filter(i=>b[i][6]),m=l.filter(i=>!b[i][6]),q=f.length&&(!m.length||Math.random()<1/3)?f:m,i=q[sorteia(q.length)];u.push(i);usadas[id]=u;guarda.por('gm_usadas',usadas);return b[i]}
+function perguntar(k,t,v,minha){const q=sacar(k,t),ops=embaralha(q.slice(1,6).map((x,i)=>({x,c:i===0})));let tent=0,quem=v,trava=true,rel=null;Som.baixar(true);
+ modal(`<div class="perg" style="--t:${TEMAS[t].c}"><div class="esq"><div class="quem"></div><div class="enun" style="font-size:${q[0].length>95?2.3:q[0].length>65?2.6:3}rem">${esq(q[0])}</div><div class="rel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="38" fill="none" stroke="#DCE6EC" stroke-width="10"/><circle id="arco" cx="50" cy="50" r="38" fill="none" stroke-width="10" stroke-dasharray="238.760" transform="rotate(-90 50 50)"/><text id="seg" x="50" y="61" text-anchor="middle" font-family="Lilita" font-size="31" fill="#17324D"></text></svg><div class="msg" role="status"></div></div></div><div class="ops">${ops.map((o,i)=>`<button class="op" data-n="${i}" style="animation-delay:${i*.06}s"><span class="l">${LETRAS[i]}</span><span>${esq(o.x)}</span></button>`).join('')}</div></div>`);
+ const arco=$('#arco'),sg=$('#seg'),bts=[...document.querySelectorAll('.op')],cab=cara=>{$('.quem').innerHTML=`${av(quem,cara)}<div><b>${nm(quem)} responde</b>${TEMAS[t].n}, ${PAISES[k].n}. Nível ${q[6]?'fácil':'médio ou difícil'}</div><div class="band" ${bandeira(k)}></div>`};
+ $('.ops').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled&&!trava&&cron&&!cron.pausado)responder(+b.dataset.n)};
+ function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;orientar(quem);cab();trava=false;$('.msg').innerHTML=`Valendo ${pontos(VALOR[tent])}`+(tent?'':'<br>Toque na resposta certa');
+  rel=relogio(minha,(s,p)=>{sg.textContent=s;arco.setAttribute('stroke',corTempo(s));arco.setAttribute('stroke-dashoffset',238.76*(1-p));$('.rel').classList.toggle('fim',s<=5&&s>0)},()=>responder(-1))}
+ function responder(n){if(trava)return;trava=true;rel.parar();$('.rel').classList.remove('fim');const ok=n>=0&&ops[n].c,st=S.p[quem].st[t];st[1]++;bts.forEach(b=>b.style.animation='none');
+  if(ok){st[0]++;acabar(quem);return}
+  if(n>=0){bts[n].disabled=true;bts[n].classList.add('ma')}cab(5);tent++;
+  if(tent>=VALOR.length){acabar(-1);return}
+  Som.errado();$('.msg').innerHTML=(n<0?'O tempo acabou!':'Não é essa!')+`<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`;setTimeout(tentar,1900)}
+ function acabar(g){const pts=g<0?0:VALOR[tent];S.jogados[k]={i:g,ok:g>=0};bts.forEach((b,i)=>{b.disabled=true;if(ops[i].c)b.classList.add('boa');else if(!b.classList.contains('ma'))b.classList.add('apaga')});
+  if(g>=0)cab(1);$('.msg').innerHTML=g>=0?`Acertou!<br>Mais ${pontos(pts)} para ${nm(g)}`:'Ninguém acertou.<br>A resposta está em verde';
+  const f=fechar(g,pts,k,v,minha);setTimeout(()=>{if(minha!==sessao||!$('.rel'))return;const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';b.style.marginLeft='auto';$('.rel').appendChild(b);b.onclick=()=>{b.disabled=true;f.seguir()}},700)}
+ tentar()}
+
+/* desafio do mapa: achar um país sorteado no mapa sem nomes, 5 chances alternadas */
+async function desafio(v,minha){let l=Object.keys(MUNDO).filter(k=>MUNDO[k][4]&&!S.marcados.includes(k));if(!l.length){S.marcados=[];l=Object.keys(MUNDO).filter(k=>MUNDO[k][4])}
+ const alvo=l[sorteia(l.length)],nome=MUNDO[alvo][0],marcas={};S.marcados.push(alvo);orientar(v);Mapa.mudo(marcas);Mapa.todo();$('#faixa').textContent='';
+ modal(`<div class="cx"><h2>Desafio do mapa</h2><p>Encontre e marque este país:</p><div class="alvo lil">${nome}</div><p>São 5 chances alternadas, valendo 5, 4, 3, 2 e 1 ponto.<br>Arraste o mapa e use dois dedos para aproximar.</p><div class="botoes"><button class="bt grande sol" id="bVai">${nm(v)} começa</button></div></div>`);
+ await clique('#bVai');if(minha!==sessao)return;modal('');Som.baixar(true);let tent=0,quem=v,trava=true,rel=null;
+ function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;S.vez=quem;paineis();S.vez=v;orientar(quem);trava=false;Mapa.ativar(true);
+  $('#faixa').innerHTML=`<span class="cr" id="cr"></span><span>${nm(quem)}, marque no mapa: <u>${nome}</u><small>Valendo ${pontos(VALOR[tent])}</small></span>`;const cr=$('#cr');
+  rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(null))}
+ toque=k=>{if(trava||marcas[k])return;Som.toque();fecharConf();Mapa.destacar(k);const d=document.createElement('div');d.id='confirma';d.innerHTML='<h3>É este?</h3><button class="bt branco" id="cNao">Não</button><button class="bt sol" id="cSim">Marcar</button>';$('#mapaBox').appendChild(d);
+  $('#cNao').onclick=()=>{Som.toque();fecharConf();Mapa.destacar(null)};$('#cSim').onclick=()=>marcar(k)};
+ function marcar(k){if(trava)return;trava=true;rel.parar();fecharConf();Mapa.destacar(null);Mapa.ativar(false);const st=S.p[quem].st[5];st[1]++;
+  if(k===alvo){st[0]++;acabar(quem);return}
+  if(k){marcas[k]='#E0344B';Mapa.atualizar()}tent++;const err=k?`Você marcou: ${MUNDO[k][0]}`:'O tempo acabou!';
+  if(tent>=VALOR.length){acabar(-1,err);return}
+  Som.errado();$('#faixa').innerHTML=`<span>${err}<small>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}</small></span>`;setTimeout(tentar,2300)}
+ async function acabar(g,err){toque=null;const pts=g<0?0:VALOR[tent];marcas[alvo]='#1FA65A';Mapa.atualizar();const f=fechar(g,pts,alvo,v,minha);
+  $('#faixa').innerHTML=g>=0?`Acertou! Mais ${pontos(pts)} para ${nm(g)}`:`<span>${err}<small>Ninguém achou. O país está em verde</small></span>`;
+  await Mapa.irPais(alvo,1100);if(minha!==sessao)return;const d=document.createElement('div');d.id='confirma';d.innerHTML=`<div class="band" ${bandeira(alvo)}></div><h3>${nome}</h3><button class="bt sol" id="cSegue">${f.venceu?'Ver o resultado':'Continuar'}</button>`;$('#mapaBox').appendChild(d);$('#cSegue').onclick=()=>f.seguir()}
+ tentar()}
+
+/* desafios da bandeira e da capital: 20 opções, 5 chances alternadas */
+const nomePais=k=>PAISES[k]?PAISES[k].n:MUNDO[k][0],lugar=k=>MUNDO[k]?[MUNDO[k][1],MUNDO[k][2]]:[PAISES[k].x,PAISES[k].y];
+function opcoesGrade(alvo,flag){const [x,y]=lugar(alvo),g=[alvo],cabe=k=>!g.includes(k)&&(flag||CAPITAIS[k])&&!(flag&&BANDEIRAS_GEMEAS.some(p=>p.includes(k)&&p.some(o=>o!==k&&g.includes(o))));
+ const perto=Object.keys(CAPITAIS).filter(k=>k!==alvo).map(k=>{const l=lugar(k);return[Math.hypot(l[0]-x,l[1]-y),k]}).sort((a,b)=>a[0]-b[0]).map(l=>l[1]);
+ for(const k of embaralha(perto.slice(0,22)))if(g.length<11&&cabe(k))g.push(k);for(const k of embaralha(perto.slice(22)))if(g.length<20&&cabe(k))g.push(k);return embaralha(g)}
+function desafioGrade(flag,v,minha){const usados=flag?S.bandeiras:S.capitais,todosK=Object.keys(CAPITAIS).filter(k=>flag||CAPITAIS[k]&&!CAPITAL_OBVIA.includes(k));let l=todosK.filter(k=>!usados.includes(k));if(!l.length){usados.length=0;l=todosK}
+ const alvo=l[sorteia(l.length)],ops=opcoesGrade(alvo,flag),nome=nomePais(alvo),cat=flag?6:7;usados.push(alvo);let tent=0,quem=v,trava=true,rel=null;orientar(v);Som.baixar(true);
+ modal(`<div class="perg gradeb" style="--t:${flag?'#C22F55':'#6A3FC0'}"><div class="cabg"><div class="quem"></div><div class="titg"><span>${flag?'Qual é a bandeira deste país?':'Qual é a capital deste país?'}</span><b class="lil" ${nome.length>18?'style="font-size:2.100rem"':''}>${nome}</b></div><div class="rel"><div class="msg" role="status"></div><span class="cr" id="cr"></span></div></div><div class="opg">${ops.map((k,i)=>flag?`<button class="bnd" data-n="${i}" aria-label="Bandeira ${i+1}"><span ${bandeira(k)}></span></button>`:`<button class="cap" data-n="${i}">${esq(CAPITAIS[k])}</button>`).join('')}</div></div>`);
+ const cr=$('#cr'),bts=[...document.querySelectorAll('.opg button')],cab=c=>{$('.quem').innerHTML=`${av(quem,c)}<div><b>${nm(quem)}</b>${flag?'Desafio da bandeira':'Desafio da capital'}</div>`};
+ $('.opg').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!trava&&cron&&!cron.pausado)marcar(+b.dataset.n)};
+ function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;orientar(quem);cab();trava=false;$('.msg').textContent=`Valendo ${pontos(VALOR[tent])}`;rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(-1))}
+ function marcar(n){if(trava)return;trava=true;rel.parar();const k=n<0?null:ops[n],st=S.p[quem].st[cat];st[1]++;if(k===alvo){st[0]++;acabar(quem,'');return}
+  if(k){bts[n].disabled=true;bts[n].classList.add('ma');if(flag)bts[n].insertAdjacentHTML('beforeend',`<i>${nomePais(k)}</i>`);else bts[n].insertAdjacentHTML('beforeend',`<i>${nomePais(k)}</i>`)}cab(5);tent++;
+  if(tent>=VALOR.length){acabar(-1);return}Som.errado();$('.msg').innerHTML=`${k?'Essa é: '+nomePais(k):'O tempo acabou!'}<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`;setTimeout(tentar,2300)}
+ function acabar(g){const pts=g<0?0:VALOR[tent];bts.forEach((b,i)=>{b.disabled=true;if(ops[i]===alvo)b.classList.add('boa');else if(!b.classList.contains('ma'))b.classList.add('apaga')});if(g>=0)cab(1);
+  $('.msg').innerHTML=g>=0?`Acertou!<br>Mais ${pontos(pts)}`:'Ninguém acertou.<br>A resposta está em verde';const f=fechar(g,pts,alvo,v,minha);
+  setTimeout(()=>{if(minha!==sessao||!cr.isConnected)return;const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';cr.replaceWith(b);b.onclick=()=>{b.disabled=true;f.seguir()}},700)}
+ tentar()}
+
+/* placar e final */
+function tabela(){const o=[0,1].sort((a,b)=>S.p[b].pts-S.p[a].pts);return `<table><thead><tr><th>Posição</th><th></th><th>Pontos</th>${TEMAS.map((t,i)=>`<th>${i?t.n:'Turismo'}</th>`).join('')}<th>Mapa</th><th>Bandeiras</th><th>Capitais</th><th>Acertos</th></tr></thead><tbody>${o.map((i,n)=>{const p=S.p[i],a=p.st.reduce((s,x)=>s+x[0],0),q=p.st.reduce((s,x)=>s+x[1],0);return `<tr><td>${n&&S.p[o[0]].pts===p.pts?1:n+1}º</td><td class="nm">${avatarSvg(p.av,CORES[i])}${nm(i)}</td><td class="pt">${p.pts}</td>${p.st.map(x=>`<td>${x[1]?x[0]+' de '+x[1]:'–'}</td>`).join('')}<td>${q?Math.round(a/q*100)+'%':'–'}</td></tr>`}).join('')}</tbody></table>`}
+function final(v){sessao++;orientar(v);Som.vitoria();festa.soltar(160);let n=0;clearInterval(final.t);final.t=setInterval(()=>{if(++n>6||tela!=='jogo')clearInterval(final.t);else festa.soltar(70)},900);
+ $('#faixa').innerHTML=`${nm(v)} venceu!`;
+ modal(`<div class="cx camp">${avatarSvg(Object.assign({},S.p[v].av,{chapeu:3}),CORES[v],1)}<h2 style="font-size:3.200rem">${nm(v)} deu a volta ao mundo!</h2>${tabela()}<div class="botoes"><button class="bt grande sol" id="fRev">Revanche</button><button class="bt grande branco" id="fNova">Trocar jogadores</button><button class="bt grande branco" id="fIni">Início</button></div></div>`);
+ const sai=f=>()=>{Som.toque();clearInterval(final.t);festa.parar();modal('');f()};
+ $('#fRev').onclick=sai(()=>(meta=S.meta,iniciar(S.p,S.repetir)));$('#fNova').onclick=sai(abrirCadastro);$('#fIni').onclick=sai(()=>mostrar('inicio'))}
+
+/* menu (pausa o cronômetro e cobre a pergunta) */
+function fecharMenu(){$('#menu').hidden=true;if(cron)cron.pausado=false}
+function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pausado=true;const e=Som.estado();
+ $('#menu').innerHTML=`<div class="cx" style="min-width:52rem"><h2>Partida pausada</h2>${tabela()}<div class="botoes"><button class="bt branco" id="mSom">Sons: ${e.ligado?'ligados':'desligados'}</button><button class="bt branco" id="mMus">Música: ${e.musica?'ligada':'desligada'}</button><button class="bt branco" id="mMesa">Modo mesa: ${mesa?'ligado':'desligado'}</button><button class="bt branco" id="mReg">Como jogar</button></div><div class="botoes"><button class="bt grande sol" id="mVolta">Voltar ao jogo</button><button class="bt grande verm" id="mSair">Sair da partida</button></div></div>`;$('#menu').hidden=false;
+ $('#mSom').onclick=()=>{Som.alternar('s');Som.toque();$('#menu').hidden=true;abrirMenu()};$('#mMus').onclick=()=>{Som.alternar('m');Som.toque();botoesMusica();$('#menu').hidden=true;abrirMenu()};
+ $('#mMesa').onclick=()=>{Som.toque();mudarMesa(!mesa);$('#menu').hidden=true;abrirMenu()};
+ $('#mReg').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true;abrirMenu()})};$('#mVolta').onclick=()=>{Som.toque();fecharMenu()};
+ $('#mSair').onclick=()=>{Som.toque();sessao++;cron=null;resolvePais=null;Som.baixar(false);fecharConf();modal('');$('#menu').hidden=true;mostrar('inicio')}}
+function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e 30 segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa ou achar sua bandeira ou capital entre 20 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
+
+$('#bJogar').onclick=()=>{Som.toque();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
+$('#bContinuar').onclick=()=>{Som.toque();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};
+$('#bRegras').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true})};$('#bMenu').onclick=()=>{Som.toque();abrirMenu()};
+$('#chips').innerHTML=`<button data-c="">Mundo</button>`+Object.keys(CONT).map(c=>`<button data-c="${c}" style="--k:${CONT[c].c}"><i></i>${CONT[c].n}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;Som.voo();b.dataset.c?Mapa.irCont(b.dataset.c):Mapa.todo()};
+$('#zoom').onclick=e=>{const b=e.target.closest('button');if(b){Som.toque();Mapa.zoom(+b.dataset.z)}};
+
+/* confete */
+const festa=(()=>{const c=$('#festa'),g=c.getContext('2d');let ps=[],r=0,u=0;const cs=['#FFD23F','#FF5D73','#C3DD32','#5CE1C6','#fff','#FF8FC0','#9B5DE5'];
+ function f(t){const d=Math.min(.05,(t-u)/1000);u=t;g.clearRect(0,0,c.width,c.height);ps=ps.filter(p=>p.y<c.height+30);for(const p of ps){p.vy+=c.height*1.100*d;p.vx*=.985;p.x+=p.vx*d;p.y+=p.vy*d;p.a+=p.w*d;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(1,Math.cos(p.a*2));g.fillStyle=p.c;p.q?g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66):(g.beginPath(),g.arc(0,0,p.s/2,0,7),g.fill());g.restore()}if(ps.length)r=requestAnimationFrame(f);else{r=0;g.clearRect(0,0,c.width,c.height)}}
+ return{soltar(n){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}const h=c.height;for(let i=0;i<n;i++){const e=i%2,a=(e?-1:1)*(.15+Math.random()*.55),v=h*(1+Math.random()*.7);ps.push({x:e?c.width*.95:c.width*.05,y:h,vx:Math.sin(a)*v,vy:-Math.cos(a)*v,a:Math.random()*6,w:Math.random()*10-5,s:h*(.012+Math.random()*.014),c:cs[sorteia(7)],q:Math.random()<.7})}if(!r){u=performance.now();r=requestAnimationFrame(f)}},parar(){ps=[]}}})();
+
+/* sistema: botão voltar do Android, segundo plano, tamanho */
+window.voltar=function(){if(!$('#menu').hidden){const b=$('#rOk')||$('#mVolta');if(b)b.click();return 1}if(tela==='jogo'){if($('#fLista'))$('#fLista').click();else if($('#cNao'))$('#cNao').click();else if($('#fIni'))$('#fIni').click();else abrirMenu();return 1}if(tela==='cadastro'){mostrar('inicio');return 1}return 0};
+document.addEventListener('visibilitychange',()=>{Som.pausa(document.hidden);if(document.hidden&&cron)abrirMenu()});
+addEventListener('resize',()=>{if(tela==='jogo')Mapa.medir()});
+addEventListener('contextmenu',e=>e.preventDefault());
+$('#mesa').checked=mesa;botoesMusica();
+Mapa.prontas.then(()=>Mapa.pedir());if(document.fonts)document.fonts.load('20px Lilita').catch(()=>{});
+mostrar('inicio');

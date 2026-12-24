@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Giramundo</string>
+    <color name="mar">#1799BD</color>
+    <style name="Tema" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/mar</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

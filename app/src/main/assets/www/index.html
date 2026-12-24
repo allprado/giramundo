@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Giramundo</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<section id="inicio" class="tela">
+  <canvas id="fundo"></canvas>
+  <svg id="aviao" viewBox="0 0 64 40"><path d="M4 22l10-2 12 1L16 4h7l16 17 16 1c6 .5 6 6 0 6.500l-16 .5L30 38h-6l4-9-14-.500L4 30z" fill="#fff" stroke="#17324D" stroke-width="2.500" stroke-linejoin="round"/></svg>
+  <button class="bmus" id="musIni"></button>
+  <h1 id="titulo" aria-label="Giramundo"></h1>
+  <p class="sub">A volta ao mundo em 75 países, para dois jogadores ou duas equipes</p>
+  <div class="botoes"><button class="bt grande sol" id="bJogar">Nova partida</button><button class="bt grande branco" id="bContinuar" hidden>Continuar partida</button><button class="bt grande branco" id="bRegras">Como jogar</button></div>
+</section>
+
+<section id="cadastro" class="tela" hidden>
+  <header><button class="bt branco" id="bVoltarIni">Voltar</button><h2>Quem vai dar a volta ao mundo?</h2><button class="bt sol" id="bComecar">Começar!</button></header>
+  <div id="fichas"></div>
+  <div class="opcoes"><div class="opcao passo">Pontos para vencer <button id="metaMenos" aria-label="Menos pontos">−</button><b id="meta" class="lil">50</b><button id="metaMais" aria-label="Mais pontos">+</button></div><label class="opcao"><input type="checkbox" id="mesa"><span class="chave"></span>Modo mesa: virar a tela</label>
+  <label class="opcao"><input type="checkbox" id="repetir"><span class="chave"></span>Permitir repetir países</label></div>
+</section>
+
+<section id="jogo" class="tela" hidden>
+  <aside class="painel p0" id="painel0"></aside>
+  <main id="centro">
+    <div class="alto"><button class="bmus" id="musJogo"></button><div id="faixa" role="status"></div></div>
+    <div id="mapaBox"><canvas id="mapa"></canvas>
+      <div id="zoom"><button data-z="1.600" aria-label="Aproximar">+</button><button data-z="0.625" aria-label="Afastar">−</button></div>
+    </div>
+    <div id="barra"><div id="chips"></div><button class="bt sol" id="bLista">Lista de países</button><button class="bt branco icone" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+  </main>
+  <aside class="painel p1" id="painel1"></aside>
+</section>
+
+<div id="modal" class="veu" hidden></div>
+<div id="menu" class="veu" hidden></div>
+<div id="aviso" role="status"></div>
+<canvas id="festa"></canvas>
+<script src="dados.js"></script><script src="perguntas.js"></script><script src="capitais.js"></script><script src="avatar.js"></script><script src="som.js"></script><script src="mapa.js"></script><script src="jogo.js"></script>
+</body></html>

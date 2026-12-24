@@ -1,0 +1,25 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "br.com.giramundo"
+    compileSdk 34
+    defaultConfig {
+        applicationId "br.com.giramundo"
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName "2.1"
+    }
+    signingConfigs {
+        debug {
+            storeFile file("teste.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
