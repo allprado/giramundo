@@ -3,6 +3,7 @@
 Jogo de perguntas sobre países para tablets Android, em paisagem, para 2 jogadores ou equipes no mesmo aparelho. Funciona sem internet.
 
 - Abrir no Android Studio: File > Open, nesta pasta. Se o Studio pedir, aceite baixar o Gradle e o SDK 34.
+- Jogar online: https://allprado.github.io/giramundo/ (publicado a partir de `docs/index.html`, uma cópia do `Giramundo.html`).
 - Jogar no navegador ou no Chromebook: baixe o `Giramundo.html` e abra no Chrome. É o jogo inteiro em um arquivo só, gerado a partir de `app/src/main/assets/www`.
 - Testar no computador: abra `app/src/main/assets/www/index.html` no Chrome.
 - Perguntas: `app/src/main/assets/www/perguntas.js`. Cada linha traz a pergunta, a resposta certa, 4 erradas e `1` no fim se for de nível fácil; a ordem é embaralhada no jogo.
