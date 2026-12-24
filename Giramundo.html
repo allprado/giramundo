@@ -166,6 +166,12 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 @keyframes ganha{0%{transform:scale(.2) rotate(-12deg);opacity:0}14%{transform:scale(1.15) rotate(3deg);opacity:1}22%{transform:scale(1) rotate(0)}84%{transform:scale(1);opacity:1}100%{transform:scale(.7) translateY(-10rem);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gcx{animation:surge .2s}}
 .gcx.zero{--c:#4A5B6C;padding:1.8rem 3.5rem 2.2rem}.gav{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem}.gcx .gav .av{margin:0}.gz{font-family:Lilita;font-size:5rem;line-height:1.05;white-space:nowrap}
+
+/* troca de vez */
+.gcx.vez{display:flex;align-items:center;gap:2.4rem;padding:1.8rem 4rem 1.8rem 2.4rem;text-align:left;max-width:90%;animation:vez 1.5s both}.gcx.vez .av{width:14rem;height:14rem;margin:0;flex:none}
+.vez>div{min-width:0}.vez .gt{margin:0}.vn{overflow:hidden;text-overflow:ellipsis;padding-bottom:.4rem;font-family:Lilita;line-height:1.1;white-space:nowrap;text-shadow:0 .35rem 0 rgba(9,45,70,.35)}.vs{display:inline-block;margin-top:.7rem;background:var(--sol);color:var(--tinta);font-family:Lilita;font-size:2.2rem;padding:.4rem 1.6rem;border-radius:2rem;white-space:nowrap}
+@keyframes vez{0%{transform:scale(.3);opacity:0}13%{transform:scale(1.08);opacity:1}20%{transform:scale(1)}86%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gcx.vez{animation:surge .2s}}
 </style></head>
 <body>
 <section id="inicio" class="tela">
@@ -9981,7 +9987,7 @@ const salvar=()=>guarda.por('gm_partida3',S);
 const livres=()=>Object.keys(PAISES).filter(k=>S.repetir||!S.jogados[k]);
 async function rodada(){const minha=++sessao;fecharConf();if(!livres().length){S.jogados={};aviso('Todos os países foram visitados. O mapa foi reaberto!')}
  salvar();paineis();Mapa.destacar(null);Mapa.atualizar();Mapa.ativar(false);
- const v=S.vez;orientar(v);$('#faixa').innerHTML=`Rodada ${S.rodada}: vez de ${nm(v)}`;
+ const v=S.vez;orientar(v);$('#faixa').innerHTML=`Rodada ${S.rodada}: vez de ${nm(v)}`;mostrarVez(v,`Rodada ${S.rodada}`);
  const arco=(a,b,c)=>{const p=g=>`${(100+96*Math.sin(g*Math.PI/180)).toFixed(2)} ${(100-96*Math.cos(g*Math.PI/180)).toFixed(2)}`;return `<path d="M100 100L${p(a)}A96 96 0 0 1 ${p(b)}Z" fill="${c}" stroke="#FFF9E8" stroke-width="2.500"/>`};
  modal(`<div class="cx"><h2>Rodada de ${nm(v)}: o que a bússola decide?</h2><div class="bus"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#17324D"/>${arco(-36,36,'#12966B')}${arco(36,108,CORES[1])}${arco(108,180,'#7A4FD0')}${arco(180,252,'#E8466A')}${arco(252,324,CORES[0])}<g font-family="Lilita" font-size="12" text-anchor="middle" fill="#fff"><g transform="translate(83 14) scale(1.400)" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g><text x="100" y="60">Mapa</text><path transform="translate(5 -1)" d="M49 134v30M50 135c8-6 14 5 24 0v15c-10 5-16-6-24 0z" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="175">Bandeira</text><path transform="translate(-6 -1)" d="M139 134l14 8v3h-28v-3zM128 147h4v11h-4zM137 147h4v11h-4zM146 147h4v11h-4zM125 160h28v4h-28z"/><text x="130" y="175">Capital</text></g></svg>${av(0)}${av(1)}<div class="gira" style="transform:rotate(180deg)"><svg viewBox="0 0 200 200" width="100%" height="100%"><path d="M100 22L111 100H89Z" fill="#FFD23F" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><path d="M100 150L111 100H89Z" fill="#fff" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="100" r="9" fill="#17324D"/></svg></div></div><div class="res lil"><button class="bt grande sol" id="bGirar">${nm(v)}, gire a bússola</button></div></div>`);
  await clique('#bGirar');if(minha!==sessao)return;
@@ -10031,6 +10037,11 @@ const corTempo=s=>s<=4?'#E0344B':s<=8?'#F08A00':'#1FA65A';
 
 /* pontos ganhos em destaque no centro da tela */
 function mostrarGanho(g,pts){tirarGanho();const d=document.createElement('div');d.id='ganho';d.setAttribute('role','status');d.innerHTML=g<0?`<div class="gcx zero"><div class="gav">${av(0,5)}${av(1,5)}</div><div class="gz">Ninguém pontuou!</div></div>`:`<div class="gcx" style="--c:${CORES[g]}">${av(g,1)}<div class="gn">+${pts}</div><div class="gt">${pts===1?'ponto':'pontos'} para ${nm(g)}</div></div>`;document.body.appendChild(d);tirarGanho.t=setTimeout(tirarGanho,2300)}
+/* cartão de troca de vez; já aparece virado para quem vai jogar, e o relógio só começa depois dele */
+const TEMPO_VEZ=1500;
+function mostrarVez(i,sub,minha,depois){tirarGanho();const d=document.createElement('div'),n=S.p[i].nome.length;d.id='ganho';d.className='troca';d.setAttribute('role','status');d.innerHTML=`<div class="gcx vez" style="--c:${CORES[i]}">${av(i)}<div><div class="gt">Agora é a vez de</div><div class="vn" style="font-size:${n>12?4.2:n>8?5.4:7}rem">${nm(i)}</div><div class="vs">${sub}</div></div></div>`;document.body.appendChild(d);tirarGanho.t=setTimeout(tirarGanho,TEMPO_VEZ);
+ if(depois)setTimeout(()=>{if(minha===sessao)depois()},TEMPO_VEZ-100)}
+const emPausa=()=>!$('#menu').hidden;
 function tirarGanho(){clearTimeout(tirarGanho.t);const d=$('#ganho');if(d)d.remove()}
 
 /* fecha a rodada: soma os pontos, salva e devolve a função do botão Continuar */
@@ -10044,13 +10055,14 @@ function perguntar(k,t,v,minha){const q=sacar(k,t),ops=embaralha(q.slice(1,6).ma
  modal(`<div class="perg" style="--t:${TEMAS[t].c}"><div class="esq"><div class="quem"></div><div class="enun" style="font-size:${q[0].length>95?2.3:q[0].length>65?2.6:3}rem">${esq(q[0])}</div><div class="rel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="38" fill="none" stroke="#DCE6EC" stroke-width="10"/><circle id="arco" cx="50" cy="50" r="38" fill="none" stroke-width="10" stroke-dasharray="238.760" transform="rotate(-90 50 50)"/><text id="seg" x="50" y="61" text-anchor="middle" font-family="Lilita" font-size="31" fill="#17324D"></text></svg><div class="msg" role="status"></div></div></div><div class="ops">${ops.map((o,i)=>`<button class="op" data-n="${i}" style="animation-delay:${i*.06}s"><span class="l">${LETRAS[i]}</span><span>${esq(o.x)}</span></button>`).join('')}</div></div>`);
  const arco=$('#arco'),sg=$('#seg'),bts=[...document.querySelectorAll('.op')],cab=cara=>{$('.quem').innerHTML=`${av(quem,cara)}<div><b>${nm(quem)} responde</b>${TEMAS[t].n}, ${PAISES[k].n}. Nível ${q[6]?'fácil':'médio ou difícil'}</div><div class="band" ${bandeira(k)}></div>`};
  $('.ops').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled&&!trava&&cron&&!cron.pausado)responder(+b.dataset.n)};
- function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;orientar(quem);cab();trava=false;$('.msg').innerHTML=`Valendo ${pontos(VALOR[tent])}`+(tent?'':'<br>Toque na resposta certa');
-  rel=relogio(minha,(s,p)=>{sg.textContent=s;arco.setAttribute('stroke',corTempo(s));arco.setAttribute('stroke-dashoffset',238.76*(1-p));$('.rel').classList.toggle('fim',s<=4&&s>0)},()=>responder(-1))}
+ function tentar(){if(minha!==sessao)return;if(tent&&emPausa()){setTimeout(tentar,300);return}quem=tent%2?1-v:v;orientar(quem);cab();$('.msg').innerHTML=`Valendo ${pontos(VALOR[tent])}`+(tent?'':'<br>Toque na resposta certa');
+  sg.textContent=TEMPO;arco.setAttribute('stroke',corTempo(TEMPO));arco.setAttribute('stroke-dashoffset',0);if(tent)mostrarVez(quem,`Valendo ${pontos(VALOR[tent])}`,minha,valer);else valer()}
+ function valer(){trava=false;rel=relogio(minha,(s,p)=>{sg.textContent=s;arco.setAttribute('stroke',corTempo(s));arco.setAttribute('stroke-dashoffset',238.76*(1-p));$('.rel').classList.toggle('fim',s<=4&&s>0)},()=>responder(-1))}
  function responder(n){if(trava)return;trava=true;rel.parar();$('.rel').classList.remove('fim');const ok=n>=0&&ops[n].c,st=S.p[quem].st[t];st[1]++;bts.forEach(b=>b.style.animation='none');
   if(ok){st[0]++;acabar(quem);return}
   if(n>=0){bts[n].disabled=true;bts[n].classList.add('ma')}cab(5);tent++;
   if(tent>=VALOR.length){acabar(-1);return}
-  Som.errado();$('.msg').innerHTML=(n<0?'O tempo acabou!':'Não é essa!')+`<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`;setTimeout(tentar,1900)}
+  Som.errado();$('.msg').innerHTML=(n<0?'O tempo acabou!':'Não é essa!')+`<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`;setTimeout(tentar,1300)}
  function acabar(g){const pts=g<0?0:VALOR[tent];S.jogados[k]={i:g,ok:g>=0};bts.forEach((b,i)=>{b.disabled=true;if(ops[i].c)b.classList.add('boa');else if(!b.classList.contains('ma'))b.classList.add('apaga')});
   if(g>=0)cab(1);$('.msg').innerHTML=g>=0?`Acertou!<br>Mais ${pontos(pts)} para ${nm(g)}`:'Ninguém acertou.<br>A resposta está em verde';
   const f=fechar(g,pts,k,v,minha);setTimeout(()=>{if(minha!==sessao||!$('.rel'))return;const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';b.style.marginLeft='auto';$('.rel').appendChild(b);b.onclick=()=>{b.disabled=true;f.seguir()}},700)}
@@ -10070,9 +10082,10 @@ async function desafio(v,minha){let l=Object.keys(MUNDO).filter(k=>MUNDO[k][4]&&
  await clique('#bVai');if(minha!==sessao)return;modal('');Som.baixar(true);let tent=0,quem=v,trava=true,rel=null;
  /* a dica fica na tela até o próximo erro ou o fim do desafio; menor durante a vez seguinte */
  function mostrarDica(fixa){const x=$('#dica');if(x)x.remove();if(!dica)return;const d=document.createElement('div');d.id='dica';d.className=fixa?'fixa':'';d.innerHTML=(dica.g==null?'':`<svg viewBox="0 0 24 24" style="transform:rotate(${dica.g}deg)"><path d="M12 2l8 9h-5v11H9V11H4z" fill="currentColor"/></svg>`)+`<span>${fixa?'Dica: '+dica.curta:dica.t}</span>`;$('#mapaBox').appendChild(d)}
- function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;rotulos.forEach((o,i)=>o.g=i===rotulos.length-1?1:0);Mapa.pedir();mostrarDica(true);S.vez=quem;paineis();S.vez=v;orientar(quem);trava=false;Mapa.ativar(true);
-  $('#faixa').innerHTML=`<span class="cr" id="cr"></span><span>${nm(quem)}, marque no mapa: <u>${nome}</u><small>Valendo ${pontos(VALOR[tent])}</small></span>`;const cr=$('#cr');
-  rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(null),TEMPO_MAPA)}
+ function tentar(){if(minha!==sessao)return;if(tent&&emPausa()){setTimeout(tentar,300);return}quem=tent%2?1-v:v;rotulos.forEach((o,i)=>o.g=i===rotulos.length-1?1:0);Mapa.pedir();mostrarDica(true);S.vez=quem;paineis();S.vez=v;orientar(quem);
+  $('#faixa').innerHTML=`<span class="cr" id="cr"></span><span>${nm(quem)}, marque no mapa: <u>${nome}</u><small>Valendo ${pontos(VALOR[tent])}</small></span>`;const cr=$('#cr');cr.textContent=TEMPO_MAPA;cr.style.background=corTempo(TEMPO_MAPA);
+  if(tent)mostrarVez(quem,`Valendo ${pontos(VALOR[tent])}`,minha,valer);else valer()}
+ function valer(){const cr=$('#cr');trava=false;Mapa.ativar(true);rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(null),TEMPO_MAPA)}
  toque=k=>{if(trava||marcas[k])return;Som.toque();fecharConf();Mapa.destacar(k);const d=document.createElement('div');d.id='confirma';d.innerHTML='<h3>É este?</h3><button class="bt branco" id="cNao">Não</button><button class="bt sol" id="cSim">Marcar</button>';$('#mapaBox').appendChild(d);
   $('#cNao').onclick=()=>{Som.toque();fecharConf();Mapa.destacar(null)};$('#cSim').onclick=()=>marcar(k)};
  function marcar(k){if(trava)return;trava=true;rel.parar();fecharConf();Mapa.destacar(null);Mapa.ativar(false);const st=S.p[quem].st[5];st[1]++;
@@ -10081,7 +10094,7 @@ async function desafio(v,minha){let l=Object.keys(MUNDO).filter(k=>MUNDO[k][4]&&
   if(tent>=VALOR.length){acabar(-1,err);return}
   Som.errado();$('#faixa').innerHTML=`<span>${err}<small>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}</small></span>`;
   if(k)mostrarDica(false);
-  setTimeout(tentar,k?3300:2300)}
+  setTimeout(tentar,k?2700:1500)}
  async function acabar(g,err){toque=null;dica=null;mostrarDica();const pts=g<0?0:VALOR[tent];marcas[alvo]='#1FA65A';rotulos.forEach(o=>o.g=0);rotulos.push({k:alvo,t:nome,c:'#14804A',g:2});Mapa.atualizar();const f=fechar(g,pts,alvo,v,minha);
   $('#faixa').innerHTML=g>=0?`Acertou! Mais ${pontos(pts)} para ${nm(g)}`:`<span>${err}<small>Ninguém achou. O país está em verde</small></span>`;
   await Mapa.irPais(alvo,1100);if(minha!==sessao)return;const d=document.createElement('div');d.id='confirma';d.innerHTML=`<div class="band" ${bandeira(alvo)}></div><h3>${nome}</h3><button class="bt sol" id="cSegue">${f.venceu?'Ver o resultado':'Continuar'}</button>`;$('#mapaBox').appendChild(d);$('#cSegue').onclick=()=>f.seguir()}
@@ -10097,10 +10110,11 @@ function desafioGrade(flag,v,minha){const usados=flag?S.bandeiras:S.capitais,tod
  modal(`<div class="perg gradeb" style="--t:${flag?'#C22F55':'#6A3FC0'}"><div class="cabg"><div class="quem"></div><div class="titg"><span>${flag?'Qual é a bandeira deste país?':'Qual é a capital deste país?'}</span><b class="lil" ${nome.length>18?'style="font-size:2.100rem"':''}>${nome}</b></div><div class="rel"><div class="msg" role="status"></div><span class="cr" id="cr"></span></div></div><div class="opg">${ops.map((k,i)=>flag?`<button class="bnd" data-n="${i}" aria-label="Bandeira ${i+1}"><span ${bandeira(k)}></span></button>`:`<button class="cap" data-n="${i}" ${CAPITAIS[k].split(' ').some(w=>w.length>10)?'style="font-size:1.550rem"':''}>${esq(CAPITAIS[k])}</button>`).join('')}</div></div>`);
  const cr=$('#cr'),bts=[...document.querySelectorAll('.opg button')],cab=c=>{$('.quem').innerHTML=`${av(quem,c)}<div><b>${nm(quem)}</b>${flag?'Desafio da bandeira':'Desafio da capital'}</div>`};
  $('.opg').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!trava&&cron&&!cron.pausado)marcar(+b.dataset.n)};
- function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;orientar(quem);cab();trava=false;$('.msg').textContent=`Valendo ${pontos(VALOR[tent])}`;rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(-1))}
+ function tentar(){if(minha!==sessao)return;if(tent&&emPausa()){setTimeout(tentar,300);return}quem=tent%2?1-v:v;orientar(quem);cab();$('.msg').textContent=`Valendo ${pontos(VALOR[tent])}`;cr.textContent=TEMPO;cr.style.background=corTempo(TEMPO);if(tent)mostrarVez(quem,`Valendo ${pontos(VALOR[tent])}`,minha,valer);else valer()}
+ function valer(){trava=false;rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(-1))}
  function marcar(n){if(trava)return;trava=true;rel.parar();const k=n<0?null:ops[n],st=S.p[quem].st[cat];st[1]++;if(k===alvo){st[0]++;acabar(quem,'');return}
   if(k){bts[n].disabled=true;bts[n].classList.add('ma');if(flag)bts[n].insertAdjacentHTML('beforeend',`<i>${nomePais(k)}</i>`);else bts[n].insertAdjacentHTML('beforeend',`<i>${nomePais(k)}</i>`)}cab(5);tent++;
-  if(tent>=VALOR.length){acabar(-1);return}Som.errado();$('.msg').innerHTML=`${k?'Essa é: '+nomePais(k):'O tempo acabou!'}<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`;setTimeout(tentar,2300)}
+  if(tent>=VALOR.length){acabar(-1);return}Som.errado();$('.msg').innerHTML=`${k?'Essa é: '+nomePais(k):'O tempo acabou!'}<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`;setTimeout(tentar,1700)}
  function acabar(g){const pts=g<0?0:VALOR[tent];bts.forEach((b,i)=>{b.disabled=true;if(ops[i]===alvo)b.classList.add('boa');else if(!b.classList.contains('ma'))b.classList.add('apaga')});if(g>=0)cab(1);
   $('.msg').innerHTML=g>=0?`Acertou!<br>Mais ${pontos(pts)}`:'Ninguém acertou.<br>A resposta está em verde';const f=fechar(g,pts,alvo,v,minha);
   setTimeout(()=>{if(minha!==sessao||!cr.isConnected)return;const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';cr.replaceWith(b);b.onclick=()=>{b.disabled=true;f.seguir()}},700)}

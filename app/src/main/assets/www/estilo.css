@@ -163,3 +163,9 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 @keyframes ganha{0%{transform:scale(.2) rotate(-12deg);opacity:0}14%{transform:scale(1.15) rotate(3deg);opacity:1}22%{transform:scale(1) rotate(0)}84%{transform:scale(1);opacity:1}100%{transform:scale(.7) translateY(-10rem);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gcx{animation:surge .2s}}
 .gcx.zero{--c:#4A5B6C;padding:1.8rem 3.5rem 2.2rem}.gav{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem}.gcx .gav .av{margin:0}.gz{font-family:Lilita;font-size:5rem;line-height:1.05;white-space:nowrap}
+
+/* troca de vez */
+.gcx.vez{display:flex;align-items:center;gap:2.4rem;padding:1.8rem 4rem 1.8rem 2.4rem;text-align:left;max-width:90%;animation:vez 1.5s both}.gcx.vez .av{width:14rem;height:14rem;margin:0;flex:none}
+.vez>div{min-width:0}.vez .gt{margin:0}.vn{overflow:hidden;text-overflow:ellipsis;padding-bottom:.4rem;font-family:Lilita;line-height:1.1;white-space:nowrap;text-shadow:0 .35rem 0 rgba(9,45,70,.35)}.vs{display:inline-block;margin-top:.7rem;background:var(--sol);color:var(--tinta);font-family:Lilita;font-size:2.2rem;padding:.4rem 1.6rem;border-radius:2rem;white-space:nowrap}
+@keyframes vez{0%{transform:scale(.3);opacity:0}13%{transform:scale(1.08);opacity:1}20%{transform:scale(1)}86%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gcx.vez{animation:surge .2s}}
