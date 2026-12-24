@@ -38,10 +38,10 @@ const Mapa=(()=>{
    if(s){g.strokeStyle='#fff';g.lineWidth=R*.28;g.lineCap='round';g.beginPath();if(s.ok){g.moveTo(px-R*.5,py);g.lineTo(px-R*.1,py+R*.42);g.lineTo(px+R*.55,py-R*.4)}else{g.moveTo(px-R*.4,py-R*.4);g.lineTo(px+R*.4,py+R*.4);g.moveTo(px+R*.4,py-R*.4);g.lineTo(px-R*.4,py+R*.4)}g.stroke()}
    else if(bandeiras[k])g.drawImage(bandeiras[k],px-R,py-R,2*R,2*R);
   }
-  if(rotulos)for(const o of rotulos){const t=rem*(o.g?2.300:1.250),px=vw/2+(MUNDO[o.k][1]-x)*esc(),py=vh/2+(MUNDO[o.k][2]-y)*esc();if(!o.g&&(px<0||py<0||px>vw||py>vh))continue;
+  if(rotulos)for(const o of rotulos){const t=rem*(o.g>1?2.300:o.g?1.600:1.250),px=vw/2+(MUNDO[o.k][1]-x)*esc(),py=vh/2+(MUNDO[o.k][2]-y)*esc();if(o.g<2&&(px<0||py<0||px>vw||py>vh))continue;
    g.font=t+'px Lilita, Nunito, sans-serif';const w=g.measureText(o.t).width+t*1.100,h=t*1.550,cx=Math.max(w/2+6,Math.min(vw-w/2-6,px)),cy=Math.max(h/2+6,Math.min(vh-h-t,py-h*.5-t*.9)),l=cx-w/2,c=cy-h/2,q=h*.32;
    g.beginPath();g.moveTo(l+q,c);g.arcTo(l+w,c,l+w,c+h,q);g.arcTo(l+w,c+h,l,c+h,q);const bx=Math.max(l+q+t*.4,Math.min(l+w-q-t*.4,px));g.lineTo(bx+t*.4,c+h);g.lineTo(bx,c+h+t*.6);g.lineTo(bx-t*.4,c+h);g.arcTo(l,c+h,l,c,q);g.arcTo(l,c,l+w,c,q);g.closePath();
-   g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=o.g?rem*.4:rem*.25;g.stroke();g.fillStyle=o.c;g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(o.t,cx,cy+t*.05)}
+   g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=o.g>1?rem*.4:rem*.25;g.stroke();g.fillStyle=o.c;g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(o.t,cx,cy+t*.05)}
  }
  function pedir(){if(!quadro)quadro=requestAnimationFrame(()=>{quadro=0;desenhar(false);clearTimeout(nitidoEm);nitidoEm=setTimeout(()=>desenhar(true),160)})}
  function medir(){rem=parseFloat(getComputedStyle(document.documentElement).fontSize);if(!box.offsetWidth)return;vw=box.offsetWidth;vh=box.offsetHeight;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=vw*dpr;cv.height=vh*dpr;limitar();pedir()}

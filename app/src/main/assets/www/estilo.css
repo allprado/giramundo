@@ -152,3 +152,4 @@ body.deitado{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(9
 #dica{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--sol);color:var(--tinta);border:.3rem solid #fff;border-radius:1.5rem;padding:.7rem 1.6rem;font-family:Lilita;font-size:2.4rem;line-height:1.1;display:flex;align-items:center;gap:.9rem;white-space:nowrap;box-shadow:0 .4rem 0 rgba(9,45,70,.45);animation:sobe .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}#dica svg{width:2.8rem;height:2.8rem;flex:none}
 /* janela alta em computador: faixa horizontal centralizada */
 body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
+#dica{bottom:auto;top:.8rem;animation:surge .25s}#dica.fixa{font-size:1.7rem;padding:.45rem 1.2rem;border-width:.25rem;animation:none}#dica.fixa svg{width:2rem;height:2rem}
