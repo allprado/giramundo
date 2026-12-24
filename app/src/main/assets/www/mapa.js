@@ -49,7 +49,8 @@ const Mapa=(()=>{
   g.save();g.setTransform(1,0,0,1,0,0);let r=null;for(const k in paises)if(g.isPointInPath(paises[k],mx,my)){r=k;break}g.restore();return{k:r}}
  const dedos=new Map();let ini=null,moveu=0,dist0=0;
  const virado=()=>document.body.classList.contains('virado');
- const pos=e=>{const b=cv.getBoundingClientRect(),p=[e.clientX-b.left,e.clientY-b.top];return virado()?[vw-p[0],vh-p[1]]:p};
+ const deitado=()=>document.body.classList.contains('deitado'); // página girada 90° porque o aparelho está em pé
+ const pos=e=>{const b=cv.getBoundingClientRect(),dx=e.clientX-b.left,dy=e.clientY-b.top,p=deitado()?[dy,vh-dx]:[dx,dy];return virado()?[vw-p[0],vh-p[1]]:p};
  cv.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);try{cv.setPointerCapture(e.pointerId)}catch(_){}dedos.set(e.pointerId,pos(e));if(dedos.size===1){moveu=0;ini=pos(e)}else moveu=99;dist0=0});
  cv.addEventListener('pointermove',e=>{if(!dedos.has(e.pointerId))return;const a=dedos.get(e.pointerId),p=pos(e),es=esc();
   if(dedos.size===1){moveu=Math.max(moveu,Math.hypot(p[0]-ini[0],p[1]-ini[1]));if(moveu>9){x-=(p[0]-a[0])/es;y-=(p[1]-a[1])/es}dedos.set(e.pointerId,p)}
@@ -62,5 +63,5 @@ const Mapa=(()=>{
  return{prontas,medir,pedir,voar,atualizar(){suja=true;pedir()},definirEstado(f){estado=f;suja=true},tocar(f){aoTocar=f},ativar(v){ativo=v;box.classList.toggle('ativo',v)},
   destacar(k){destaque=k;pedir()},irPais(k,ms){const p=PAISES[k];if(p&&!marcas)return voar(p.x,p.y,5,ms||900);const m=MUNDO[k],a=m[3];return voar(m[1],m[2],a>3e6?1.800:a>5e5?3:a>5e4?5.500:9,ms||900)},
   mudo(m){marcas=m;suja=true;document.body.classList.toggle('mudo',!!m);pedir()},irCont(c){const v=CONT[c].v;return voar(...v,700)},todo(){return voar(W/2,H/2,1,700)},
-  zoom(f){const n=Math.max(1,Math.min(14,z*f));voar(x,y,n,250)},ponto(k){const p=PAISES[k]&&!marcas?PAISES[k]:{x:MUNDO[k][1],y:MUNDO[k][2]},b=cv.getBoundingClientRect(),s=virado()?-1:1;return[b.left+vw/2+s*(p.x-x)*esc(),b.top+vh/2+s*(p.y-y)*esc()]},base(){if(suja||!base)refazer();return base}}
+  zoom(f){const n=Math.max(1,Math.min(14,z*f));voar(x,y,n,250)},ponto(k){const p=PAISES[k]&&!marcas?PAISES[k]:{x:MUNDO[k][1],y:MUNDO[k][2]},b=cv.getBoundingClientRect(),s=virado()?-1:1;const lx=vw/2+s*(p.x-x)*esc(),ly=vh/2+s*(p.y-y)*esc();return deitado()?[b.left+vh-ly,b.top+lx]:[b.left+lx,b.top+ly]},base(){if(suja||!base)refazer();return base}}
 })();

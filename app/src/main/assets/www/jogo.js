@@ -33,7 +33,7 @@ function modal(h){const m=$('#modal');m.innerHTML=h;m.hidden=!h}
 const CT=['#FFD23F','#FF5D73','#C3DD32','#FF9F45','#5CE1C6','#FFD23F','#FF8FC0','#C3DD32','#FF9F45'];
 $('#titulo').innerHTML=[...'Giramundo'].map((l,i)=>`<span style="color:${CT[i]};animation-delay:${i*.07}s">${l}</span>`).join('');
 function fundoInicio(){const c=$('#fundo'),g=c.getContext('2d');let t0=0;$('#bContinuar').hidden=!guarda.ler('gm_partida3');
- const f=t=>{if(tela!=='inicio')return;requestAnimationFrame(f);if(t-t0<33)return;t0=t;const w=innerWidth,h=innerHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const f=t=>{if(tela!=='inicio')return;requestAnimationFrame(f);if(t-t0<33)return;t0=t;const w=document.body.offsetWidth,h=document.body.offsetHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
   const b=Mapa.base(),H2=h*1.450,W2=H2*b.width/b.height,d=(Math.sin(t/14000)+1)/2*(W2-w);g.fillStyle='#1799BD';g.fillRect(0,0,w,h);g.drawImage(b,-d,-h*.2,W2,H2)};
  cancelAnimationFrame(fundoInicio.q);fundoInicio.q=requestAnimationFrame(f)}
 
@@ -193,8 +193,8 @@ function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pa
  $('#mSair').onclick=()=>{Som.toque();sessao++;cron=null;resolvePais=null;Som.baixar(false);fecharConf();modal('');$('#menu').hidden=true;mostrar('inicio')}}
 function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e 30 segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa ou achar sua bandeira ou capital entre 20 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
 
-$('#bJogar').onclick=()=>{Som.toque();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
-$('#bContinuar').onclick=()=>{Som.toque();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};
+$('#bJogar').onclick=()=>{Som.toque();travarPaisagem();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
+$('#bContinuar').onclick=()=>{Som.toque();travarPaisagem();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};
 $('#bRegras').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true})};$('#bMenu').onclick=()=>{Som.toque();abrirMenu()};
 $('#chips').innerHTML=`<button data-c="">Mundo</button>`+Object.keys(CONT).map(c=>`<button data-c="${c}" style="--k:${CONT[c].c}"><i></i>${CONT[c].n}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;Som.voo();b.dataset.c?Mapa.irCont(b.dataset.c):Mapa.todo()};
@@ -203,13 +203,20 @@ $('#zoom').onclick=e=>{const b=e.target.closest('button');if(b){Som.toque();Mapa
 /* confete */
 const festa=(()=>{const c=$('#festa'),g=c.getContext('2d');let ps=[],r=0,u=0;const cs=['#FFD23F','#FF5D73','#C3DD32','#5CE1C6','#fff','#FF8FC0','#9B5DE5'];
  function f(t){const d=Math.min(.05,(t-u)/1000);u=t;g.clearRect(0,0,c.width,c.height);ps=ps.filter(p=>p.y<c.height+30);for(const p of ps){p.vy+=c.height*1.100*d;p.vx*=.985;p.x+=p.vx*d;p.y+=p.vy*d;p.a+=p.w*d;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(1,Math.cos(p.a*2));g.fillStyle=p.c;p.q?g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66):(g.beginPath(),g.arc(0,0,p.s/2,0,7),g.fill());g.restore()}if(ps.length)r=requestAnimationFrame(f);else{r=0;g.clearRect(0,0,c.width,c.height)}}
- return{soltar(n){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}const h=c.height;for(let i=0;i<n;i++){const e=i%2,a=(e?-1:1)*(.15+Math.random()*.55),v=h*(1+Math.random()*.7);ps.push({x:e?c.width*.95:c.width*.05,y:h,vx:Math.sin(a)*v,vy:-Math.cos(a)*v,a:Math.random()*6,w:Math.random()*10-5,s:h*(.012+Math.random()*.014),c:cs[sorteia(7)],q:Math.random()<.7})}if(!r){u=performance.now();r=requestAnimationFrame(f)}},parar(){ps=[]}}})();
+ return{soltar(n){const w=document.body.offsetWidth,a0=document.body.offsetHeight;if(c.width!==w||c.height!==a0){c.width=w;c.height=a0}const h=c.height;for(let i=0;i<n;i++){const e=i%2,a=(e?-1:1)*(.15+Math.random()*.55),v=h*(1+Math.random()*.7);ps.push({x:e?c.width*.95:c.width*.05,y:h,vx:Math.sin(a)*v,vy:-Math.cos(a)*v,a:Math.random()*6,w:Math.random()*10-5,s:h*(.012+Math.random()*.014),c:cs[sorteia(7)],q:Math.random()<.7})}if(!r){u=performance.now();r=requestAnimationFrame(f)}},parar(){ps=[]}}})();
 
 /* sistema: botão voltar do Android, segundo plano, tamanho */
 window.voltar=function(){if(!$('#menu').hidden){const b=$('#rOk')||$('#mVolta');if(b)b.click();return 1}if(tela==='jogo'){if($('#fLista'))$('#fLista').click();else if($('#cNao'))$('#cNao').click();else if($('#fIni'))$('#fIni').click();else abrirMenu();return 1}if(tela==='cadastro'){mostrar('inicio');return 1}return 0};
 document.addEventListener('visibilitychange',()=>{Som.pausa(document.hidden);if(document.hidden&&cron)abrirMenu()});
-addEventListener('resize',()=>{if(tela==='jogo')Mapa.medir()});
+/* sempre em paisagem: em telas de toque na vertical, a página inteira é girada 90° */
+const toqueTela=matchMedia('(pointer:coarse)');
+function ajustarTela(){const f=document.activeElement;if(f&&f.tagName==='INPUT'&&f.type!=='checkbox')return; // teclado aberto muda a altura
+ const d=toqueTela.matches&&innerHeight>innerWidth,b=document.body;b.classList.toggle('deitado',d);document.documentElement.classList.toggle('empe',d);b.style.width=d?innerHeight+'px':'';b.style.height=d?innerWidth+'px':'';if(tela==='jogo')Mapa.medir()}
+addEventListener('resize',ajustarTela);addEventListener('orientationchange',()=>setTimeout(ajustarTela,250));document.addEventListener('focusout',()=>setTimeout(ajustarTela,300));
+/* no navegador do tablet ou celular, tela cheia permite travar o giro de verdade */
+function travarPaisagem(){const e=document.documentElement;if(!toqueTela.matches||document.fullscreenElement||!e.requestFullscreen||!document.fullscreenEnabled)return;
+ Promise.resolve(e.requestFullscreen({navigationUI:'hide'})).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{}).then(()=>setTimeout(ajustarTela,300))}
 addEventListener('contextmenu',e=>e.preventDefault());
 $('#mesa').checked=mesa;botoesMusica();
 Mapa.prontas.then(()=>Mapa.pedir());if(document.fonts)document.fonts.load('20px Lilita').catch(()=>{});
-mostrar('inicio');
+ajustarTela();mostrar('inicio');
