@@ -116,11 +116,11 @@ function relogio(minha,aoMudar,aoFim,total){total=total||TEMPO;const c={pausado:
 const corTempo=s=>s<=4?'#E0344B':s<=8?'#F08A00':'#1FA65A';
 
 /* pontos ganhos em destaque no centro da tela */
-function mostrarGanho(g,pts){tirarGanho();const d=document.createElement('div');d.id='ganho';d.setAttribute('role','status');d.innerHTML=`<div class="gcx" style="--c:${CORES[g]}">${av(g,1)}<div class="gn">+${pts}</div><div class="gt">${pts===1?'ponto':'pontos'} para ${nm(g)}</div></div>`;document.body.appendChild(d);tirarGanho.t=setTimeout(tirarGanho,2300)}
+function mostrarGanho(g,pts){tirarGanho();const d=document.createElement('div');d.id='ganho';d.setAttribute('role','status');d.innerHTML=g<0?`<div class="gcx zero"><div class="gav">${av(0,5)}${av(1,5)}</div><div class="gz">Ninguém pontuou!</div></div>`:`<div class="gcx" style="--c:${CORES[g]}">${av(g,1)}<div class="gn">+${pts}</div><div class="gt">${pts===1?'ponto':'pontos'} para ${nm(g)}</div></div>`;document.body.appendChild(d);tirarGanho.t=setTimeout(tirarGanho,2300)}
 function tirarGanho(){clearTimeout(tirarGanho.t);const d=$('#ganho');if(d)d.remove()}
 
 /* fecha a rodada: soma os pontos, salva e devolve a função do botão Continuar */
-function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push([k,pts]);mostrarGanho(g,pts);Som.certo();festa.soltar(70)}else Som.errado();
+function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push([k,pts]);mostrarGanho(g,pts);Som.certo();festa.soltar(70)}else{mostrarGanho(-1,0);Som.errado()}
  const venceu=g>=0&&p.pts>=S.meta;S.rodada++;S.vez=1-v;guarda.por('gm_partida3',venceu?null:S);
  return{venceu,async seguir(){tirarGanho();Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
 
