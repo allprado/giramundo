@@ -25,7 +25,7 @@ function mudarMesa(v){mesa=v;guarda.por('gm_mesa',v?1:null);$('#mesa').checked=v
 function botoesMusica(){const on=Som.estado().musica;document.querySelectorAll('.bmus').forEach(b=>{b.setAttribute('aria-label',on?'Desligar a música':'Ligar a música');b.classList.toggle('off',!on);b.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor">${TEMAS[4].i}${on?'':'<path d="M3 3L21 21" stroke="#fff" stroke-width="6"/><path d="M3 3L21 21" stroke="#E0344B" stroke-width="3" stroke-linecap="round"/>'}</svg>Música ${on?'ligada':'desligada'}`})}
 document.querySelectorAll('.bmus').forEach(b=>b.onclick=()=>{Som.alternar('m');Som.init();Som.toque();botoesMusica()});
 $('#mesa').onchange=e=>{Som.toque();mudarMesa(e.target.checked)};
-function mostrar(t){tela=t;orientar(0);Mapa.mudo(null);toque=null;const dv=$('#dica');if(dv)dv.remove();for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
+function mostrar(t){tela=t;tirarGanho();orientar(0);Mapa.mudo(null);toque=null;const dv=$('#dica');if(dv)dv.remove();for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
 function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),2200)}
 function modal(h){const m=$('#modal');m.innerHTML=h;m.hidden=!h}
 
@@ -115,10 +115,14 @@ function relogio(minha,aoMudar,aoFim,total){total=total||TEMPO;const c={pausado:
  const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0)Som.segundo(s<=5)}aoMudar(s,Math.max(0,resta)/total);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
 const corTempo=s=>s<=4?'#E0344B':s<=8?'#F08A00':'#1FA65A';
 
+/* pontos ganhos em destaque no centro da tela */
+function mostrarGanho(g,pts){tirarGanho();const d=document.createElement('div');d.id='ganho';d.setAttribute('role','status');d.innerHTML=`<div class="gcx" style="--c:${CORES[g]}">${av(g,1)}<div class="gn">+${pts}</div><div class="gt">${pts===1?'ponto':'pontos'} para ${nm(g)}</div></div>`;document.body.appendChild(d);tirarGanho.t=setTimeout(tirarGanho,2300)}
+function tirarGanho(){clearTimeout(tirarGanho.t);const d=$('#ganho');if(d)d.remove()}
+
 /* fecha a rodada: soma os pontos, salva e devolve a função do botão Continuar */
-function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push([k,pts]);Som.certo();festa.soltar(70)}else Som.errado();
+function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push([k,pts]);mostrarGanho(g,pts);Som.certo();festa.soltar(70)}else Som.errado();
  const venceu=g>=0&&p.pts>=S.meta;S.rodada++;S.vez=1-v;guarda.por('gm_partida3',venceu?null:S);
- return{venceu,async seguir(){Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
+ return{venceu,async seguir(){tirarGanho();Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
 
 /* pergunta: até 5 tentativas alternadas, valendo 5, 4, 3, 2 e 1 */
 function sacar(k,t){const id=k+t,b=PERGUNTAS[k][t];let u=usadas[id]||[];if(u.length>=b.length)u=u.slice(-1);const l=b.map((_,i)=>i).filter(i=>!u.includes(i)),f=l.filter(i=>b[i][6]),m=l.filter(i=>!b[i][6]),q=f.length&&(!m.length||Math.random()<1/3)?f:m,i=q[sorteia(q.length)];u.push(i);usadas[id]=u;guarda.por('gm_usadas',usadas);return b[i]}
