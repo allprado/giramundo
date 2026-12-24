@@ -1,0 +1,630 @@
+@BR
+Que elevador liga a Cidade Alta à Cidade Baixa em Salvador?|Lacerda|mon
+Que parque piauiense guarda milhares de pinturas rupestres?|Serra da Capivara|par
+Que arquipélago pernambucano é famoso pela Baía do Sancho?|Fernando de Noronha|pra
+Que museu suspenso fica na avenida Paulista?|Masp|mus
+Que cidade gaúcha é famosa pelo Natal Luz?|Gramado|cid
+Que roedor é o maior do mundo e vive em parques brasileiros?|Capivara|Paca|Cutia|Preá|Castor
+Que árvore deu nome ao país?|Pau-brasil|Ipê|Jequitibá|Seringueira|Araucária
+Que presidente se matou em 1954?|Getúlio Vargas|lid
+Que marinheiro liderou a Revolta da Chibata?|João Cândido|lid
+Que presidente construiu Brasília?|Juscelino Kubitschek|lid
+Em que ano começou a ditadura militar?|1964|ano
+Que alferes foi enforcado pela Inconfidência Mineira?|Tiradentes|lid
+Quem escreveu "Grande Sertão: Veredas"?|Guimarães Rosa|esm
+Que cantora baiana ficou famosa com "Canto da Cidade"?|Daniela Mercury|caf
+Quem compôs "Garota de Ipanema" com Vinicius de Moraes?|Tom Jobim|cmp
+Que atriz foi indicada ao Oscar por "Central do Brasil"?|Fernanda Montenegro|atz
+Que ginasta é a maior medalhista olímpica do país?|Rebeca Andrade|ata
+@AR
+Que cataratas têm a Garganta do Diabo?|Iguaçu|cac
+Que trem turístico cruza as alturas de Salta?|Trem das Nuvens|Transiberiana|Bernina Express|Maria-Fumaça|Orient Express
+Que lago fica em Bariloche?|Nahuel Huapi|lag
+Que parque de La Rioja preserva dinossauros e penhascos vermelhos?|Talampaya|par
+Que palácio rosa é a sede do governo?|Casa Rosada|cas
+Que esporte a cavalo com um cesto é o nacional?|Pato|Polo|Rodeio|Hipismo|Buzkashi
+Que médico argentino popularizou a ponte de safena?|René Favaloro|Christiaan Barnard|Carlos Chagas|Euryclides Zerbini|Denton Cooley
+Que general criou a bandeira nacional?|Manuel Belgrano|lid
+Que caudilho governou Buenos Aires no século XIX?|Juan Manuel de Rosas|lid
+Em que ano começou a última ditadura militar?|1976|ano
+Que presidente assumiu com a volta da democracia em 1983?|Raúl Alfonsín|lid
+Que nazista foi capturado perto de Buenos Aires em 1960?|Adolf Eichmann|lid
+Quem escreveu "O Jogo da Amarelinha"?|Julio Cortázar|esm
+Que cantor de tango morreu em 1935 em Medellín?|Carlos Gardel|can
+Que biscoito recheado de doce de leite é típico?|Alfajor|doc
+Que craque fez o gol da "Mão de Deus"?|Diego Maradona|fut
+Que produtor faz sessões numeradas com cantores?|Bizarrap|can
+@CL
+Que vale perto de San Pedro lembra a superfície lunar?|Vale da Lua|par
+Que capelas naturais de mármore ficam em um lago?|Capelas de Mármore|cav
+Que torre é a mais alta da América do Sul, em Santiago?|Gran Torre Santiago|mon
+Que cidade vizinha a Valparaíso sedia um festival da canção?|Viña del Mar|cid
+Que observatório de radiotelescópios fica no deserto?|ALMA|Hubble|Arecibo|Mauna Kea|Palomar
+Que coquetel de limão os chilenos disputam com os peruanos?|Pisco sour|Mojito|Caipirinha|Daiquiri|Margarita
+Que náufrago de uma ilha chilena inspirou Robinson Crusoé?|Alexander Selkirk|James Cook|William Bligh|John Smith|Henry Morgan
+Que herói naval morreu no combate de Iquique?|Arturo Prat|lid
+Que presidente foi a primeira mulher no cargo?|Michelle Bachelet|lif
+Em que ano ocorreu o plebiscito do "Não"?|1988|ano
+Que líder mapuche venceu Valdivia?|Lautaro|lid
+Que presidente reformista se matou em 1891?|José Manuel Balmaceda|lid
+Que cantor foi morto após o golpe de 1973?|Víctor Jara|can
+Quem escreveu "Os Detetives Selvagens"?|Roberto Bolaño|esm
+Que atacante chileno jogou no Barcelona e no Arsenal?|Alexis Sánchez|fut
+Que torta de milho é típica?|Pastel de choclo|prt
+Que tenista ganhou dois ouros em Atenas 2004?|Nicolás Massú|atl
+@PE
+Que montanha listrada virou febre entre turistas?|Vinicunca|mta
+Que oásis com lagoa fica no meio das dunas?|Huacachina|lag
+Que ilhas abrigam leões-marinhos e pinguins no Pacífico?|Ballestas|pra
+Que terraços circulares incas ficam perto de Cusco?|Moray|rui
+Que praça principal fica no centro da antiga capital inca?|Praça de Armas de Cusco|mer
+Que cachorro peruano se destaca por qual característica?|Não ter pelos|Ter seis patas|Não latir|Mudar de cor|Ter cauda dupla
+Que grande civilização fazia cirurgias no crânio ao sul de Lima?|Paracas|Asteca|Romana|Viking|Olmeca
+Que rebelde indígena liderou uma revolta em 1780?|Túpac Amaru II|lid
+Que presidente fugiu para o Japão em 2000?|Alberto Fujimori|lid
+Que batalha de 1824 encerrou o domínio espanhol?|Ayacucho|gue
+Que embaixada foi tomada por guerrilheiros em 1996?|Do Japão|Dos EUA|Da França|Do Brasil|Da Rússia
+Que irmão disputou o trono com Atahualpa?|Huáscar|lid
+Que carne salteada com batata frita é típica?|Lomo saltado|prt
+Que chef divulgou a cozinha peruana?|Gastón Acurio|Alex Atala|Ferran Adrià|Jamie Oliver|Paul Bocuse
+Que cantora de "La Flor de la Canela" é ícone?|Chabuca Granda|caf
+Que atacante é o maior artilheiro da seleção?|Paolo Guerrero|fut
+Que poeta escreveu "Trilce"?|César Vallejo|esm
+@CO
+Que igreja neogótica fica sobre um cânion em Ipiales?|Las Lajas|tem
+Que parque arqueológico tem estátuas misteriosas no sul?|San Agustín|rui
+Que cidade perdida se alcança em dias de trilha?|Ciudad Perdida|rui
+Que parque tem praias junto à selva, perto de Santa Marta?|Tayrona|par
+Que morro com igreja se sobe de funicular em Bogotá?|Monserrate|mta
+Que palma altíssima cresce no vale do Cocora?|Palma-de-cera|Coqueiro-anão|Tamareira|Açaizeiro|Carnaúba
+Que festa de Medellín desfila arranjos carregados nas costas?|Feira das Flores|Oktoberfest|Tomatina|Holi|Songkran
+Que líder morto em 1948 provocou o Bogotazo?|Jorge Eliécer Gaitán|lid
+Que guerra civil ocorreu de 1899 a 1902?|Guerra dos Mil Dias|gue
+Que heroína foi executada pelos espanhóis em 1817?|Policarpa Salavarrieta|lif
+Que presidente recebeu o Nobel da Paz de 2016?|Juan Manuel Santos|lid
+Que prédio foi tomado pelo M-19 em 1985?|Palácio da Justiça|Museu do Ouro|Aeroporto|Catedral|Estádio
+Que prato reúne feijão, arroz, ovo, chouriço e abacate?|Bandeja paisa|prt
+Que cantor lançou "Mi Gente"?|J Balvin|can
+Que meia foi artilheiro da Copa de 2014?|James Rodríguez|fut
+Que ciclista venceu o Tour de France de 2019?|Egan Bernal|atl
+Que novela colombiana ganhou versões no mundo todo?|Yo soy Betty, la fea|fil
+@BO
+Que ilha sagrada fica no lago navegável do país?|Ilha do Sol|pra
+Que forte pré-inca esculpido na rocha é patrimônio da Unesco?|Samaipata|rui
+Que missões coloniais ficam na região de Chiquitos?|Missões Jesuíticas|tem
+Que parque amazônico é um dos mais biodiversos do mundo?|Madidi|par
+Que cemitério de trens fica perto do deserto de sal?|Cemitério de trens de Uyuni|mus
+Que golfinho vive em rios bolivianos?|Boto|Orca|Toninha|Narval|Beluga
+Que lutadoras de saia rodada atraem turistas?|Cholitas|Valquírias|Amazonas|Geishas|Gladiadoras
+Que marechal venceu em Ayacucho e presidiu o país?|Antonio José de Sucre|lid
+Que revolução de 1952 deu voto aos indígenas?|Revolução Nacional|gue
+Que estado brasileiro foi comprado da Bolívia em 1903?|Acre|Rondônia|Mato Grosso|Roraima|Amapá
+Que líder indígena cercou La Paz em 1781?|Túpac Katari|lid
+Que ditador governou nos anos 1970?|Hugo Banzer|lid
+Que sopa de amendoim é típica?|Sopa de maní|prt
+Que festa em La Paz homenageia Jesus com danças?|Gran Poder|fes
+Que grupo folclórico é o mais famoso do país?|Los Kjarkas|ban
+Quem fez o único gol do país em Copas, em 1994?|Erwin Sánchez|fut
+Que estádio é famoso pela altitude?|Hernando Siles|mon
+@MX
+Que ruínas maias ficam à beira do mar do Caribe?|Tulum|rui
+Que cânion do norte é cruzado por um trem famoso?|Barrancas del Cobre|cac
+Que cidade colonial tem um beco do beijo e múmias?|Guanajuato|cid
+Que basílica recebe milhões de devotos na capital?|Guadalupe|tem
+Que cascatas petrificadas ficam em Oaxaca?|Hierve el Agua|cac
+Que inseto é comido torrado com limão?|Gafanhoto|Barata-d'água|Joaninha|Borboleta|Mosquito
+Que anfíbio que se regenera vive em canais da capital?|Axolote|Sapo-cururu|Rã-touro|Tritão|Salamandra-gigante
+Que imperador asteca recebeu os espanhóis?|Montezuma II|lid
+Que presidente indígena liderou a Reforma?|Benito Juárez|lid
+Que revolucionário do norte atacou os EUA em 1916?|Pancho Villa|lid
+Que mulher foi intérprete dos conquistadores?|Malinche|lif
+Que grupo se rebelou em Chiapas em 1994?|Zapatistas|org
+Que diretor fez "A Forma da Água"?|Guillermo del Toro|dir
+Que cantor popularizou os corridos tumbados?|Peso Pluma|can
+Que ator de comédias era o "Carlitos mexicano"?|Cantinflas|ato
+Quem escreveu "Pedro Páramo"?|Juan Rulfo|esm
+Que goleiro parou o Brasil na Copa de 2014?|Guillermo Ochoa|fut
+@US
+Que ponte vermelha é símbolo de São Francisco?|Golden Gate|pon
+Que parque fica no coração de Manhattan?|Central Park|par
+Que parque da Califórnia tem o paredão El Capitan?|Yosemite|par
+Que escultura espelhada em forma de feijão fica em Chicago?|Cloud Gate|mon
+Que arco gigante fica em St. Louis?|Gateway Arch|mon
+Que dia as crianças pedem doces fantasiadas?|31 de outubro|25 de dezembro|4 de julho|14 de fevereiro|1º de abril
+Que roedor "prevê" a primavera em fevereiro?|Marmota|Esquilo|Castor|Porquinho-da-índia|Rato
+Que líder fez o discurso "Eu tenho um sonho"?|Martin Luther King|lid
+Em que cidade John Kennedy foi assassinado?|Dallas|cid
+Que ataque japonês levou o país à Segunda Guerra?|Pearl Harbor|gue
+Que revolta de colonos jogou chá ao mar?|Festa do Chá de Boston|gue
+Em que ano ocorreram os ataques às Torres Gêmeas?|2001|ano
+Que rapper de Compton fez o show do Super Bowl de 2025?|Kendrick Lamar|can
+Que série traz crianças de Hawkins e o Mundo Invertido?|Stranger Things|fil
+Que diretor fez "Tubarão" e "E.T."?|Steven Spielberg|dir
+Que nadador tem 23 ouros olímpicos?|Michael Phelps|atl
+Que escritora ganhou o Nobel com "Amada"?|Toni Morrison|esf
+@CA
+Que estrada entre geleiras liga Banff a Jasper?|Icefields Parkway|Rota 66|Garden Route|Stelvio|Transfăgărășan
+Que basílica de Montreal tem interior azul?|Notre-Dame de Montreal|tem
+Que ilha do oeste abriga a cidade de Victoria?|Ilha de Vancouver|pra
+Que ponte liga a Ilha do Príncipe Eduardo ao continente?|Ponte da Confederação|pon
+Que parque de Vancouver é cercado por um calçadão?|Stanley Park|par
+Que leite vem em qual embalagem curiosa em algumas províncias?|Saco plástico|Lata|Garrafa de barro|Barril|Tubo
+Que pizza com fruta foi criada no país?|Havaiana|Marguerita|Siciliana|Portuguesa|Calabresa
+Que batalha de 1759 deu Quebec aos ingleses?|Planícies de Abraão|gue
+Que líder métis foi enforcado em 1885?|Louis Riel|lid
+Que atleta de perna amputada correu contra o câncer?|Terry Fox|atl
+Que primeiro-ministro foi o primeiro do país?|John A. Macdonald|lid
+Que praia normanda coube aos canadenses no Dia D?|Juno|pra
+Que cantora gravou "My Heart Will Go On"?|Céline Dion|caf
+Que diretor canadense fez "Titanic" e "Avatar"?|James Cameron|dir
+Que contista ganhou o Nobel de 2013?|Alice Munro|esf
+Que ator é o Deadpool?|Ryan Reynolds|ato
+Que jogador de hóquei é "The Great One"?|Wayne Gretzky|atl
+@CU
+Que capitólio de cúpula domina Havana?|Capitólio Nacional|mon
+Que cidade foi fundada por franceses e tem baía?|Cienfuegos|cid
+Que ilhota tem praias e flamingos ligada por um aterro?|Cayo Coco|pra
+Que santuário guarda a padroeira do país?|El Cobre|tem
+Que baía foi palco da invasão de 1961?|Praia Girón|pra
+Que sorveteria estatal é ponto de encontro em Havana?|Coppelia|Häagen-Dazs|Freddo|Grom|Ben & Jerry's
+Que jogo de mesa se vê nas calçadas?|Dominó|Xadrez chinês|Gamão|Sinuca|Dardos
+Que comandante da revolução sumiu em avião em 1959?|Camilo Cienfuegos|lid
+Que líder iniciou a guerra de 1868 libertando seus escravizados?|Carlos Manuel de Céspedes|lid
+Que quartel Fidel atacou em 1953?|Moncada|gue
+Que barco levou os guerrilheiros do México em 1956?|Granma|Kon-Tiki|Mayflower|Santa Maria|Bounty
+Quem sucedeu Fidel na presidência?|Raúl Castro|lid
+Que cantora era a "Rainha da Salsa"?|Celia Cruz|caf
+Que prato mistura arroz e feijão-preto?|Moros y cristianos|prt
+Que escritor fez "O Século das Luzes"?|Alejo Carpentier|esm
+Que boxeador foi tricampeão olímpico dos pesados?|Teófilo Stevenson|atl
+Que dança de casal nasceu nos anos 1950 com Pérez Prado?|Mambo|dan
+@UY
+Que teatro histórico fica na Cidade Velha da capital?|Teatro Solís|mon
+Que prédio de 1928 foi o mais alto da América do Sul?|Palácio Salvo|mon
+Que fortaleza portuguesa fica em Rocha?|Santa Teresa|cas
+Que cidade tem fontes termais no norte?|Termas de Daymán|cid
+Que balneário foi fundado por um alquimista?|Piriápolis|pra
+Quanto dura, em média, o hino nacional completo?|Mais de 4 minutos|30 segundos|1 minuto|15 minutos|Meia hora
+Que navegador deu nome ao estreito e avistou Montevidéu em 1520?|Fernão de Magalhães|Vasco da Gama|James Cook|Francis Drake|Américo Vespúcio
+Que grupo de 33 homens lutou contra o Brasil?|Trinta e Três Orientais|org
+Que presidente criou o Estado de bem-estar no início do século XX?|José Batlle y Ordóñez|lid
+Em que ano começou a ditadura militar?|1973|ano
+Que povo indígena habitava a região?|Charruas|pov
+Que tratado reconheceu a independência em 1828?|Convenção Preliminar de Paz|tra
+Que atacante mordeu Chiellini em 2014?|Luis Suárez|fut
+Que murgas são atração de qual festa?|Carnaval de Montevidéu|fes
+Que pintor criou o universalismo construtivo?|Joaquín Torres García|pin
+Que escritora criou "Gosma Rosa"?|Fernanda Trías|esf
+Que capitão liderou a virada no Maracanã?|Obdulio Varela|fut
+@VE
+Que caverna abriga pássaros guácharos?|Caverna do Guácharo|cav
+Que colônia de estilo alemão fica nas montanhas?|Colonia Tovar|cid
+Que parque da capital é uma montanha verde?|El Ávila|par
+Que lagoa fica em Canaima, com cachoeiras?|Lagoa de Canaima|lag
+Que praia de Margarita é famosa pelo kitesurf?|El Yaque|pra
+Que cacau venezuelano é dos mais valiosos?|Chuao|Forastero|Bahia|Trinitário|Ghana
+Que cobra gigante vive nos Llanos?|Sucuri|Naja|Píton-real|Jiboia-anã|Cascavel
+Que mestre de Bolívar era pedagogo?|Simón Rodríguez|lid
+Que general liderou a separação da Grã-Colômbia?|José Antonio Páez|lid
+Que ditador governou de 1908 a 1935?|Juan Vicente Gómez|lid
+Que ditador caiu em 1958?|Marcos Pérez Jiménez|lid
+Que navegador batizou a costa em 1499?|Alonso de Ojeda|exp
+Que prato leva arroz, feijão-preto, carne e banana?|Pabellón criollo|prt
+Que artista cinético fez obras com cores?|Carlos Cruz-Diez|pin
+Que saltadora bateu o recorde mundial do salto triplo?|Yulimar Rojas|ata
+Que palitos de queijo empanados são típicos?|Tequeños|prt
+Que ator viveu o terrorista Carlos no cinema?|Édgar Ramírez|ato
+@PY
+Que cachoeiras ficam perto de Ciudad del Este?|Monday|cac
+Que cidade é a capital do carnaval no sul?|Encarnación|cid
+Que palácio do governo lembra o Louvre?|Palácio de López|cas
+Que estádio abriga o museu do futebol sul-americano?|Museu da Conmebol|mus
+Que balneário fica às margens do lago?|San Bernardino|cid
+Que energia abastece quase todo o país?|Hidrelétrica|Nuclear|Eólica|Carvão|Solar
+Que animal lendário da sesta assusta crianças?|Jasy Jatere|Saci|Yeti|Chupacabra|Curupira
+Que batalha final matou Solano López?|Cerro Corá|gue
+Que irlandesa foi companheira de López?|Eliza Lynch|lif
+Que batalha teve crianças como soldados em 1869?|Acosta Ñu|gue
+Que marechal venceu a Guerra do Chaco?|José Félix Estigarribia|lid
+Que ex-bispo virou presidente em 2008?|Fernando Lugo|lid
+Que goleiro batia faltas e pênaltis?|José Luis Chilavert|fut
+Que violonista e compositor criou "La Catedral"?|Agustín Barrios|cmp
+Que dança equilibra garrafas na cabeça?|Dança da garrafa|dan
+Que caldo de fubá com bolinhas é típico?|Vori vori|prt
+Que escritora espanhola radicada ali é referência?|Josefina Plá|esf
+@EC
+Que ruínas incas são as principais do país?|Ingapirca|rui
+Que cidade tem um balanço à beira do abismo?|Baños|cid
+Que laguna verde ocupa uma cratera?|Quilotoa|lag
+Que trem descia zigue-zagues na Nariz do Diabo?|Trem Nariz do Diabo|Orient Express|Trem das Nuvens|Flåm|Bernina
+Que estátua alada de Maria domina Quito?|Virgem do Panecillo|mon
+Que iguana única nada no mar?|Iguana-marinha|Iguana-verde|Teiú|Dragão-de-komodo|Lagarto-basilisco
+Que flor o país exporta em grande quantidade?|Rosa|Tulipa|Lótus|Girassol|Cravo-da-índia
+Que presidente conservador foi morto a facão em 1875?|Gabriel García Moreno|lid
+Que líder liberal construiu a ferrovia e foi linchado?|Eloy Alfaro|lid
+Que hacker viveu na embaixada em Londres?|Julian Assange|lid
+Que presidente governou de 2007 a 2017?|Rafael Correa|lid
+Que amante de Bolívar era "a libertadora do Libertador"?|Manuela Sáenz|lif
+Que marchador venceu os 20 km em Atlanta 1996?|Jefferson Pérez|atl
+Que ciclista foi ouro em Tóquio 2020?|Richard Carapaz|atl
+Que sopa de atum com mandioca cura ressaca?|Encebollado|prt
+Que festa de Latacunga tem uma figura a cavalo?|Mama Negra|fes
+Que porco assado inteiro é vendido nas ruas?|Hornado|prt
+@JM
+Que rio se desce em balsas de bambu em Portland?|Rio Grande|lag
+Que mansão assombrada fica perto de Montego Bay?|Rose Hall|cas
+Que bar em penhasco é famoso pelo pôr do sol?|Rick's Café|mon
+Que baía brilha à noite em Falmouth?|Lagoa Luminosa|lag
+Que vila natal de Bob Marley recebe visitantes?|Nine Mile|cid
+Que árvore nacional dá madeira azulada?|Lignum vitae|Mogno|Ébano|Teca|Cedro
+Que licor de café leva nome de um povo?|Tia Maria|Kahlúa|Baileys|Amarula|Cointreau
+Que líder quilombola é heroína nacional?|Nanny|lif
+Que pregador liderou a rebelião de Morant Bay?|Paul Bogle|lid
+Que pastor liderou a revolta do Natal de 1831?|Sam Sharpe|lid
+Que povo indígena vivia na ilha?|Tainos|pov
+Quem foi o primeiro chefe de governo após a independência?|Alexander Bustamante|lid
+Que cantor lançou "It Wasn't Me"?|Shaggy|can
+Que velocista ganhou os 100 m em 2008, 2012 e brilhou aos 35?|Shelly-Ann Fraser-Pryce|ata
+Que banda de Marley incluía Peter Tosh?|The Wailers|ban
+Que modelo e cantora fez "Slave to the Rhythm"?|Grace Jones|caf
+Que pastel de carne amarelo é popular?|Jamaican patty|prt
+@AG
+Que arco natural fica em uma península atlântica?|Ponte do Diabo|mta
+Que catedral de duas torres domina a capital?|São João Divino|tem
+Que forte vigia a entrada do porto principal?|Fort James|cas
+Que antigo engenho virou museu?|Betty's Hope|mus
+Que praia é famosa por beach bars em Antígua?|Dickenson Bay|pra
+Que regata reúne iates em abril?|Antigua Sailing Week|America's Cup|Volvo Race|Sydney-Hobart|Fastnet
+Que fruta pequena e doce é símbolo?|Abacaxi-preto|Banana-roxa|Manga-rosa|Kiwi|Pitaia
+Que escravizado planejou uma revolta em 1736?|Prince Klaas|lid
+Quem foi o primeiro chefe de governo?|Vere Bird|lid
+Que família inglesa arrendou Barbuda?|Codrington|pov
+Que povo vivia ali antes de Colombo?|Aruaques|pov
+Que cultura econômica Codrington ampliou em 1674?|Cana-de-açúcar|Café|Trigo|Algodão|Chá
+Que arremessador alto foi terror dos rebatedores?|Curtly Ambrose|atl
+Que ritmo de festa domina o carnaval local?|Soca|dan
+Que rebatedor também jogou pela seleção de futebol?|Viv Richards|atl
+Que ensopado leva verduras e carne salgada?|Pepperpot antiguano|prt
+Que banda de soca anima os carnavais da ilha desde os anos 1980?|Burning Flames|ban
+@BS
+Que escadaria foi talhada por escravizados em Nassau?|Escadaria da Rainha|mon
+Que ilha tem as misteriosas pedras submersas?|Bimini|pra
+Que gruta de Exuma apareceu em filme de James Bond?|Gruta Thunderball|cav
+Que mosteiro fica no ponto mais alto?|The Hermitage|tem
+Que parque marinho protege cays desde 1958?|Exuma Cays|par
+Que tubarões grandes se veem em Tiger Beach?|Tigre|Baleia|Lixa-anão|Duende|Peregrino
+Que ilha é famosa pela terceira maior barreira de corais?|Andros|New Providence|Grand Bahama|Cat|Inagua
+Que líder levou o país à independência?|Lynden Pindling|lid
+Que governador caçou os piratas em 1718?|Woodes Rogers|lid
+Que ex-rei britânico governou as ilhas na Segunda Guerra?|Duque de Windsor|lid
+Que furacão devastou Abaco em 2019?|Dorian|Katrina|Sandy|Andrew|Irma
+Que povo encontrou Colombo?|Lucaios|pov
+Que ritmo tocado com serrote é típico?|Rake-and-scrape|dan
+Que grupo gravou "Who Let the Dogs Out"?|Baha Men|ban
+Que velocista venceu os 400 m em 2016 e 2020?|Shaunae Miller-Uibo|ata
+Que bolo com calda de rum é típico?|Guava duff|doc
+Que cantor de rock tem raízes e casa em Eleuthera?|Lenny Kravitz|can
+@BB
+Que mansão jacobina do século XVII se visita?|St. Nicholas Abbey|cas
+Que jardim fica em uma dolina coberta de plantas?|Hunte's Gardens|par
+Que sinagoga do século XVII fica na capital?|Nidhe Israel|tem
+Que caverna abre para o mar no norte?|Animal Flower Cave|cav
+Que vila de pescadores serve peixe às sextas?|Oistins|cid
+Que fruta cítrica foi criada na ilha?|Toranja|Limão|Laranja|Tangerina|Kiwi
+Que árvore de raízes "barbadas" teria nomeado a ilha?|Figueira|Mangueira|Coqueiro|Cedro|Mogno
+Que escravizado liderou a revolta de 1816?|Bussa|lid
+Que primeira-ministra conduziu a mudança de 2021?|Mia Mottley|lif
+Que líder da independência está na nota?|Errol Barrow|lid
+Que presidente americano visitou a ilha aos 19 anos?|George Washington|lid
+Que navegador português avistou a ilha em 1536?|Pedro a Campos|exp
+Que polenta com quiabo é prato nacional com peixe?|Cou-cou|prt
+Que escritor fez "No Castelo da Minha Pele"?|George Lamming|esm
+Que ritmo local usa tambores e flauta?|Tuk|dan
+Que corredor foi bronze nos 100 m em 2000?|Obadele Thompson|atl
+Que artista de Barbados canta soca em "Ragga Ragga"?|Red Plastic Bag|can
+@BZ
+Que caverna sagrada tem um esqueleto de cristal?|Actun Tunichil Muknal|cav
+Que ruínas têm rosto de jade e templo do deus Sol?|Altun Ha|rui
+Que ilhota perto da barreira de corais é a mais visitada?|Ambergris Caye|pra
+Que sítio maia se alcança por balsa manual?|Xunantunich|rui
+Que vila tem praia comprida e fina no sul?|Placencia|cid
+Que comunidade de carroças planta alimentos no país?|Menonitas|Amish|Quakers|Mórmons|Hare Krishna
+Que figura humana aparece na bandeira?|Dois homens com ferramentas|Uma rainha|Um guerreiro|Um navio com piratas|Um anjo
+Que batalha de 1798 venceu os espanhóis?|Batalha de St. George's Caye|gue
+Que líder conduziu à independência?|George Price|lid
+Que país vizinho reivindica parte do território?|Guatemala|México|Honduras|Nicarágua|Cuba
+Que madeira atraiu os primeiros ingleses?|Pau-campeche|Pinho|Eucalipto|Bambu|Teca
+Que furacão destruiu a antiga capital em 1961?|Hattie|Mitch|Katrina|Hugo|Andrew
+Que músico levou a música garífuna ao mundo?|Andy Palacio|can
+Que dança com máscaras brancas satiriza colonos?|Jankunu|dan
+Que ritmo acelerado nasceu nos anos 1980?|Punta rock|dan
+Que prato leva arroz e feijão no leite de coco?|Rice and beans|prt
+Que produtor fundou a gravadora Stonetree?|Ivan Duran|cmp
+@CR
+Que rio tem cor azul-celeste?|Rio Celeste|lag
+Que reserva de nuvens foi criada por quakers?|Monteverde|par
+Que canais recebem tartarugas-verdes?|Tortuguero|par
+Que vulcão tem uma cratera turquesa perto da capital?|Poás|mta
+Que península é das mais biodiversas do mundo?|Osa|pra
+Que animal lento é mascote do turismo?|Bicho-preguiça|Tamanduá|Jabuti|Quati|Gambá
+Que região do país é "zona azul"?|Nicoya|Limón|Osa|Cartago|Guanacaste do Norte
+Que herói queimou o quartel de William Walker?|Juan Santamaría|lid
+Que presidente aboliu as forças armadas?|José Figueres|lid
+Em que ano houve uma guerra civil curta?|1948|ano
+Que presidente foi a primeira mulher?|Laura Chinchilla|lif
+Que empresário ergueu a ferrovia e as bananas?|Minor Keith|lid
+Que astronauta nasceu no país?|Franklin Chang-Díaz|Marcos Pontes|Yuri Gagarin|Neil Armstrong|Sally Ride
+Que nadadora ganhou o primeiro ouro olímpico?|Claudia Poll|ata
+Que prato feito tradicional é o "casado"?|Arroz, feijão, carne e salada|Pão com linguiça|Sopa de peixe|Torta de maçã|Macarrão ao molho
+Que basílica recebe peregrinos em agosto?|Nossa Senhora dos Anjos|tem
+Que dança folclórica é de Guanacaste?|Punto guanacasteco|dan
+@DM
+Que lago fica em Morne Trois Pitons?|Freshwater Lake|lag
+Que cachoeiras gêmeas são chamadas pai e mãe?|Trafalgar|cac
+Que desfiladeiro se atravessa nadando?|Titou Gorge|cac
+Que forte britânico foi restaurado no norte?|Fort Shirley|cas
+Que piscina natural verde fica no meio da floresta?|Emerald Pool|lag
+Que nome indígena tinha a ilha?|Waitukubuli|Hispaniola|Borinquén|Xaymaca|Quisqueya
+Que sapo gigante é chamado "frango da montanha"?|Mountain chicken|Sapo-cururu|Rã-touro|Perereca|Sapo-boi
+Que dia da semana batizou a ilha?|Domingo|Segunda|Sexta|Quarta|Sábado
+Que líder quilombola resistiu aos britânicos?|Jacko|lid
+Que primeiro-ministro governa desde 2004?|Roosevelt Skerrit|lid
+Que tentativa de invasão mercenária ocorreu em 1981?|Operação Cão Vermelho|gue
+Que potência trocou a ilha com os britânicos?|França|Holanda|Portugal|Dinamarca|Rússia
+Que gênero musical nasceu ali com o Exile One?|Cadence-lypso|dan
+Que ritmo local é o "bouyon"?|Mistura de soca e tradição|Valsa lenta|Rock pesado|Canto gregoriano|Ópera
+Que festival mundial de música crioula ocorre em outubro?|World Creole Music Festival|fes
+Que sopa de folhas é prato nacional?|Callaloo|prt
+Que saltadora ganhou o primeiro ouro do país em 2024?|Thea LaFond|ata
+@DO
+Que cachoeiras em sequência se descem em Damajagua?|27 Charcos|cac
+Que lago salgado tem crocodilos e fica abaixo do mar?|Enriquillo|lag
+Que vila de pedra imita a Itália medieval?|Altos de Chavón|cid
+Que baía recebe baleias-jubarte no inverno?|Samaná|pra
+Que ilha é famosa pelas estrelas-do-mar?|Saona|pra
+Que fóssil dourado inspirou "Jurassic Park"?|Âmbar com insetos|Jade|Marfim|Pérola|Coral
+Que montanha é a mais alta do Caribe?|Pico Duarte|Pico Turquino|Blue Mountain|Soufrière|Monte Pelée
+Quem é o pai da pátria?|Juan Pablo Duarte|lid
+Que filho de Colombo governou a ilha?|Diego Colombo|lid
+Que grito de 1863 iniciou a Guerra da Restauração?|Grito de Capotillo|gue
+Que presidente eleito foi deposto em 1963?|Juan Bosch|lid
+Que país invadiu a ilha em 1965?|Estados Unidos|Cuba|Reino Unido|Rússia|Haiti
+Que cantor gravou "Burbujas de Amor"?|Juan Luis Guerra|can
+Que prato de banana amassada com alho é típico?|Mangú|prt
+Que ensopado leva sete carnes?|Sancocho|prt
+Que rebatedor do Red Sox é "Big Papi"?|David Ortiz|atl
+Que barreirista foi bicampeão olímpico?|Félix Sánchez|atl
+@SV
+Que ruínas têm a maior pirâmide do país?|Tazumal|rui
+Que vulcão com lagoa verde é o mais alto?|Santa Ana|mta
+Que rota de vilas floridas é famosa pelo café?|Rota das Flores|Rota 66|Rota da Seda|Rota Romântica|Rota do Sal
+Que cidade colonial fica diante do lago Suchitlán?|Suchitoto|cid
+Que igreja com arco-íris de luz fica na capital?|El Rosario|tem
+Que artesanato azul vem de uma planta?|Tecido de índigo|Vidro soprado|Cerâmica de Delft|Jade|Turquesa
+Que apelido tem o país?|Pulgarcito da América|Gigante Verde|Suíça do Sul|Coração do Caribe|Ilha do Vento
+Que acordo encerrou a guerra civil em 1992?|Acordos de Chapultepec|tra
+Que guerrilha virou partido?|FMLN|org
+Que massacre de camponeses ocorreu em 1981?|El Mozote|gue
+Que líder comunista foi fuzilado em 1932?|Farabundo Martí|lid
+Que líder indígena liderou a revolta de 1833?|Anastasio Aquino|lid
+Que meia era o "Mágico"?|Jorge González|fut
+Que pintor criou o estilo de La Palma?|Fernando Llort|pin
+Que bebida de sementes é típica?|Horchata|beb
+Que doce frito de mandioca leva calda?|Nuégados|doc
+Que festa joga bolas de fogo em Nejapa?|Bolas de Fuego|fes
+@GD
+Que capital fica em um porto em forma de ferradura?|St. George's|cid
+Que lago de cratera fica na floresta?|Grand Etang|lag
+Que forte francês domina o porto?|Fort George|cas
+Que cachoeiras ficam no centro da ilha?|Sete Irmãs|cac
+Que fábrica artesanal de chocolate se visita?|Belmont Estate|mus
+Que penhasco lembra o suicídio de caribes?|Leapers' Hill|mta
+Que produto local não derrete fácil no calor?|Chocolate|Sorvete|Manteiga|Queijo|Gelo
+Que operação foi a invasão de 1983?|Urgent Fury|gue
+Que líder excêntrico falava de óvnis na ONU?|Eric Gairy|lid
+Que fazendeiro liderou a revolta de 1795?|Julien Fédon|lid
+Que furacão destruiu 90% das casas em 2004?|Ivan|Katrina|Mitch|Dorian|Hugo
+Que movimento governou de 1979 a 1983?|New Jewel|org
+Que lançador foi campeão mundial de dardo?|Anderson Peters|atl
+Que ritmo da ilha usa tambores em Carriacou?|Big Drum|dan
+Que carnaval ocorre em agosto?|Spicemas|fes
+Que poeta escreveu sobre a prisão e a revolução?|Merle Collins|esf
+Que ponche com noz-moscada se bebe?|Ponche de rum|beb
+@GT
+Que piscinas naturais turquesa ficam em Alta Verapaz?|Semuc Champey|lag
+Que mercado indígena é o maior do país?|Chichicastenango|mer
+Que sítio maia tem estelas altíssimas?|Quiriguá|rui
+Que vulcão ativo se sobe e assa marshmallow?|Pacaya|mta
+Que cidade maia gigante fica escondida no extremo norte?|El Mirador|rui
+Que orquídea branca é a flor nacional?|Monja blanca|Cattleya|Vanda|Baunilha|Sapatinho
+Que rede de frango frito nasceu no país?|Pollo Campero|KFC|Popeyes|Chick-fil-A|Nando's
+Que conquistador dominou a região?|Pedro de Alvarado|exp
+Que guerreiro quiché virou herói?|Tecún Umán|lid
+Que presidente reformista caiu em 1954?|Jacobo Árbenz|lid
+Que ditador foi condenado por genocídio em 2013?|Efraín Ríos Montt|lid
+Que bispo foi morto após relatório sobre a guerra?|Juan Gerardi|lid
+Que instrumento de teclas de madeira é nacional?|Marimba|ins
+Que cantor lançou "Ella y Yo", "Historia de Taxi"?|Ricardo Arjona|can
+Que ensopado maia é patrimônio?|Kak'ik|prt
+Que blusa bordada usam as maias?|Huipil|trj
+Que marchador ganhou a primeira medalha olímpica?|Erick Barrondo|atl
+@GY
+Que mercado com torre do relógio fica na capital?|Stabroek|mer
+Que cachoeira larga fica na fronteira com o Brasil?|Orinduik|cac
+Que centro de pesquisa tem passarela na copa?|Iwokrama|par
+Que ponte flutuante cruza o Demerara?|Ponte do Demerara|pon
+Que savana é terra de vaqueiros?|Rupununi|par
+Que ave que cheira mal é símbolo nacional?|Cigana|Urubu|Pelicano|Tucano|Garça
+Que peixe gigante de água doce se pesca?|Pirarucu|Salmão|Truta|Bacalhau|Esturjão
+Que escravizado liderou a revolta de 1763?|Cuffy|lid
+Que líder marxista venceu eleições em 1953?|Cheddi Jagan|lid
+Que presidente nascida nos EUA governou em 1997?|Janet Jagan|lif
+Que historiador foi morto por bomba em 1980?|Walter Rodney|lid
+Que pastor americano fundou Jonestown?|Jim Jones|lid
+Que rebatedor liderou as Índias Ocidentais nos anos 1970?|Clive Lloyd|atl
+Que festa hindu das cores é feriado?|Phagwah|fes
+Que escritor fez "Palácio do Pavão"?|Wilson Harris|esm
+Que atriz de "Pantera Negra" nasceu ali?|Letitia Wright|atz
+Que pão chato recheado veio da Índia?|Roti|prt
+@HT
+Que palácio presidencial ruiu em 2010?|Palácio Nacional|cas
+Que cachoeira recebe romeiros vodu e católicos?|Saut-d'Eau|cac
+Que mercado de ferro colorido fica na capital?|Marché en Fer|mer
+Que balneário do sul é conhecido por casas coloridas?|Jacmel|cid
+Que piscinas azuis ficam perto de Jacmel?|Bassin Bleu|lag
+Que figura encapuzada nasceu do folclore local?|Zumbi|Vampiro|Lobisomem|Múmia|Golem
+Que arte com latão de barris é típica?|Escultura em metal|Origami|Azulejo|Vidro|Marfim
+Que líder se proclamou imperador em 1804?|Jean-Jacques Dessalines|lid
+Que rei construiu a grande fortaleza?|Henri Christophe|lid
+Que ditador usava os Tonton Macoute?|François Duvalier|lid
+Que padre foi eleito presidente em 1990?|Jean-Bertrand Aristide|lid
+Que presidente foi assassinado em 2021?|Jovenel Moïse|lid
+Que porco frito é prato típico?|Griot|prt
+Que ritmo dançante é nacional?|Kompa|dan
+Que escritora fez "Adeus, Haiti"?|Edwidge Danticat|esf
+Que tenista japonesa tem pai haitiano?|Naomi Osaka|ata
+Que atacante marcou contra a Itália em 1974?|Emmanuel Sanon|fut
+@HN
+Que lago é o único natural do país?|Yojoa|lag
+Que cachoeira tem gruta por trás da água?|Pulhapanzak|cac
+Que reserva é a "pequena Amazônia" do país?|Río Plátano|par
+Que fortaleza espanhola fica em Omoa?|San Fernando de Omoa|cas
+Que cavernas têm lagos em terraços e muitas estalactites?|Taulabé|cav
+Que peixe gigante atrai mergulhadores a Utila?|Tubarão-baleia|Orca|Peixe-lua|Marlim|Tubarão-branco
+Que charuto o país exporta de Danlí?|Feito à mão|De chocolate|Eletrônico|Mentolado|De papel
+Que cacique resistiu e está na moeda?|Lempira|lid
+Que líder tentou manter unida a América Central?|Francisco Morazán|lid
+Que aventureiro americano foi fuzilado em Trujillo?|William Walker|lid
+Que capitão de Cortés se rebelou e foi morto na região?|Cristóbal de Olid|exp
+Que presidente foi a primeira mulher?|Xiomara Castro|lif
+Que sopa de caramujo virou canção?|Sopa de caracol|prt
+Que banda gravou "Sopa de Caracol"?|Banda Blanca|ban
+Que atacante jogou no Tottenham?|Wilson Palacios|fut
+Que feira de San Pedro Sula ocorre em junho?|Feria Juniana|fes
+Que escritor fez "Prisão Verde"?|Ramón Amaya Amador|esm
+@KN
+Que praia separa Atlântico e Caribe em faixa estreita?|Frigate Bay|pra
+Que propriedade é famosa pelo batik?|Romney Manor|cas
+Que vulcão é o ponto mais alto?|Liamuiga|mta
+Que hotel de luxo de 1778 foi o primeiro do Caribe?|Bath Hotel|mon
+Que praça central tinha mercado de escravizados?|Independence Square|mer
+Que indústria fechou em 2005 após séculos?|Açúcar|Aço|Relógios|Carvão|Seda
+Que apelido São Cristóvão tem?|Colônia-mãe das Índias Ocidentais|Ilha Vermelha|Ilha do Gelo|Pérola Negra|Pequena Suíça
+Que líder conduziu à independência?|Kennedy Simmonds|lid
+Que capitão fundou a primeira colônia inglesa?|Thomas Warner|exp
+Que massacre de indígenas ocorreu em 1626?|Bloody Point|gue
+Que país dividiu a ilha com os ingleses?|França|Holanda|Suécia|Rússia|Itália
+Que líder trabalhista dá nome ao aeroporto?|Robert Bradshaw|lid
+Que festival de música ocorre em junho?|St. Kitts Music Festival|fes
+Que prato tem peixe salgado e bolinhos?|Saltfish com dumplings|prt
+Que fantasiados com penas dançam nas ruas?|Masquerades|dan
+Que escritor fez "The Final Passage"?|Caryl Phillips|esm
+Que esporte com taco usa o Warner Park?|Críquete|esp
+@LC
+Que ilhota-parque tem ruínas de forte britânico?|Pigeon Island|pra
+Que jardim tem banhos minerais em Soufrière?|Diamond|par
+Que praia tem vista entre as montanhas?|Jalousie|pra
+Que vila faz festa de rua às sextas?|Gros Islet|cid
+Que pinturas decoram a catedral de Castries?|Murais de Dunstan St. Omer|tem
+Que ave só existe ali e está no brasão?|Papagaio-de-santa-lúcia|Arara-azul|Tucano|Periquito|Cacatua
+Que economista recebeu o Nobel em 1979?|Arthur Lewis|Milton Friedman|Paul Samuelson|Amartya Sen|John Nash
+Que primeiro-ministro foi o primeiro do país?|John Compton|lid
+Que feriado lembra a chegada de Colombo, hoje contestada?|13 de dezembro|1º de janeiro|7 de setembro|4 de julho|25 de abril
+Que guerrilha de ex-escravizados lutou nos anos 1790?|Brigands|org
+Que governadora-geral foi a primeira mulher no cargo?|Pearlette Louisy|lif
+Que almirante inglês partiu dali para a Batalha das Santas?|George Rodney|lid
+Que poema épico escreveu Walcott?|Omeros|liv
+Que festival de música ocorre em maio?|Festival de Jazz|fes
+Que prato nacional leva banana-verde e peixe?|Figo verde com peixe salgado|prt
+Que lançador de críquete foi capitão das Índias Ocidentais?|Darren Sammy|atl
+Que dança crioula vem da quadrilha?|Kwadril|dan
+@NI
+Que vulcão deixa ver lava à noite de carro?|Masaya|mta
+Que catedral branca é a maior da América Central?|Catedral de León|tem
+Que ilhotas ficam diante de Granada?|Las Isletas|pra
+Que ilhas caribenhas têm praias calmas?|Corn Islands|pra
+Que praia do sul é point de surfistas e mochileiros?|San Juan del Sur|pra
+Que pegadas humanas de 6 mil anos se veem na capital?|Acahualinca|Laetoli|Lascaux|Altamira|Olduvai
+Que biscoito de milho e queijo é típico?|Rosquilla|Donut|Churro|Brioche|Cannoli
+Que líder guerrilheiro enfrentou os fuzileiros americanos?|Augusto Sandino|lid
+Que presidente foi a primeira mulher, em 1990?|Violeta Chamorro|lif
+Que aventureiro americano se fez presidente em 1856?|William Walker|lid
+Que terremoto destruiu a capital?|De 1972|ano6
+Que jornalista foi assassinado em 1978?|Pedro Joaquín Chamorro|lid
+Que beisebolista dá nome ao estádio nacional?|Dennis Martínez|atl
+Que boxeador foi tricampeão mundial?|Alexis Argüello|atl
+Que comédia dançada é patrimônio da Unesco?|El Güegüense|dan
+Que escritora fez "A Mulher Habitada"?|Gioconda Belli|esf
+Que padre-poeta criou a comunidade de Solentiname?|Ernesto Cardenal|esm
+@PA
+Que bairro histórico é patrimônio da Unesco?|Casco Viejo|mer
+Que eclusas se visitam perto da capital?|Miraflores|mon
+Que arquipélago caribenho tem golfinhos e surfe?|Bocas del Toro|pra
+Que vila de montanha produz café raro?|Boquete|cid
+Que fortes no Caribe são patrimônio da Unesco?|Portobelo e San Lorenzo|cas
+Que águia enorme é ave nacional?|Harpia|Condor|Águia-careca|Falcão-peregrino|Urutau
+Que inseto dificultou a construção do canal?|Mosquito|Formiga|Abelha|Besouro|Gafanhoto
+Que francês fracassou antes dos americanos?|Ferdinand de Lesseps|lid
+Que general negociou o tratado de 1977?|Omar Torrijos|lid
+Que pirata saqueou a cidade em 1671?|Henry Morgan|lid
+Que espanhol avistou o Pacífico em 1513?|Vasco Núñez de Balboa|exp
+Que vazamento de documentos de 2016 leva o nome do país?|Panama Papers|tra
+Que boxeador é "Mãos de Pedra"?|Roberto Durán|atl
+Que fechador do Yankees nasceu ali?|Mariano Rivera|atl
+Que ensopado de galinha é o prato nacional?|Sancocho panamenho|prt
+Que saltador foi ouro em Pequim 2008?|Irving Saladino|atl
+Que dança com tambores é folclórica?|Tamborito|dan
+@SR
+Que forte virou museu na capital?|Fort Zeelandia|cas
+Que reserva é patrimônio da Unesco?|Reserva Central do Suriname|par
+Que catedral de madeira é das maiores das Américas?|São Pedro e São Paulo|tem
+Que parque tem trilhas e quedas-d'água ao lado do lago artificial?|Brownsberg|par
+Que lago artificial encobriu aldeias?|Brokopondo|lag
+De que país vieram os javaneses que vivem ali?|Indonésia|Japão|Tailândia|China|Vietnã
+Que tipo de competição de pássaros é popular?|De canto|De corrida|De voo cego|De beleza|De luta
+Que líder conduziu à independência?|Henck Arron|lid
+Que líder quilombola fez guerra aos holandeses?|Boni|lid
+Que massacre de opositores ocorreu em 1982?|Assassinatos de Dezembro|gue
+Que tratado de 1667 trocou a colônia?|Tratado de Breda|tra
+Que ex-escravizados formaram nações na selva?|Maroons do Suriname|pov
+Que nadador venceu os 100 m borboleta em 1988?|Anthony Nesty|atl
+Que prato mistura frango, arroz e picles?|Pom|prt
+Que zagueiro do Liverpool tem mãe surinamesa?|Virgil van Dijk|fut
+Que ritmo local usa caixa e tambores?|Kaseko|dan
+Que volante holandês nasceu em Paramaribo?|Edgar Davids|fut
+@TT
+Que praia de Trinidad é famosa pelo sanduíche de tubarão?|Maracas|pra
+Que recife raso fica em Tobago?|Buccoo Reef|par
+Que ponta em Tobago tem praia paga com píer?|Pigeon Point|pra
+Que sete mansões ficam em um parque da capital?|Magnificent Seven|mon
+Que templo hindu foi erguido sobre o mar?|Templo no Mar|tem
+Que apelido indígena tinha Trinidad?|Terra do beija-flor|Terra do leão|Ilha do sal|Ilha das cobras|Terra do vento
+Que pimenta local é das mais ardidas?|Scorpion|Dedo-de-moça|Biquinho|Páprica|Jalapeño
+Que tentativa de golpe ocorreu em 1990?|Jamaat al Muslimeen|gue
+Que primeira-ministra governou a partir de 2010?|Kamla Persad-Bissessar|lif
+Que explorador inglês calafetou navios no lago de asfalto?|Walter Raleigh|exp
+Que líder sindical liderou greves em 1937?|Uriah Butler|lid
+Em que ano virou república?|1976|ano
+Que rebatedor tem recorde de 400 corridas?|Brian Lara|atl
+Que atacante jogou no Manchester United?|Dwight Yorke|fut
+Que rei da soca lançou "Differentology"?|Bunji Garlin|can
+Que pão frito com grão-de-bico é popular?|Doubles|prt
+Que boneco de pernas de pau dança no carnaval?|Moko jumbie|dan
+@VC
+Que forte fica no alto da capital?|Fort Charlotte|cas
+Que jardim botânico é dos mais antigos das Américas?|Jardim de Kingstown|par
+Que ilha é famosa pela construção de barcos?|Bequia|pra
+Que ilha tem praia com faixa de areia dupla?|Mayreau|pra
+Que cachoeiras ficam em Trinity?|Dark View|cac
+Que caça tradicional limitada ainda ocorre em Bequia?|À baleia|Ao tubarão|À foca|Ao elefante|Ao urso
+Que apelido tem o país pela bandeira?|Joias das Antilhas|Terra do Fogo|Ilha Vermelha|Ilhas do Gelo|Pérola Negra
+Que chefe garífuna é herói nacional?|Joseph Chatoyer|lid
+Que líder conduziu à independência?|Milton Cato|lid
+Que primeiro-ministro governou de 2001 a 2025?|Ralph Gonsalves|lid
+Que erupção matou 1.600 em 1902?|La Soufrière de 1902|mta
+Que guerra opôs indígenas e britânicos no século XVIII?|Guerras Caribes|gue
+Que músico de soca é filho do arquipélago?|Kevin Lyttle|can
+Que festa em Bequia ocorre na Páscoa?|Regata de Páscoa|fes
+Que nove noites de Natal animam as ruas?|Nine Mornings|fes
+Em que ano uma erupção forçou a retirada de milhares do norte da ilha?|2021|ano
+Que rum forte é produzido ali?|Sunset|beb

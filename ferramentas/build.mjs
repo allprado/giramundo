@@ -52,6 +52,8 @@ const bruto={};for(const f of ['resto1','resto2','resto3'])ler(f,(c,i,p)=>{(brut
 for(const k in CONTDE){const b=bruto[k];if(!b||!MUNDO[k])throw k;if(b.length===14){let g;if(CAPITAL_OBVIA.includes(k))g=['Em que continente fica o país?',NC[CONTDE[k]],...Object.values(NC).filter(x=>x!==NC[CONTDE[k]])];
   else{if(!CAPITAIS[k])throw 'cap '+k;const [x,y]=lug(k);g=['Qual é a capital do país?',CAPITAIS[k],...Object.keys(CAPITAIS).filter(o=>o!==k&&CAPITAIS[o]&&!CAPITAL_OBVIA.includes(o)).sort((a,b)=>Math.hypot(lug(a)[0]-x,lug(a)[1]-y)-Math.hypot(lug(b)[0]-x,lug(b)[1]-y)).slice(0,4).map(o=>CAPITAIS[o])]}b.splice(3,0,g)}
  if(b.length!==15)throw 'n '+k;Q[k]=[0,1,2,3,4].map(t=>b.slice(t*3,t*3+3).map((p,i)=>i?p:[...p,1]))}
+// 25 perguntas extras por país (5 por tema), geradas por mais.mjs a partir de perguntas/mais
+ler('novas',(c,i,p)=>Q[c][Math.floor(i/5)].push(p));for(const k in Q)if(Q[k].some(t=>t.length<8))throw 'novas '+k;
 if(Object.keys(bruto).length!==Object.keys(CONTDE).length)throw 'sobra';
 const C={};for(const k in CONTDE)C[k]={n:MUNDO[k][0],o:CONTDE[k],x:MUNDO[k][1],y:MUNDO[k][2]};
 for(const k in M){const [x,y]=proj([M[k][2],M[k][3]]);C[k]={n:PTN[k][0],o:M[k][1],x:+x.toFixed(1),y:+y.toFixed(1)}}

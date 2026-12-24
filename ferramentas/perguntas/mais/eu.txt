@@ -1,0 +1,792 @@
+@PT
+Que castelo fica no alto da colina mais antiga de Lisboa?|São Jorge|cas
+Que elevador de ferro liga a Baixa ao Largo do Carmo?|Santa Justa|mon
+Que vila medieval cercada por muralhas é famosa pela ginjinha?|Óbidos|cid
+Que praia gigante de ondas atrai surfistas perto de Leiria?|Nazaré|pra
+Em que cidade fica o convento com a Janela do Capítulo?|Tomar|cid
+Que palavra portuguesa é famosa por ser difícil de traduzir?|Saudade|Alegria|Caminho|Janela|Vizinho
+O que os calceteiros portugueses criam nas calçadas?|Desenhos com pedras pretas e brancas|Canteiros de flores|Pinturas a óleo|Esculturas de gelo|Tapetes de lã
+Que príncipe incentivou as navegações a partir de Sagres?|Infante D. Henrique|lid
+Que batalha de 1385 garantiu a independência diante de Castela?|Aljubarrota|gue
+Que ditador criou o Estado Novo?|António Salazar|lid
+Em que ano caiu a monarquia portuguesa?|1910|ano
+Que padroeira foi coroada rainha simbólica do país por D. João IV?|Nossa Senhora da Conceição|Nossa Senhora do Carmo|Santa Isabel|Santa Clara|Nossa Senhora de Guadalupe
+Que escritora criou "A Menina do Mar"?|Sophia de Mello Breyner|esf
+Que pintora reinterpretou contos infantis em telas inquietantes?|Paula Rego|Frida Kahlo|Tarsila do Amaral|Anita Malfatti|Georgia O'Keeffe
+Que sopa leva couve cortada fininha e chouriço?|Caldo verde|prt
+Que sanduíche do Porto é coberto de queijo e molho?|Francesinha|prt
+Que craque moçambicano-português brilhou na Copa de 1966?|Eusébio|fut
+@ES
+Que templo egípcio foi remontado em Madri?|Debod|tem
+Que caminho de peregrinos termina na Galícia?|Caminho de Santiago|Rota da Seda|Via Ápia|Caminho do Inca|Rota 66
+Que cidade abriga a Cidade das Artes e das Ciências?|Valência|cid
+Que caverna da Cantábria tem bisões pré-históricos no teto?|Altamira|cav
+Que cidade é famosa pelas casas penduradas sobre um desfiladeiro?|Cuenca|cid
+Que passatempo leva espanhóis a comer pequenas porções de bar em bar?|Tapear|Pescar|Fazer trilhas|Jogar xadrez|Fazer fondue
+Que torres humanas são erguidas em festas catalãs?|Castells|Pirâmides|Totens|Falles|Moinhos
+Que líder militar castelhano ficou conhecido como El Cid?|Rodrigo Díaz de Vivar|lid
+Que tribunal religioso foi criado em 1478?|Inquisição Espanhola|org
+Que grupo separatista basco encerrou a luta armada em 2011?|ETA|org
+Em que ano começou a Guerra Civil Espanhola?|1936|ano
+Que dinastia reina no país desde 1700, com interrupções?|Bourbon|pov
+Que pintor retratou os fuzilamentos do Três de Maio?|Francisco de Goya|pin
+Que omelete leva batatas e ovos?|Tortilla de patatas|prt
+Que doce frito se mergulha no chocolate quente?|Churros|doc
+Que poeta escreveu "Bodas de Sangue"?|Federico García Lorca|esm
+Que tenista de Maiorca venceu 14 vezes Roland Garros?|Rafael Nadal|atl
+@FR
+Que castelo do Loire tem uma escada em dupla hélice?|Chambord|cas
+Que bairro alto de Paris abriga a basílica de Sacré-Coeur?|Montmartre|mer
+Que ponte-aqueduto romana fica perto de Nîmes?|Pont du Gard|pon
+Que cidade murada do sul tem 52 torres?|Carcassonne|cid
+Que vale perto de Paris abriga um palácio com Galeria dos Espelhos?|Versalhes|cas
+O que era o "croissant" segundo a lenda, na origem?|Um pão austríaco|Um queijo suíço|Um peixe do Báltico|Uma torta inglesa|Um biscoito turco
+Que irmãos franceses fizeram voar um balão em 1783?|Montgolfier|Lumière|Wright|Goncourt|Coen
+Que período sangrento Robespierre liderou?|Terror|org
+Que carlovíngio foi coroado imperador no ano 800?|Carlos Magno|lid
+Que general liderou a França Livre e fundou a Quinta República?|Charles de Gaulle|lid
+Que linha de fortificações falhou em 1940?|Linha Maginot|Linha Siegfried|Muralha do Atlântico|Cortina de Ferro|Linha Gótica
+Que revolta estudantil sacudiu Paris em 1968?|Maio de 68|gue
+Que escultor criou "O Pensador"?|Auguste Rodin|pin
+Que escritor criou Phileas Fogg e o Capitão Nemo?|Júlio Verne|esm
+Que filósofa escreveu "O Segundo Sexo"?|Simone de Beauvoir|esf
+Que prato de legumes da Provença virou nome de animação?|Ratatouille|prt
+Que atacante marcou três gols na final da Copa de 2022?|Kylian Mbappé|fut
+@GB
+Que mercado de Londres é famoso por antiguidades?|Portobello|mer
+Que roda-gigante fica à beira do Tâmisa?|London Eye|mon
+Que cidade inglesa tem termas romanas e casas georgianas?|Bath|cid
+Que costa do sul é famosa por fósseis de dinossauros?|Costa Jurássica|pra
+Que castelo é a residência real mais antiga ainda em uso?|Windsor|cas
+Que cabine vermelha virou símbolo das ruas?|Telefônica|De fotos|De correio|De pedágio|De flores
+Que esporte com raquetes tem seu torneio mais tradicional em Wimbledon?|Tênis|Squash|Badminton|Pingue-pongue|Padel
+Que conspirador tentou explodir o Parlamento em 1605?|Guy Fawkes|lid
+Que primeiro-ministro liderou o país na Segunda Guerra?|Winston Churchill|lid
+Que primeira-ministra foi a "Dama de Ferro"?|Margaret Thatcher|lif
+Que invenção de James Watt impulsionou a Revolução Industrial?|Máquina a vapor aperfeiçoada|Telégrafo sem fio|Lâmpada elétrica|Motor a diesel|Avião
+Em que ano o país votou pela saída da União Europeia?|2016|ano
+Que romancista escreveu "Orgulho e Preconceito"?|Jane Austen|esf
+Que detetive mora na Baker Street, 221B?|Sherlock Holmes|Hercule Poirot|Miss Marple|Sam Spade|Inspetor Clouseau
+Que banda gravou "Bohemian Rhapsody"?|Queen|ban
+Que prato de rua leva peixe empanado e batatas?|Fish and chips|prt
+Que série conta a vida da rainha Elizabeth II?|The Crown|fil
+@DE
+Que cidade medieval da Rota Romântica é cercada por muralhas?|Rothenburg|cid
+Que palácio de Potsdam foi de Frederico, o Grande?|Sanssouci|cas
+Que igreja de Dresden foi reconstruída após a guerra?|Frauenkirche|tem
+Que cúpula de vidro se visita no Parlamento alemão?|Reichstag|mon
+Que rochedo do Reno tem a lenda de uma sereia?|Lorelei|mta
+Que veículo popular a Volkswagen lançou como "carro do povo"?|Fusca|Mini|Vespa|Trabant|Cinquecento
+Que brinquedo de pelúcia com botão na orelha é alemão?|Ursinho Steiff|Labubu|Furby|Teletubby|Smurf
+Que imperador abdicou em 1918?|Guilherme II|lid
+Que plano americano ajudou a reconstruir o país?|Plano Marshall|tra
+Que tratado de 1919 impôs duras condições ao país?|Tratado de Versalhes|tra
+Que chanceler governou de 2005 a 2021?|Angela Merkel|lif
+Em que ano o país se reunificou?|1990|ano
+Que compositor de Leipzig escreveu os Concertos de Brandemburgo?|Johann Sebastian Bach|cmp
+Que dramaturgo criou "A Ópera dos Três Vinténs"?|Bertolt Brecht|esm
+Que pão trançado e salgado acompanha a cerveja?|Pretzel|prt
+Que grupo pioneiro da música eletrônica lançou "Autobahn"?|Kraftwerk|ban
+Que artilheiro tem o recorde de 16 gols em Copas?|Miroslav Klose|fut
+@IT
+Que fonte romana recebe moedas dos turistas?|Fontana di Trevi|mon
+Que cinco vilas coloridas ficam em penhascos da Ligúria?|Cinque Terre|cid
+Que ponte medieval de Florença tem joalherias?|Ponte Vecchio|pon
+Que praça de Veneza alaga na maré alta?|São Marcos|mer
+Que ilha perto de Nápoles tem uma gruta azul?|Capri|pra
+Que gesto turistas fazem ao pisar no touro da galeria de Milão?|Girar o calcanhar|Jogar moedas|Beijar o chão|Bater palmas|Amarrar fitas
+Que instrumento musical Bartolomeo Cristofori inventou?|Piano|Violão|Harpa|Flauta|Trompete
+Que ditador fundou o fascismo?|Benito Mussolini|lid
+Que irmãos lendários criados por uma loba fundaram Roma?|Rômulo e Remo|Castor e Pólux|Caim e Abel|Ulisses e Eneias|Marco e Paulo
+Que família de banqueiros governou Florença?|Médici|pov
+Que cientista foi julgado por defender que a Terra se move?|Galileu Galilei|lid
+Que imperador teria tocado lira enquanto Roma ardia?|Nero|lid
+Que diretor fez os faroestes com Clint Eastwood?|Sergio Leone|dir
+Que sobremesa leva café, mascarpone e cacau?|Tiramisù|doc
+Que tenor de Modena cantou com os Três Tenores?|Luciano Pavarotti|can
+Que escritor criou "O Nome da Rosa"?|Umberto Eco|esm
+Que compositor escreveu "As Quatro Estações"?|Antonio Vivaldi|cmp
+@GR
+Que colina de Atenas reúne o Partenon e outros templos?|Acrópole|rui
+Que oráculo ficava na encosta do Parnaso?|Delfos|rui
+Que praia com navio naufragado fica em Zakynthos?|Navagio|pra
+Que cidade murada dos cavaleiros fica em uma ilha perto da Turquia?|Rodes|cid
+Que templo de Poseidon fica no cabo Sunion?|Templo de Poseidon em Súnio|tem
+O que as "cariátides" sustentam no Erecteion?|O telhado, como colunas|Um navio|Uma ponte|Um altar de fogo|Um relógio
+Que corrida nasceu da lenda de um mensageiro?|Maratona|Triatlo|Revezamento|Salto em altura|Regata
+Que rei macedônio conquistou um império até a Índia?|Alexandre, o Grande|lid
+Que regime político nasceu em Atenas?|Democracia|org
+Que batalha naval venceu os persas em 480 a.C.?|Salamina|gue
+Que estadista dirigiu Atenas em sua era de ouro?|Péricles|lid
+Que ilha foi leprosário e fica diante de Creta?|Spinalonga|pra
+Que poeta teria escrito a "Odisseia"?|Homero|esm
+Que cantora lírica nascida em Nova York era filha de gregos?|Maria Callas|caf
+Que lanche de carne assada vai no pão pita?|Gyros|prt
+Que compositor criou a trilha de "Zorba"?|Mikis Theodorakis|cmp
+Que atriz de "Nunca aos Domingos" virou ministra da Cultura?|Melina Mercouri|atz
+@RU
+Que galeria de Moscou reúne ícones e pintura russa?|Tretyakov|mus
+Que vale de gêiseres fica em uma península vulcânica?|Kamchatka|mta
+Que estátua gigante homenageia Stalingrado?|A Mãe Pátria Chama|mon
+Que loja de departamentos fica na praça principal de Moscou?|GUM|mer
+Que palácio guardava a Câmara de Âmbar?|Palácio de Catarina|cas
+O que as noites brancas de São Petersburgo têm de especial?|Quase não escurece|Neva colorido|Não há lua|O mar congela|Os sinos não tocam
+Que jogo de tabuleiro consagrou Karpov e Kasparov?|Xadrez|Damas|Gamão|Go|Dominó
+Que místico influenciou a família do último czar?|Rasputin|lid
+Que czar fundou São Petersburgo?|Pedro, o Grande|lid
+Que imperatriz nascida na Prússia expandiu o império?|Catarina, a Grande|lif
+Que rede de campos de trabalho Stalin usou?|Gulag|org
+Que cerco de quase 900 dias matou centenas de milhares?|Cerco de Leningrado|gue
+Que dramaturgo escreveu "O Jardim das Cerejeiras"?|Anton Tchekhov|esm
+Que pintor abstrato fez o "Quadrado Negro"?|Kazimir Malevich|pin
+Que panqueca fina se come com caviar?|Blini|prt
+Que instrumento triangular tem três cordas?|Balalaica|ins
+Que tenista venceu Wimbledon aos 17 anos?|Maria Sharapova|ata
+@NL
+Que museu de Haia guarda "Moça com Brinco de Pérola"?|Mauritshuis|mus
+Que casa-museu fica em um canal de Amsterdã, atrás de uma estante?|Casa de Anne Frank|mus
+Que cidade é famosa pela porcelana azul e branca?|Delft|cid
+Que vila-museu tem moinhos e casas verdes perto da capital?|Zaanse Schans|cid
+Que ponte de Roterdã é apelidada de "O Cisne"?|Erasmusbrug|pon
+O que se coloca sobre o pão no café da manhã infantil?|Granulado de chocolate|Batata|Peixe cru|Feijão|Mostarda
+Que inventor holandês criou o microscópio que revelou micróbios?|Van Leeuwenhoek|Huygens|Philips|Lorentz|Snell
+Que líder iniciou a revolta contra os espanhóis?|Guilherme de Orange|lid
+Que rei sucedeu Beatriz em 2013?|Guilherme Alexandre|lid
+Que explorador chegou à Tasmânia em 1642?|Abel Tasman|exp
+Que operação aliada fracassou em Arnhem?|Market Garden|gue
+Que humanista escreveu "Elogio da Loucura"?|Erasmo de Roterdã|esm
+Que pintor criou quadros com linhas pretas e cores primárias?|Piet Mondrian|pin
+Que DJ holandês lançou "Animals" aos 17 anos?|Martin Garrix|can
+Que craque criou o "giro" que leva seu nome?|Johan Cruyff|fut
+Que bolinhos fritos se comem no Ano-Novo?|Oliebollen|doc
+Que festa em 27 de abril pinta as ruas de laranja?|Dia do Rei|fes
+@NO
+Que ferrovia panorâmica desce até um fiorde?|Flåm|Transiberiana|Bernina|Semmering|Jungfrau
+Que prédio branco à beira do fiorde permite andar no telhado?|Ópera de Oslo|mon
+Que arquipélago tem vilas de pescadores vermelhas acima do Círculo Polar?|Lofoten|pra
+Que igrejas medievais são feitas de madeira?|Stavkirker|tem
+Que pedra fica presa entre dois penhascos?|Kjeragbolten|mta
+Que estrada parece saltar sobre o mar entre ilhas?|Estrada do Atlântico|Rota 66|Transfăgărășan|Garden Route|Stelvio
+Que queijo marrom tem gosto de caramelo?|Brunost|Gouda|Feta|Brie|Halloumi
+Que rei fugiu e virou símbolo da resistência em 1940?|Haakon VII|lid
+Que viking teria chegado à América por volta do ano 1000?|Leif Erikson|exp
+Que explorador atravessou a Groenlândia esquiando?|Fridtjof Nansen|exp
+Que constituição foi assinada em Eidsvoll?|A de 1814|ano6
+Que cidade sediou os Jogos de Inverno de 1994?|Lillehammer|cid
+Que romancista escreveu "Fome"?|Knut Hamsun|esm
+Que autor recebeu o Nobel de 2023?|Jon Fosse|esm
+Que peixe curado em soda é tradição de Natal?|Lutefisk|prt
+Que enxadrista foi campeão mundial de 2013 a 2023?|Magnus Carlsen|atl
+Que cantora gravou "Runaway" e influenciou "Frozen"?|Aurora|caf
+@AL
+Que balneário fica diante da ilha de Corfu?|Saranda|cid
+Que nascente azul intensa parece um olho?|Olho Azul|lag
+Que cidade de pedra é a terra natal de Kadaré?|Gjirokastër|cid
+Que praia de areia branca fica no sul?|Ksamil|pra
+Que montanhas do norte são chamadas "Amaldiçoadas"?|Alpes Albaneses|mta
+Que código de honra garante proteção ao hóspede?|Besa|Omertà|Bushido|Talião|Magna Carta
+Que instrumento de uma corda acompanha épicos?|Lahuta|ins
+Que rei fugiu da invasão italiana de 1939?|Zog I|lid
+Em que ano o país declarou independência dos otomanos?|1912|ano
+Que país comunista asiático foi aliado de Hoxha?|China|Japão|Vietnã|Mongólia|Índia
+Que esquema financeiro quebrou o país em 1997?|Pirâmides|Bitcoin|Bolha das tulipas|Bônus de guerra|Loterias
+Que conflito trouxe refugiados kosovares em 1999?|Guerra do Kosovo|gue
+Que torta de massa folhada é típica?|Byrek|prt
+Que aguardente é servida às visitas?|Rakia|beb
+Que canto de várias vozes é patrimônio da Unesco?|Iso-polifonia|dan
+Que cantora de origem albanesa lançou "Anywhere"?|Rita Ora|caf
+Que chapéu branco de feltro é tradicional?|Qeleshe|trj
+@AD
+Que santuário mariano fica em Canillo?|Meritxell|tem
+Que mirante suspenso se projeta sobre o vale?|Roc del Quer|mon
+Que vale glacial é patrimônio da Unesco?|Madriu-Perafita-Claror|par
+Que igreja românica tem torre redonda?|Santa Coloma|tem
+Que grande estação de esqui reúne vários vales?|Grandvalira|mta
+Que animal aparece no brasão, ao lado de báculo e mitra?|Vaca|Leão|Águia|Urso|Cavalo
+O que a Casa de la Vall abrigou por três séculos?|O Parlamento|Um quartel francês|Um cassino|Um hospital|Uma prisão
+Que aventureiro russo se proclamou rei em 1934?|Boris Skossyreff|lid
+Em que ano o país aprovou sua Constituição?|1993|ano
+Que conde partilhou o governo com o bispo de Urgell em 1278?|Conde de Foix|lid
+Que documento feudal de 1278 criou o governo partilhado?|Paréage|tra
+Que guerra vizinha levou refugiados ao país nos anos 1930?|Guerra Civil Espanhola|gue
+Que prato leva repolho, batata e toucinho?|Trinxat|prt
+Que festa tem fogueiras com bolas de fogo?|São João|fes
+Que santa é a padroeira do país?|Nossa Senhora de Meritxell|Santa Rita|Santa Bárbara|Santa Lúcia|Santa Inês
+Que dança de roda é comum com a Catalunha?|Sardana|dan
+Em que esporte Joan Verdú compete pelo país?|Esqui alpino|esp
+@AT
+Que estrada alpina passa junto à montanha mais alta?|Grossglockner|mta
+Que abadia barroca fica sobre o Danúbio?|Melk|tem
+Que roda-gigante histórica fica no Prater?|Riesenrad|mon
+Que escola de cavalos brancos se apresenta em Viena?|Escola Espanhola de Equitação|Circo Medrano|Cavalaria Húngara|Hipódromo Ascot|Escola de Saumur
+Que castelo-fortaleza domina Salzburgo?|Hohensalzburg|cas
+Que baile célebre ocorre na Ópera de Viena?|Opernball|fes
+Que cafés são patrimônio cultural da capital?|Cafés vienenses|Bistrôs|Pubs|Tavernas|Botequins
+Que imperatriz mandou nos Habsburgo no século XVIII?|Maria Teresa|lif
+Que imperatriz ficou famosa como "Sissi"?|Elisabeth da Baviera|lif
+Que congresso redesenhou a Europa em 1815?|Congresso de Viena|tra
+Que cerco otomano foi rompido em 1683?|Cerco de Viena|gue
+Que ditador nasceu em Braunau am Inn?|Adolf Hitler|lid
+Que compositor criou "O Danúbio Azul"?|Johann Strauss II|cmp
+Que filé empanado é o prato nacional?|Wiener Schnitzel|prt
+Que pintor expressionista morreu na gripe de 1918?|Egon Schiele|pin
+Que ator venceu dois Oscars com Tarantino?|Christoph Waltz|ato
+Que piloto foi tricampeão da Fórmula 1?|Niki Lauda|atl
+@BY
+Que memorial soviético fica junto à fronteira polonesa?|Fortaleza de Brest|mon
+Que biblioteca nacional tem forma de diamante?|Biblioteca Nacional de Minsk|mon
+Que memorial lembra uma aldeia queimada em 1943?|Khatyn|mon
+Que cidade é a terra natal de Chagall?|Vitebsk|cid
+Que catedral de Polotsk é das mais antigas do país?|Santa Sofia de Polotsk|tem
+Que ave é símbolo do país?|Cegonha-branca|Pinguim|Tucano|Avestruz|Pavão
+Que área úmida é uma das maiores da Europa?|Pântanos de Pripyat|Pantanal|Camarga|Everglades|Sudd
+Que grão-ducado medieval incluía o território?|Lituânia|pov
+Que rebelião contra a Rússia Kalinowski liderou?|Revolta de 1863|gue
+Em que ano foram os grandes protestos após a eleição contestada?|2020|ano
+Que acordo que extinguiu a URSS foi assinado no país?|Acordos de Belavezha|tra
+Que opositora concorreu no lugar do marido preso?|Sviatlana Tsikhanouskaya|lif
+Que tradutor imprimiu a Bíblia em 1517?|Francysk Skaryna|esm
+Que tenista venceu o US Open de 2024 e 2025?|Aryna Sabalenka|ata
+Que ginasta brilhou em Munique 1972?|Olga Korbut|ata
+Que cinto tecido com fios de ouro é símbolo?|Cinto de Slutsk|trj
+Que bebida de pão fermentado é popular?|Kvass|beb
+@BE
+Que cidadezinha das Ardenas se diz a menor do mundo?|Durbuy|cid
+Que campo de batalha tem um leão sobre uma colina artificial?|Waterloo|rui
+Que castelo dos condes fica no centro de Gante?|Gravensteen|cas
+Que portão recebe toque de corneta toda noite em Ypres?|Porta de Menin|mon
+Que galerias cobertas do século XIX ficam em Bruxelas?|Galerias Saint-Hubert|mer
+Que arte aparece em murais pelas ruas de Bruxelas?|Quadrinhos|Caligrafia árabe|Ideogramas|Mosaico romano|Azulejo português
+Que cerveja é feita por monges?|Trapista|Pilsen|Stout|Lager|Weiss
+Que rei ficou no trono de 1951 a 1993?|Balduíno|lid
+Que rei foi o primeiro do país?|Leopoldo I|lid
+Que imperador nasceu em Gante em 1500?|Carlos V|lid
+Que enfermeira britânica foi fuzilada em Bruxelas em 1915?|Edith Cavell|lif
+Que tratado fundou a Otan, hoje sediada no país?|Tratado do Atlântico Norte|tra
+Que mexilhões se comem com fritas?|Moules-frites|prt
+Que pintor barroco viveu em Antuérpia?|Peter Paul Rubens|pin
+Que cantora lançou "Balance ton quoi"?|Angèle|caf
+Que ciclista venceu cinco Tours de France e é "O Canibal"?|Eddy Merckx|atl
+Que festival de eletrônica ocorre em Boom?|Tomorrowland|fes
+@BA
+Que cidade turca à beira do Neretva tem a ponte antiga?|Mostar|cid
+Que cachoeiras formam um anfiteatro natural?|Kravice|cac
+Que mosteiro dervixe fica junto a uma nascente?|Blagaj|tem
+Que túnel salvou a capital durante o cerco?|Túnel de Sarajevo|mon
+Que cidade foi capital dos reis medievais e tem cascata no centro?|Jajce|cid
+Que monumentos funerários medievais são patrimônio da Unesco?|Stećci|Moais|Dólmens|Totens|Estelas maias
+Que pioneirismo Sarajevo teve na Europa em 1885?|Bonde em tempo integral|Metrô|Semáforo|Cinema|Avião
+Que arquiduque foi morto na capital?|Francisco Ferdinando|lid
+Que acordo encerrou a guerra em 1995?|Acordo de Dayton|tra
+Que império ocupou a região em 1878?|Austro-Húngaro|pov
+Que líder presidiu o país na guerra?|Alija Izetbegović|lid
+Que rei medieval se coroou em 1377?|Tvrtko I|lid
+Que torta recheada de carne é típica?|Burek|prt
+Que filme sobre a guerra venceu o Oscar de 2002?|Terra de Ninguém|fil
+Que canção tradicional melancólica é a "sevdah"?|Sevdalinka|dan
+Que diretora fez "Quo Vadis, Aida?"?|Jasmila Žbanić|dif
+Que meia cobrador de faltas jogou na Juventus?|Miralem Pjanić|fut
+@BG
+Que catedral de cúpulas douradas domina Sófia?|Alexandre Nevsky|tem
+Que cidade medieval foi a capital dos czares?|Veliko Tarnovo|cid
+Que rochas avermelhadas têm uma fortaleza?|Belogradchik|rui
+Que vila antiga à beira-mar é patrimônio da Unesco?|Nessebar|cid
+Que cavaleiro talhado na rocha é patrimônio da Unesco?|Cavaleiro de Madara|mon
+Que pulseira vermelha e branca se usa em março?|Martenitsa|Nazar|Figa|Hamsá|Terço
+Que óleo perfumado o país exporta?|Óleo de rosas|Óleo de coco|Óleo de peixe|Óleo de palma|Óleo de girassol
+Que czar levou o império ao auge no século X?|Simeão I|lid
+Que revolta de 1876 foi esmagada pelos otomanos?|Revolta de Abril|gue
+Que revolucionário foi enforcado em 1873?|Vasil Levski|lid
+Em que ano o país entrou na União Europeia?|2007|ano
+Que ex-rei virou primeiro-ministro em 2001?|Simeão II|lid
+Que torta de queijo se come no café da manhã?|Banitsa|prt
+Que atacante venceu a Bola de Ouro de 1994?|Hristo Stoichkov|fut
+Que escritor venceu o Booker Internacional de 2023?|Georgi Gospodinov|esm
+Que artista embrulhou o Reichstag e o Arco do Triunfo?|Christo|pin
+Que canção búlgara viaja na sonda Voyager?|Izlel e Delyo Haydutin|Kalinka|Bella Ciao|Hava Nagila|Katyusha
+@HR
+Que anfiteatro romano bem conservado fica na Ístria?|Arena de Pula|rui
+Que praia muda de forma na ilha de Brač?|Zlatni Rat|pra
+Que ilha é famosa pela lavanda e pelas festas?|Hvar|pra
+Que basílica com mosaicos dourados fica em Poreč?|Eufrasiana|tem
+Que museu de Zagreb exibe objetos de namoros desfeitos?|Museu dos Relacionamentos Terminados|mus
+Que instrumento de escrita Slavoljub Penkala criou?|Lapiseira|Pena de ganso|Máquina de escrever|Giz|Carimbo
+Que torneio medieval a cavalo ocorre em Sinj?|Alka|Palio|Rodeio|Buzkashi|Naadam
+Que república marítima governava Dubrovnik?|Ragusa|pov
+Que primeiro presidente liderou a independência?|Franjo Tuđman|lid
+Que cidade foi destruída em 1991 no Danúbio?|Vukovar|cid
+Que rei medieval foi coroado em 925?|Tomislav|lid
+Em que ano o país entrou na União Europeia?|2013|ano
+Que risoto preto leva tinta de quê?|Lula|Beterraba|Uva|Ameixa|Carvão
+Que escultor croata trabalhou com Rodin?|Ivan Meštrović|pin
+Que atacante foi artilheiro da Copa de 1998?|Davor Šuker|fut
+Que dupla de violoncelistas ficou famosa no YouTube?|2Cellos|ban
+Que presunto cru da costa é famoso?|Pršut|prt
+@CY
+Que rocha no mar marca o nascimento de Afrodite?|Petra tou Romiou|mta
+Que mosteiro rico fica nas montanhas Troodos?|Kykkos|tem
+Que teatro antigo com vista para o mar fica perto de Limassol?|Kourion|rui
+Que balneário é famoso pela vida noturna?|Ayia Napa|pra
+Que santo ressuscitado teria sido bispo em Lárnaca?|São Lázaro|São Pedro|São Marcos|São Tomé|São Lucas
+Que restos do vilarejo neolítico são patrimônio da Unesco?|Khirokitia|Skara Brae|Çatalhöyük|Lepenski Vir|Jericó
+De que lado da rua se dirige no país?|Esquerda|Direita|No meio|Depende da cidade|Muda no verão
+Que arcebispo foi o primeiro presidente?|Makarios III|lid
+Que república marítima dominou a ilha até 1571?|Veneza|pov
+Que grupo lutou contra os britânicos nos anos 1950?|EOKA|org
+Em que ano o país entrou na União Europeia?|2004|ano
+Que rainha egípcia recebeu a ilha de Marco Antônio?|Cleópatra|lif
+Que refeição reúne muitos pratinhos?|Meze|prt
+Que tenista foi finalista na Austrália em 2006?|Marcos Baghdatis|atl
+Que renda artesanal vem de Lefkara?|Lefkaritika|trj
+Que cantora ficou em segundo no Eurovision com "Fuego"?|Eleni Foureira|caf
+Que tragédia de Shakespeare se passa na ilha?|Otelo|liv
+@CZ
+Que castelo de Praga é um dos maiores do mundo?|Hradčany|cas
+Que cidade com castelo e rio em curva é patrimônio da Unesco?|Český Krumlov|cid
+Que muro pichado homenageia um Beatle?|Muro de Lennon|mon
+Que balneário termal sedia um festival de cinema?|Karlovy Vary|cid
+Que prédio de Praga parece dançar?|Casa Dançante|mon
+Que cristal o país exporta há séculos?|Cristal da Boêmia|Murano|Swarovski|Baccarat|Waterford
+Que ser de barro protegeria o gueto de Praga?|Golem|Dragão|Minotauro|Troll|Grifo
+Que reformador foi queimado em 1415?|Jan Hus|lid
+Que episódio de 1618 iniciou a Guerra dos Trinta Anos?|Defenestração de Praga|gue
+Que imperador construiu a ponte mais famosa da capital?|Carlos IV|lid
+Que vilarejo os nazistas arrasaram em 1942?|Lídice|cid
+Que primeiro presidente fundou a Tchecoslováquia?|Tomáš Masaryk|lid
+Que diretor fez "Um Estranho no Ninho" e "Amadeus"?|Miloš Forman|dir
+Que toupeira é personagem infantil clássica?|Krtek|Pingu|Miffy|Mumin|Bluey
+Que artista art nouveau fez cartazes de Sarah Bernhardt?|Alfons Mucha|pin
+Que carne com bolinhos de pão é típica?|Svíčková|prt
+Que fundista venceu três provas em Helsinque 1952?|Emil Zátopek|atl
+@DK
+Que porto colorido fica em Copenhague?|Nyhavn|mer
+Que ponte e túnel ligam o país à Suécia?|Ponte do Øresund|pon
+Que bairro alternativo se declarou livre em 1971?|Christiania|mer
+Que pedras rúnicas são patrimônio da Unesco?|Jelling|rui
+Que parque de blocos fica em Billund?|Legoland|par
+Que meio de transporte domina a capital?|Bicicleta|Gôndola|Trenó|Riquixá|Bonde a cavalo
+Que marca de som e design é dinamarquesa?|Bang & Olufsen|Sony|Bose|JBL|Philips
+Que rainha abdicou em 2024?|Margarida II|lif
+Que rei teria usado estrela em apoio aos judeus, segundo a lenda?|Cristiano X|lid
+Que ilhas caribenhas o país vendeu aos EUA em 1917?|Ilhas Virgens|pra
+Que rei dominou Inglaterra, Dinamarca e Noruega no século XI?|Canuto, o Grande|lid
+Que batalha de 1801 Nelson venceu ali?|Batalha de Copenhague|gue
+Que sanduíche aberto é tradicional?|Smørrebrød|prt
+Que restaurante de Copenhague foi eleito o melhor do mundo?|Noma|Osteria Francescana|El Bulli|Mirazur|D.O.M.
+Que diretor criou "Dogville"?|Lars von Trier|dir
+Que físico propôs um modelo do átomo?|Niels Bohr|lid
+Que ator é o vilão de "Cassino Royale"?|Mads Mikkelsen|ato
+@EE
+Que torre medieval se chama "Kiek in de Kök"?|Torre de Tallinn|mon
+Que cidade universitária é a segunda maior?|Tartu|cid
+Que balneário é a "capital do verão"?|Pärnu|pra
+Que catedral ortodoxa domina a colina Toompea?|Alexandre Nevsky de Tallinn|tem
+Em que ilha as mulheres mantêm trajes e andam de moto com sidecar?|Kihnu|pra
+Que programa oferece residência digital a estrangeiros?|e-Residency|Green card|Visto dourado|Blue Card|Schengen
+Que quinta estação ocorre em Soomaa?|Das cheias|Das flores|Da areia|Das cinzas|Do sal
+Que guerra garantiu a independência de 1918 a 1920?|Guerra de Independência da Estônia|gue
+Que ordem de cavaleiros comprou o norte em 1346?|Ordem Teutônica|org
+Que país nórdico governou a região no século XVII?|Suécia|pov
+Em que ano adotou o euro?|2011|ano
+Que ataque sofreu o país em 2007?|Cibernético|Nuclear|De tanques|Químico|De submarinos
+Que herói épico é filho de Kalev?|Kalevipoeg|liv
+Que peixinho em conserva se come no pão preto?|Kilu|prt
+Que supermodelo e enxadrista nasceu no país?|Carmen Kass|ata
+Que rali revelou Ott Tänak?|Campeonato Mundial de Rali|esp
+Que instrumento de cordas parece uma pequena harpa?|Kannel|ins
+@FI
+Que igreja da capital foi escavada na rocha?|Temppeliaukio|tem
+Que castelo medieval fica em um lago em Savonlinna?|Olavinlinna|cas
+Que catedral branca domina Helsinque?|Catedral de Helsinque|tem
+Que cidade de casas de madeira vermelhas fica perto da capital?|Porvoo|cid
+Que arquipélago autônomo fala sueco?|Åland|pra
+Que palavra resume a força diante das dificuldades?|Sisu|Hygge|Lagom|Saudade|Ikigai
+Que esporte de arremesso curioso tem campeonato no país?|De celular|De piano|De queijo|De bota de esqui|De ovo de avestruz
+Que atirador ficou famoso como "Morte Branca"?|Simo Häyhä|lid
+Que marechal liderou o país na guerra?|Carl Mannerheim|lid
+Que presidente mediou acordos e ganhou o Nobel de 2008?|Martti Ahtisaari|lid
+Que acordo de 1975 leva o nome da capital?|Acordo de Helsinque|tra
+Que direito as mulheres ganharam em 1906, antes do resto da Europa?|Votar|Dirigir|Divorciar|Trabalhar|Estudar
+Que épico nacional reuniu Elias Lönnrot?|Kalevala|liv
+Que arquiteto criou o vaso Savoy?|Alvar Aalto|pin
+Que banda de monstros venceu o Eurovision de 2006?|Lordi|ban
+Que pastel de arroz vem da Carélia?|Karjalanpiirakka|prt
+Que piloto venceu a Fórmula 1 de 2007 pela Ferrari?|Kimi Räikkönen|atl
+@HU
+Que ponte com leões une Buda e Peste?|Ponte das Correntes|pon
+Que mirante branco com torres fica em Buda?|Bastião dos Pescadores|mon
+Que planície é famosa pelos cavaleiros?|Hortobágy|par
+Que sapatos de ferro à beira do rio lembram vítimas?|Sapatos no Danúbio|mon
+Que grande sinagoga é a maior da Europa?|Sinagoga da rua Dohány|tem
+Que bebida doce é "o vinho dos reis"?|Tokaji|Porto|Marsala|Xerez|Vermute
+Que tempero vermelho é símbolo do país?|Páprica|Açafrão|Cominho|Canela|Curry
+Que primeiro-ministro reformista foi enforcado em 1958?|Imre Nagy|lid
+Que rei renascentista teve grande biblioteca?|Matias Corvino|lid
+Que tratado de 1920 tirou dois terços do território?|Tratado de Trianon|tra
+Que derrota de 1526 abriu o país aos otomanos?|Mohács|gue
+Que líder dirigiu a revolução de 1848?|Lajos Kossuth|lid
+Que pão frito com creme e queijo é popular?|Lángos|prt
+Que atacante do Real Madrid dá nome a um prêmio de gol bonito?|Ferenc Puskás|fut
+Que compositor pesquisou canções folclóricas?|Béla Bartók|cmp
+Que nadadora ganhou três ouros no Rio 2016?|Katinka Hosszú|ata
+Que filme sobre Auschwitz venceu o Oscar em 2016?|O Filho de Saul|fil
+@IE
+Que penitenciária histórica de Dublin virou museu?|Kilmainham|mus
+Que estrada panorâmica circula a península de Iveragh?|Ring of Kerry|Garden Route|Rota 66|Great Ocean Road|North Coast 500
+Que rochedo com ruínas foi sede de reis em Munster?|Cashel|rui
+Que parque tem um vale glacial com mosteiro antigo?|Glendalough|par
+Que ilhas falam gaélico na baía de Galway?|Ilhas Aran|pra
+Que anel com mãos segurando um coração é tradicional?|Claddagh|Solitário|De Nibelungo|De formatura|Do pescador
+Que dança o espetáculo Riverdance tornou famosa?|Sapateado irlandês|Flamenco|Tango|Polca|Valsa
+Que líder virou presidente após lutar pela independência?|Éamon de Valera|lid
+Que batalha de 1690 opôs Guilherme e Jaime?|Batalha do Boyne|gue
+Que rei uniu a ilha e venceu os vikings em 1014?|Brian Boru|lid
+Que nacionalista era o "Rei Sem Coroa"?|Charles Parnell|lid
+Em que ano o país aprovou o casamento gay em referendo?|2015|ano
+Que poeta escreveu "A Segunda Vinda"?|W. B. Yeats|esm
+Que ensopado de cordeiro e batata é típico?|Irish stew|prt
+Que banda gravou "Zombie"?|The Cranberries|ban
+Que cantora gravou "Nothing Compares 2 U"?|Sinéad O'Connor|caf
+Que lutador de MMA é "The Notorious"?|Conor McGregor|atl
+@IS
+Que cachoeira tem uma trilha por trás da água?|Seljalandsfoss|cac
+Que igreja de Reykjavik lembra colunas de basalto?|Hallgrímskirkja|tem
+Que lagoa tem icebergs flutuando?|Jökulsárlón|lag
+Que cachoeira dourada fica no Círculo Dourado?|Gullfoss|cac
+Que montanha em forma de seta é muito fotografada?|Kirkjufell|mta
+Que seres mágicos fazem desviar estradas?|Elfos|Sacis|Vampiros|Gnomos de jardim|Sereias
+Como se formam os sobrenomes no país?|Com o nome do pai ou da mãe|Com a cidade|Com a profissão|Por sorteio|Com o mês
+Que primeiro colono permanente chegou em 874?|Ingólfur Arnarson|exp
+Que cúpula de 1986 reuniu Reagan e Gorbachev ali?|Cúpula de Reykjavik|tra
+Que "guerras" por peixe opuseram o país aos britânicos?|Guerras do Bacalhau|gue
+Que erupção de 1783 causou fome?|Laki|mta
+Que setor quebrou em 2008?|Bancário|Pesqueiro|De turismo|De música|De tapetes
+Que escritor venceu o Nobel de 1955?|Halldór Laxness|esm
+Que carne fermentada de peixe tem cheiro forte?|Hákarl|prt
+Que banda lançou "Little Talks"?|Of Monsters and Men|ban
+Que derivado do leite parecido com iogurte é típico?|Skyr|doc
+Que campeonato de xadrez de 1972 ocorreu ali?|Fischer contra Spassky|Kasparov contra Karpov|Carlsen contra Anand|Tal contra Botvinnik|Karpov contra Korchnoi
+@LV
+Que casa histórica da praça central foi reconstruída em Riga?|Casa das Cabeças Negras|mon
+Que castelo cruzado fica no vale do Gauja?|Turaida|cas
+Que monumento tem uma mulher com três estrelas?|Monumento da Liberdade|mon
+Que mercado funciona em antigos hangares de zepelim?|Mercado Central de Riga|mer
+Que antiga prisão naval fica em Karosta?|Prisão de Karosta|mus
+Que árvore decorada teria nascido em Riga em 1510?|De Natal|Bonsai|Genealógica|Da vida|De Páscoa
+Que bebida negra de ervas é típica?|Bálsamo de Riga|Absinto|Jägermeister|Fernet|Ouzo
+Que corrente humana uniu os três Bálticos em 1989?|Caminho Báltico|org
+Que presidente liderou de 1999 a 2007?|Vaira Vīķe-Freiberga|lif
+Em que ano adotou o euro?|2014|ano
+Que ditador assumiu em 1934?|Kārlis Ulmanis|lid
+Que ducado chegou a ter colônia em Tobago?|Curlândia|pov
+Que diretor criou "Flow"?|Gints Zilbalodis|dir
+Que ervilhas com bacon se comem no Natal?|Ervilhas cinzentas|prt
+Que tenista venceu Roland Garros em 2017?|Jeļena Ostapenko|ata
+Que violinista nasceu em Riga?|Gidon Kremer|cmp
+Que instrumento parecido com cítara é nacional?|Kokle|ins
+@LI
+Que museu de cubo preto fica na capital?|Kunstmuseum|mus
+Que castelo fica em Balzers?|Gutenberg|cas
+Que ponte coberta de madeira cruza o Reno?|Ponte Velha do Reno|pon
+Que catedral guarda os príncipes?|São Florin|tem
+Que vila alpina fica no alto do vale?|Triesenberg|cid
+Quantos municípios tem o país?|11|3|26|50|100
+Que vizinho já invadiu Liechtenstein por engano, em 2007?|Suíça|França|Itália|Alemanha|Áustria
+Que imperador elevou o território a principado em 1719?|Carlos VI|lid
+Que príncipe reina desde 1989?|Hans-Adam II|lid
+Que união aduaneira mantém desde 1923?|Com a Suíça|Com a França|Com a Itália|Com a Bélgica|Com a Espanha
+Que confederação napoleônica integrou em 1806?|Confederação do Reno|tra
+Em que ano entrou na ONU?|1990|ano
+Que massa com queijo é típica?|Käsknöpfle|prt
+Que esquiadora ganhou bronze em 2018?|Tina Weirather|ata
+Que família dá nome ao país?|Liechtenstein|Grimaldi|Orange|Savoia|Romanov
+Que feriado se celebra em 15 de agosto?|Dia Nacional|fes
+Que papa de milho é comida de pobre que virou tradição?|Ribel|prt
+@LT
+Que torre fica na colina de Vilnius?|Torre de Gediminas|mon
+Que bairro artístico se declarou república?|Užupis|mer
+Que balneário tem um píer famoso?|Palanga|pra
+Que museu de Kaunas tem milhares de diabos?|Museu do Diabo|mus
+Que portão guarda uma imagem de Maria?|Porta da Aurora|mon
+Que língua viva é uma das mais arcaicas da Europa?|Lituano|Inglês|Francês|Italiano|Holandês
+Que parque reúne estátuas soviéticas?|Parque Grūtas|Memento Park|Muzeon|Gorky Park|Parque Kim
+Que grão-duque fundou a capital após sonhar com um lobo?|Gediminas|lid
+Que batalha de 1410 venceu os cavaleiros teutônicos?|Grunwald|gue
+Que movimento liderou a independência nos anos 1980?|Sąjūdis|org
+Que presidente foi a primeira mulher no cargo?|Dalia Grybauskaitė|lif
+Que diplomata japonês salvou judeus em Kaunas?|Chiune Sugihara|lid
+Que bolo assado no espeto parece árvore?|Šakotis|doc
+Que pintor e compositor fez quadros musicais?|M. K. Čiurlionis|pin
+Que festa de fantasias expulsa o inverno?|Užgavėnės|fes
+Que nadadora venceu os 100 m peito aos 15 anos em 2012?|Rūta Meilutytė|ata
+Que semiótico criou o quadrado semiótico?|Algirdas Greimas|esm
+@LU
+Que rio corta a parte baixa da capital?|Alzette|lag
+Que ponte de arco é símbolo da capital?|Ponte Adolphe|pon
+Que palácio é a residência oficial do monarca?|Palácio Grão-Ducal|cas
+Que museu de arte moderna projetou I. M. Pei?|Mudam|mus
+Que castelo fica na região de Mullerthal?|Beaufort|cas
+Quantos trabalhadores cruzam a fronteira todo dia, aproximadamente?|Mais de 200 mil|Mil|10 mil|5 milhões|500
+Que setor domina a economia?|Financeiro|Pesqueiro|De café|De diamantes|Naval
+Que conde comprou o rochedo no ano 963?|Siegfried|lid
+Que general americano está enterrado no país?|George Patton|lid
+Que grã-duquesa simbolizou a resistência?|Charlotte|lif
+Que apelido a fortaleza tinha?|Gibraltar do Norte|Paris do Norte|Atenas do Sul|Nova Troia|Veneza Alpina
+Que político presidiu a Comissão Europeia de 2014 a 2019?|Jean-Claude Juncker|lid
+Que sereia lendária se casou com o fundador?|Melusina|Lorelei|Ondina|Iara|Ariel
+Que ciclistas irmãos subiram ao pódio do Tour?|Irmãos Schleck|atl
+Que panqueca de batata é popular?|Gromperekichelcher|prt
+Que fotógrafo organizou "The Family of Man"?|Edward Steichen|pin
+Que feira começou em 1340?|Schueberfouer|fes
+@MT
+Que templo subterrâneo pré-histórico é patrimônio da Unesco?|Hipogeu de Ħal Saflieni|rui
+Que lagoa azul fica em Comino?|Lagoa Azul de Comino|lag
+Que catedral de Valeta tem piso de lápides?|Concatedral de São João|tem
+Que vila de pescadores tem barcos coloridos?|Marsaxlokk|cid
+Que ilha é a segunda maior do país?|Gozo|pra
+Que igreja teve a cúpula perfurada por bomba que não explodiu?|Rotunda de Mosta|Santa Sofia|São Pedro|Sagrada Família|São Paulo
+Por que muitas igrejas têm dois relógios, um deles errado?|Para confundir o diabo|Para mostrar dois fusos|Por falta de peças|Por disputa entre padres|Para atrair turistas
+Que grão-mestre resistiu ao grande cerco?|Jean de la Valette|lid
+Que apóstolo naufragou ali?|São Paulo|São Pedro|São João|São Tiago|São Tomé
+Que general francês tomou a ilha em 1798?|Napoleão Bonaparte|lid
+Que cúpula de 1989 marcou o fim da Guerra Fria?|Cúpula de Malta|tra
+Que jornalista foi morta por carro-bomba em 2017?|Daphne Caruana Galizia|lif
+Que ensopado de coelho é o prato nacional?|Fenek|prt
+Que salgado folhado leva ricota?|Pastizzi|prt
+Que tenor é famoso no mundo?|Joseph Calleja|can
+Que estátua feminina pré-histórica foi achada na ilha?|Dama Adormecida|mon
+Que refrigerante amargo de laranja é nacional?|Kinnie|beb
+@MD
+Que vinícola subterrânea tem ruas com nomes de vinhos?|Cricova|mon
+Que mosteiro com muralhas é o mais conhecido do centro?|Căpriana|tem
+Que palácio-fazenda fica em Purcari?|Château Purcari|cas
+Que portal branco fica no centro da capital?|Arco do Triunfo de Chisinau|mon
+Que reserva protege carvalhos antigos?|Codru|par
+Que animal chifrudo aparece no brasão?|Auroque|Leão|Cavalo|Urso|Dragão
+Que região autônoma fala uma língua turca?|Gagaúzia|Transnístria|Bucovina|Dobruja|Banato
+Que nome tinha a região no Império Russo?|Bessarábia|pov
+Em que ano ficou independente?|1991|ano
+Que conflito separou a margem do Dniester em 1992?|Guerra da Transnístria|gue
+Que oligarca foi condenado por fraude bancária?|Ilan Șor|lid
+Que líder comunista governou de 2001 a 2009?|Vladimir Voronin|lid
+Que grupo levou o "Epic Sax Guy" ao Eurovision?|SunStroke Project|ban
+Que torta folhada é típica?|Plăcintă|prt
+Que dança de roda é tradicional?|Hora|dan
+Que festa musical celebra a chegada da primavera?|Mărțișor|fes
+Que feriado celebra a bebida nacional em outubro?|Dia Nacional do Vinho|fes
+@MC
+Que palácio tem troca da guarda ao meio-dia?|Palácio do Príncipe|cas
+Que catedral guarda o túmulo de Grace Kelly?|São Nicolau|tem
+Que jardim de cactos fica no penhasco?|Jardim Exótico|par
+Que curva fechada do circuito é a mais lenta da Fórmula 1?|Fairmont|Eau Rouge|Parabolica|S do Senna|Copse
+Que porto abriga superiates?|Porto Hércules|mer
+Que rali abre a temporada mundial?|Rali de Monte Carlo|Rali Dacar|Rali Safari|Rali da Finlândia|Rali Acrópole
+Que densidade o país tem no mundo?|A maior|A menor|Média|Igual à do Brasil|Quase zero
+Que príncipe reinou de 1949 a 2005?|Rainier III|lid
+Que príncipe reina desde 2005?|Alberto II|lid
+Que tratado de 1861 reconheceu a soberania?|Tratado Franco-Monegasco|tra
+Que ditador ocupou o país em 1943 após os italianos?|Hitler|lid
+Em que ano entrou na ONU?|1993|ano
+Que clube de futebol joga no campeonato francês?|AS Monaco|Nice|Olympique|PSG|Lyon
+Que salgado de acelga é típico?|Barbajuan|prt
+Que festival de circo é famoso?|Festival Internacional de Circo|fes
+Que nadadora sul-africana virou princesa?|Charlene|lif
+Que brasileiro venceu seis vezes a corrida nas ruas?|Ayrton Senna|atl
+@ME
+Que parque nacional tem o Lago Negro?|Durmitor|par
+Que lago divide com a Albânia?|Skadar|lag
+Que mausoléu fica no topo do monte Lovćen?|Mausoléu de Njegoš|mon
+Que cidade murada é o principal balneário?|Budva|cid
+Que ilhota artificial tem uma igreja?|Nossa Senhora das Rochas|tem
+Que animal de duas cabeças está na bandeira?|Águia|Leão|Dragão|Serpente|Touro
+Que esporte aquático é o mais vitorioso?|Polo aquático|Surfe|Remo|Vela|Mergulho
+Que príncipe-bispo e poeta governou no século XIX?|Petar Njegoš|lid
+Que único rei do país reinou até 1918?|Nicolau I|lid
+Em que ano o país entrou na Otan?|2017|ano
+Que político dominou o país por três décadas?|Milo Đukanović|lid
+Que congresso reconheceu a independência em 1878?|Congresso de Berlim|tra
+Que épico escreveu Njegoš?|A Grinalda da Montanha|liv
+Que atacante jogou no Milan e no Real Madrid?|Dejan Savićević|fut
+Que papa de batata e queijo é típica?|Kačamak|prt
+Que vinho tinto local é famoso?|Vranac|beb
+Que dança tem homens sobre os ombros?|Oro|dan
+@MK
+Que lago tem uma igreja meio submersa?|Mavrovo|lag
+Que ponte de pedra liga as duas partes da capital?|Ponte de Pedra de Skopje|pon
+Que bazar otomano fica na capital?|Velho Bazar|mer
+Que mosteiro fica em um penhasco sobre o lago?|São Naum|tem
+Que cruz gigante fica no monte Vodno?|Cruz do Milênio|mon
+Que observatório pré-histórico é citado pela Nasa?|Kokino|Stonehenge|Goseck|Nabta Playa|Karnak
+Que projeto encheu a capital de estátuas?|Skopje 2014|Nova Roma|Plano Marshall|Skopje 3000|Cidade Branca
+Que acordo de 2018 resolveu a disputa com a Grécia?|Acordo de Prespa|tra
+Que levante antiotomano ocorreu em 1903?|Ilinden|gue
+Que czar teve ali sua capital no século X?|Samuel|lid
+Em que ano entrou na Otan?|2020|ano
+Que revolucionário é herói disputado com os búlgaros?|Goce Delčev|lid
+Que atacante marcou contra a Itália em 2022?|Aleksandar Trajkovski|fut
+Que filme de 1994 venceu o Leão de Ouro?|Antes da Chuva|fil
+Que centroavante foi campeão com a Inter em 2010?|Goran Pandev|fut
+Que dança de roda é tradicional?|Oro macedônio|dan
+Que cantor popular morreu em acidente em 2007?|Toše Proeski|can
+@PL
+Que lagos do norte atraem velejadores?|Masúria|lag
+Que cidade tem centenas de anõezinhos de bronze?|Wrocław|cid
+Que mosteiro guarda a Virgem Negra?|Jasna Góra|tem
+Que arranha-céu foi presente de Stalin?|Palácio da Cultura|mon
+Que dunas móveis ficam no litoral?|Słowiński|par
+Que cumprimento era tradicional às mulheres?|Beijo na mão|Nariz com nariz|Soco no ar|Tapa no ombro|Três assobios
+Que pão em anel vende-se nas ruas de Cracóvia?|Obwarzanek|Pretzel|Simit|Donut|Rosca de reis
+Que levante de 1944 foi esmagado pelos nazistas?|Levante de Varsóvia|gue
+Que rei salvou Viena em 1683?|João III Sobieski|lid
+Que massacre de oficiais Stalin ordenou em 1940?|Katyn|gue
+Que marechal liderou a independência em 1918?|Józef Piłsudski|lid
+Que empresário salvou judeus em Cracóvia?|Oskar Schindler|lid
+Que ensopado de repolho e carnes é típico?|Bigos|prt
+Que poeta ganhou o Nobel de 1996?|Wisława Szymborska|esf
+Que diretor fez "O Pianista"?|Roman Polanski|dir
+Que tenista venceu várias vezes Roland Garros?|Iga Świątek|ata
+Que estúdio criou "Cyberpunk 2077"?|CD Projekt|Ubisoft|Rockstar|Bethesda|Capcom
+@RO
+Que estrada cheia de curvas cruza os Cárpatos?|Transfăgărășan|Estrada do Atlântico|Stelvio|Rota 66|Garden Route
+Que castelo foi residência de verão dos reis?|Peleș|cas
+Que mosteiros pintados ficam na Bucovina?|Mosteiros da Bucovina|tem
+Que cidade medieval é a terra de Vlad?|Sighișoara|cid
+Que mina de sal virou parque de diversões?|Salina Turda|cav
+Que amuleto vermelho e branco se dá em 1º de março?|Mărțișor|Nazar|Figa|Trevo|Hamsá
+Que veículo barato a Renault fabrica no país?|Dacia|Seat|Skoda|Lada|Zastava
+Que rei abdicou em 1947 sob pressão comunista?|Miguel I|lid
+Que ditador se aliou a Hitler?|Ion Antonescu|lid
+Que príncipe uniu Valáquia e Moldávia em 1859?|Alexandru Ioan Cuza|lid
+Que cidade iniciou a revolução de 1989?|Timișoara|cid
+Em que ano o país entrou na União Europeia?|2007|ano
+Que charutinho de repolho é o prato nacional?|Sarmale|prt
+Que meia era o "Maradona dos Cárpatos"?|Gheorghe Hagi|fut
+Que tenista venceu Wimbledon em 2019?|Simona Halep|ata
+Que instrumentista é mestre da flauta de Pã?|Gheorghe Zamfir|cmp
+Que filme venceu a Palma de Ouro de 2007?|4 Meses, 3 Semanas e 2 Dias|fil
+@SM
+Que torre é a mais antiga das três?|Guaita|mon
+Que basílica guarda relíquias do fundador?|Basílica de San Marino|tem
+Que praça abriga o Palazzo Pubblico?|Praça da Liberdade|mer
+Que museu reúne instrumentos de dor?|Museu da Tortura|mus
+Que teleférico liga Borgo Maggiore à capital?|Funivia|Skytrain|Bondinho|Peak Tram|Cabo
+Que quantidade de veículos o país tem?|Mais veículos que habitantes|Nenhum carro|Só bicicletas|Um por família|Só ônibus
+De que século é a sua lei básica, uma das mais antigas em vigor?|XVII|II|XX|XIX|XII
+Em que ano, pela tradição, foi fundado?|301|1000|476|1492|1815
+Que filho de papa ocupou o país em 1503?|César Bórgia|lid
+Que líder francês ofereceu ampliar o território?|Napoleão Bonaparte|lid
+Que partido governou no pós-guerra, caso raro na Europa Ocidental?|Comunista|Nazista|Verde|Pirata|Monarquista
+Em que ano entrou na ONU?|1992|ano
+Que torta de wafer com chocolate é símbolo?|Torta Tre Monti|doc
+Que seleção venceu seu primeiro jogo oficial em 2024 contra quem?|Liechtenstein|Itália|Brasil|Malta|Andorra
+Que piloto de moto foi campeão nas 250 cc?|Manuel Poggiali|atl
+Que atiradora ganhou a primeira medalha olímpica?|Alessandra Perilli|ata
+Que cantora representou o país no Eurovision quatro vezes?|Valentina Monetta|caf
+@RS
+Que mosteiro medieval branco é patrimônio da Unesco?|Studenica|tem
+Que fortaleza domina o Danúbio em Novi Sad?|Petrovaradin|cas
+Que torre de TV fica no monte Avala?|Torre Avala|mon
+Que garganta do Danúbio fica na fronteira?|Portões de Ferro|cac
+Que sítio pré-histórico tem esculturas de peixe?|Lepenski Vir|rui
+Que palavra sérvia entrou em várias línguas?|Vampiro|Robô|Sauna|Tsunami|Banana
+Que casa fica em uma pedra no meio de um rio?|Casa do Drina|Casa Batlló|Casa da Cascata|Casa Milà|Casa Branca
+Que líder iniciou a revolta de 1804?|Karađorđe|lid
+Que batalha de 1389 virou mito nacional?|Batalha do Kosovo|gue
+Que rei foi morto em Marselha em 1934?|Alexandre I|lid
+Que primeiro-ministro foi assassinado em 2003?|Zoran Đinđić|lid
+Em que ano a Otan bombardeou o país?|1999|ano
+Que hambúrguer grelhado é típico?|Pljeskavica|prt
+Que diretor fez "Underground"?|Emir Kusturica|dir
+Que artista performática fez "A Artista Está Presente"?|Marina Abramović|Yoko Ono|Frida Kahlo|Tarsila do Amaral|Yayoi Kusama
+Que pivô venceu três vezes o MVP da NBA?|Nikola Jokić|atl
+Que inventor tem museu com suas cinzas em Belgrado?|Nikola Tesla|lid
+@SK
+Que castelo de conto de fadas fica no centro do país?|Bojnice|cas
+Que caverna de gelo é patrimônio da Unesco?|Dobšinská|cav
+Que igreja azul fica na capital?|Santa Isabel|tem
+Que vila de casas pintadas é patrimônio da Unesco?|Vlkolínec|cid
+Que castelo em ruínas domina o encontro do Danúbio com o Morava?|Devín|cas
+Que condessa é lembrada como assassina sanguinária?|Elizabeth Báthory|Maria Antonieta|Lucrécia Bórgia|Catarina Howard|Agripina
+Que inventor eslovaco patenteou um paraquedas em 1914?|Štefan Banič|Jozef Murgaš|Aurel Stodola|Ján Jesenius|Karel Čapek
+Que padre presidiu o Estado aliado dos nazistas?|Jozef Tiso|lid
+Que levante de 1944 enfrentou os alemães?|Levante Nacional Eslovaco|gue
+Que astrônomo e general morreu em avião em 1919?|Milan Štefánik|lid
+Que "Robin Hood" local foi executado em 1713?|Juraj Jánošík|lid
+Que presidente foi a primeira mulher no cargo?|Zuzana Čaputová|lif
+Que sopa de repolho se come no Natal?|Kapustnica|prt
+Que zagueiro defendeu Liverpool?|Martin Škrtel|fut
+Que esquiadora foi campeã olímpica em 2022?|Petra Vlhová|ata
+Que grupo cigano leva violinos aos palcos do mundo?|Cigánski Diabli|ban
+Que queijo defumado é trançado?|Korbáčik|prt
+@SI
+Que vale tem um rio verde-esmeralda?|Vale do Soča|lag
+Que cavernas têm um cânion subterrâneo e são da Unesco?|Škocjan|cav
+Que vila veneziana fica no litoral?|Piran|cid
+Que trilha de passarelas fica perto de Bled?|Garganta de Vintgar|cac
+Que haras criou os cavalos brancos de Viena?|Lipica|Ascot|Jerez|Saumur|Hortobágy
+Que apelido tem o anfíbio cego das cavernas?|Peixe-humano|Dragão azul|Sapo-rei|Cobra-d'água|Lagarto santo
+Que flauta de osso achada ali tem uns 50 mil anos?|De Divje Babe|De Pã|De Hohle Fels|De Jiahu|De Ur
+Que presidente liderou a independência?|Milan Kučan|lid
+Que ducado medieval empossava duques em camponês?|Carantânia|pov
+Em que ano adotou o euro?|2007|ano
+Que poeta escreveu o hino nacional?|France Prešeren|esm
+Que protestante publicou o primeiro livro em esloveno?|Primož Trubar|esm
+Que rolo recheado de nozes é típico?|Potica|doc
+Que arquiteto transformou a capital?|Jože Plečnik|pin
+Que craque do basquete joga na NBA desde 2018?|Luka Dončić|atl
+Que goleiro defendeu o Atlético de Madrid?|Jan Oblak|fut
+Que banda industrial criou polêmica nos anos 1980?|Laibach|ban
+@SE
+Que cidade universitária tem uma grande catedral?|Uppsala|cid
+Que museu ao ar livre foi o primeiro do mundo?|Skansen|mus
+Que canal cruza o sul do país?|Göta|lag
+Que gravuras rupestres são patrimônio da Unesco?|Tanum|rui
+Que fortaleza-prisão fica em Varberg?|Fortaleza de Varberg|cas
+Que cavalinho de madeira vermelho é símbolo?|Cavalo de Dala|Cavalo de Troia|Pégaso|Cavalo de balanço|Rocinante
+Que dia as crianças comem doces, por tradição?|Sábado|Segunda|Quarta|Sexta-feira 13|Domingo de Páscoa
+Que rei guerreiro perdeu em Poltava?|Carlos XII|lid
+Que rei lutou na Guerra dos Trinta Anos?|Gustavo Adolfo|lid
+Que diplomata salvou judeus em Budapeste?|Raoul Wallenberg|lid
+Que secretário da ONU morreu em 1961?|Dag Hammarskjöld|lid
+Em que ano o país entrou na Otan?|2024|ano
+Que festa em dezembro tem coroa de velas?|Santa Luzia|fes
+Que youtuber ficou famoso com jogos?|PewDiePie|can
+Que cantora venceu o Eurovision duas vezes?|Loreen|caf
+Que jogo de blocos digitais nasceu em Estocolmo?|Minecraft|Fortnite|Roblox|Tetris|Pac-Man
+Que atacante alto se chama a si mesmo de "leão"?|Zlatan Ibrahimović|fut
+@CH
+Que trem vermelho cruza os Alpes até Tirano?|Bernina Express|Orient Express|Flåm|Transiberiana|Eurostar
+Que cachoeira do Reno é a maior da Europa em volume?|Rheinfall|cac
+Que vale tem 72 cachoeiras?|Lauterbrunnen|cac
+Que mosteiro tem uma biblioteca barroca famosa?|St. Gallen|tem
+Que museu olímpico fica à beira do lago?|Museu Olímpico de Lausanne|mus
+O que é proibido fazer aos domingos em muitos prédios?|Barulho|Cozinhar|Dormir|Ler|Receber cartas
+Que animal deve ter companhia por lei?|Porquinho-da-índia|Gato|Peru|Cobra|Boi
+Que pacto de 1291 deu origem à confederação?|Pacto Federal|tra
+Que reformador atuou em Zurique?|Ulrico Zuínglio|lid
+Que guerra civil curta ocorreu em 1847?|Guerra do Sonderbund|gue
+Que líder russo viveu exilado em Zurique?|Lenin|lid
+Que tratados humanitários levam nome de Genebra?|Convenções de Genebra|tra
+Que batata ralada frita é típica?|Rösti|prt
+Que pintor fez "Senecio" e lecionou na Bauhaus?|Paul Klee|pin
+Que instrumento longo toca nos Alpes?|Alphorn|ins
+Que tenista venceu 20 Grand Slams?|Roger Federer|atl
+Que queijo derretido se raspa sobre batatas?|Raclette|prt
+@UA
+Que mosteiro com cavernas fica em Kiev?|Lavra das Cavernas|tem
+Que cidade de cafés do oeste é patrimônio da Unesco?|Lviv|cid
+Que túnel verde de árvores cobre trilhos?|Túnel do Amor|par
+Que fortaleza medieval fica em Kamianets?|Kamianets-Podilskyi|cas
+Que montanhas ficam no oeste do país?|Cárpatos ucranianos|mta
+Que recorde tem a estação Arsenalna do metrô?|Uma das mais fundas do mundo|A menor|A mais antiga|A mais quente|A única de vidro
+Que solo faz do país um celeiro?|Terra preta|Areia|Argila vermelha|Calcário|Turfa congelada
+Que protestos de 2013 e 2014 derrubaram um presidente?|Euromaidan|gue
+Que revolução ocorreu após a eleição de 2004?|Revolução Laranja|gue
+Que península a Rússia anexou em 2014?|Crimeia|pra
+Que guerreiros das estepes são símbolo nacional?|Cossacos|pov
+Que líder cossaco comandou a revolta de 1648?|Bohdan Khmelnytsky|lid
+Que poeta é o maior símbolo da língua?|Taras Shevchenko|esm
+Que frango recheado de manteiga leva o nome da capital?|Frango à Kiev|prt
+Que atacante venceu a Bola de Ouro de 2004?|Andriy Shevchenko|fut
+Que boxeador é campeão dos pesados?|Oleksandr Usyk|atl
+Que instrumento de muitas cordas tocavam os kobzars?|Bandura|ins

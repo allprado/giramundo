@@ -1,0 +1,194 @@
+AL Durrës,Vlorë
+AD Escaldes-Engordany,Encamp
+AT Graz,Linz
+BY Gomel,Brest
+BA Banja Luka,Tuzla
+BG Plovdiv,Varna
+HR Split,Rijeka
+CY Limassol,Pafos
+CZ Brno,Ostrava
+DK Aarhus,Odense
+EE Narva,Viljandi
+FI Tampere,Turku
+HU Debrecen,Szeged
+IS Akureyri,Keflavík
+LV Daugavpils,Liepāja
+LI Schaan,Triesen
+LT Klaipėda,Šiauliai
+LU Esch-sur-Alzette,Differdange
+MT Sliema,Birkirkara
+MD Bălți,Cahul
+MC La Condamine,Fontvieille
+ME Nikšić,Herceg Novi
+MK Bitola,Tetovo
+RO Cluj-Napoca,Iași
+SM Serravalle,Borgo Maggiore
+RS Niš,Kragujevac
+SK Košice,Žilina
+SI Maribor,Celje
+UA Kharkiv,Dnipro
+PT Braga,Aveiro
+ES Bilbao,Málaga
+FR Toulouse,Lille
+GB Manchester,Leeds
+DE Frankfurt,Stuttgart
+IT Turim,Bolonha
+GR Tessalônica,Patras
+RU Novosibirsk,Ecaterimburgo
+NL Utrecht,Eindhoven
+NO Trondheim,Stavanger
+BE Liège,Namur
+IE Cork,Limerick
+PL Poznań,Łódź
+SE Malmö,Gotemburgo
+CH Basileia,Lausanne
+AG All Saints,Liberta
+BS Freeport,Marsh Harbour
+BB Speightstown,Holetown
+BZ San Ignacio,Orange Walk
+CR Alajuela,Liberia
+DM Portsmouth,Marigot
+DO Santiago de los Caballeros,La Romana
+SV San Miguel,Santa Tecla
+GD Gouyave,Grenville
+GT Quetzaltenango,Escuintla
+GY Linden,New Amsterdam
+HT Cap-Haïtien,Gonaïves
+HN La Ceiba,Choluteca
+KN Charlestown,Sandy Point
+LC Vieux Fort,Dennery
+NI Estelí,Matagalpa
+PA Colón,David
+SR Nieuw Nickerie,Lelydorp
+TT San Fernando,Chaguanas
+VC Georgetown,Barrouallie
+BR Goiânia,Belém
+AR Córdoba,Rosário
+CL Concepción,Antofagasta
+PE Trujillo,Arequipa
+CO Cali,Bucaramanga
+BO Cochabamba,Santa Cruz de la Sierra
+MX Guadalajara,Monterrey
+US Houston,Filadélfia
+CA Calgary,Edmonton
+CU Holguín,Camagüey
+UY Salto,Paysandú
+VE Maracaibo,Valencia
+PY Encarnación,Concepción
+EC Guayaquil,Manta
+JM Montego Bay,Mandeville
+DZ Orã,Annaba
+BJ Parakou,Djougou
+BW Francistown,Maun
+BF Koudougou,Ouahigouya
+BI Ngozi,Rumonge
+CM Garoua,Bamenda
+CF Bambari,Berbérati
+TD Moundou,Sarh
+KM Mutsamudu,Fomboni
+CG Pointe-Noire,Dolisie
+CD Lubumbashi,Goma
+CI Bouaké,San-Pédro
+DJ Ali Sabieh,Tadjoura
+ER Keren,Assab
+GQ Bata,Ebebiyín
+SZ Manzini,Nhlangano
+GA Port-Gentil,Franceville
+GM Serekunda,Brikama
+GN Nzérékoré,Kankan
+GW Bafatá,Gabú
+LS Teyateyaneng,Mafeteng
+LR Buchanan,Gbarnga
+LY Benghazi,Misrata
+MW Blantyre,Zomba
+ML Sikasso,Ségou
+MR Nouadhibou,Kaédi
+MU Curepipe,Quatre Bornes
+NE Zinder,Maradi
+RW Butare,Gisenyi
+ST Santo António,Trindade
+SC Anse Royale,Beau Vallon
+SL Bo,Kenema
+SO Hargeisa,Kismayo
+SS Malakal,Wau
+SD Porto Sudão,Nyala
+TG Sokodé,Kara
+UG Gulu,Mbarara
+ZM Kitwe,Ndola
+ZW Bulawayo,Mutare
+EG Assuã,Port Said
+MA Agadir,Meknès
+ZA Durban,Port Elizabeth
+NG Kano,Ibadan
+KE Mombasa,Kisumu
+ET Dire Dawa,Mekele
+TZ Mwanza,Arusha
+MG Toamasina,Antsirabe
+SN Thiès,Kaolack
+AO Benguela,Huambo
+MZ Beira,Nampula
+CV Praia da Assomada,Espargos
+GH Kumasi,Tamale
+TN Sfax,Sousse
+NA Walvis Bay,Rundu
+AF Kandahar,Jalalabad
+AM Gyumri,Vanadzor
+AZ Ganja,Sumqayit
+BH Riffa,Hamad Town
+BD Chittagong,Khulna
+BT Paro,Phuntsholing
+BN Kuala Belait,Seria
+GE Kutaisi,Rustavi
+IQ Basra,Mossul
+IL Haifa,Beersheba
+JO Irbid,Zarqa
+KZ Almaty,Shymkent
+KP Hamhung,Wonsan
+KW Al Jahra,Salmiya
+KG Jalal-Abad,Karakol
+LA Savannakhet,Pakse
+LB Trípoli do Líbano,Zahlé
+MY Johor Bahru,Ipoh
+MV Addu,Fuvahmulah
+MM Yangon,Mawlamyine
+OM Salalah,Sohar
+PK Karachi,Lahore
+QA Al Rayyan,Al Wakrah
+SG Tampines,Jurong
+LK Jaffna,Kandy
+SY Homs,Latakia
+TJ Khujand,Kulob
+TL Baucau,Maliana
+TM Mary,Türkmenabat
+UZ Samarcanda,Namangan
+YE Taiz,Hodeida
+CN Shenzhen,Chongqing
+JP Nagoya,Yokohama
+IN Bangalore,Chennai
+KR Daegu,Incheon
+TH Chiang Mai,Hat Yai
+VN Haiphong,Da Nang
+ID Surabaia,Medan
+NP Biratnagar,Birgunj
+IR Mashhad,Tabriz
+TR Izmir,Antália
+SA Jidá,Dammam
+AE Al Ain,Ajman
+PH Cebu,Davao
+KH Battambang,Sihanoukville
+MN Erdenet,Darkhan
+AU Perth,Adelaide
+NZ Hamilton,Napier
+PG Madang,Wewak
+FJ Lautoka,Nadi
+SB Auki,Munda
+VU Luganville,Lakatoro
+WS Vaitele,Salelologa
+TO Neiafu,Pangai
+FM Weno,Tofol
+MH Ebeye,Jabor
+NR Denigomodu,Aiwo
+TV Fongafale,Vaiaku
+CK Arutanga,Titikaveka
+KI Bairiki,Betio
+PW Koror,Airai
