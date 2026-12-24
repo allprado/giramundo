@@ -169,3 +169,15 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 .vez>div{min-width:0}.vez .gt{margin:0}.vn{overflow:hidden;text-overflow:ellipsis;padding-bottom:.4rem;font-family:Lilita;line-height:1.1;white-space:nowrap;text-shadow:0 .35rem 0 rgba(9,45,70,.35)}.vs{display:inline-block;margin-top:.7rem;background:var(--sol);color:var(--tinta);font-family:Lilita;font-size:2.2rem;padding:.4rem 1.6rem;border-radius:2rem;white-space:nowrap}
 @keyframes vez{0%{transform:scale(.3);opacity:0}13%{transform:scale(1.08);opacity:1}20%{transform:scale(1)}86%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gcx.vez{animation:surge .2s}}
+
+/* pergunta: dois lados iguais no modo mesa, um só fora dele */
+.dupla{width:100%;height:100%;display:flex;flex-direction:column-reverse}.dupla .enun{font-size:calc(var(--f)*1rem)}body:not(.mesa) .dupla .l1{display:none}
+.virado #modal.divide{transform:none}
+.mesa .dupla{gap:.5rem;background:var(--papel)}
+.mesa .dupla .perg{height:auto;flex:1 1 0;min-height:0;overflow:hidden;padding:1rem 1.8rem 1.1rem;gap:1.8rem}.mesa .dupla .l1{transform:rotate(180deg)}
+.mesa .dupla .esq{min-height:0;min-width:0}.mesa .dupla .quem{font-size:1.15rem}.mesa .dupla .quem .av{width:4rem;height:4rem}.mesa .dupla .quem b{font-size:1.5rem}.mesa .dupla .quem .band{width:3.4rem;height:2.55rem}
+.mesa .dupla .enun{font-size:calc(var(--f)*.82rem);min-height:0}
+.mesa .dupla .rel{height:5.6rem;gap:1rem}.mesa .dupla .rel svg{width:5.6rem;height:5.6rem}.mesa .dupla .msg{font-size:1.5rem}
+.mesa .dupla .ops{gap:.6rem}.mesa .dupla .op{max-height:4.2rem;border-radius:1.1rem;padding:.2rem 1rem;font-size:1.5rem;line-height:1.05;box-shadow:0 .25rem 0 rgba(0,0,0,.28)}.mesa .dupla .op .l{width:2.6rem;height:2.6rem}
+.mesa .dupla .perg::after{content:'';position:absolute;inset:0;background:#0B2338;opacity:0;transition:opacity .3s;pointer-events:none}.mesa .dupla .espera::after{opacity:.38}
+.mesa #ganho.meia{top:50%;height:50%}.mesa.virado #ganho.meia{top:0}
