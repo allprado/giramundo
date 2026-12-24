@@ -204,8 +204,8 @@ function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pa
  $('#mSair').onclick=()=>{Som.toque();sessao++;cron=null;resolvePais=null;Som.baixar(false);fecharConf();modal('');$('#menu').hidden=true;mostrar('inicio')}}
 function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa (com dicas a cada erro e ${TEMPO_MAPA} segundos por tentativa) ou achar sua bandeira ou capital entre 10 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
 
-$('#bJogar').onclick=()=>{Som.toque();travarPaisagem();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
-$('#bContinuar').onclick=()=>{Som.toque();travarPaisagem();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};
+$('#bJogar').onclick=()=>{Som.toque();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
+$('#bContinuar').onclick=()=>{Som.toque();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};
 $('#bRegras').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true})};$('#bMenu').onclick=()=>{Som.toque();abrirMenu()};
 $('#chips').innerHTML=`<button data-c="">Mundo</button>`+Object.keys(CONT).map(c=>`<button data-c="${c}" style="--k:${CONT[c].c}"><i></i>${CONT[c].n}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;Som.voo();b.dataset.c?Mapa.irCont(b.dataset.c):Mapa.todo()};
@@ -219,14 +219,22 @@ const festa=(()=>{const c=$('#festa'),g=c.getContext('2d');let ps=[],r=0,u=0;con
 /* sistema: botão voltar do Android, segundo plano, tamanho */
 window.voltar=function(){if(!$('#menu').hidden){const b=$('#rOk')||$('#mVolta');if(b)b.click();return 1}if(tela==='jogo'){if($('#fLista'))$('#fLista').click();else if($('#cNao'))$('#cNao').click();else if($('#fIni'))$('#fIni').click();else abrirMenu();return 1}if(tela==='cadastro'){mostrar('inicio');return 1}return 0};
 document.addEventListener('visibilitychange',()=>{Som.pausa(document.hidden);if(document.hidden&&cron)abrirMenu()});
-/* sempre em paisagem: em telas de toque na vertical, a página inteira é girada 90° */
+/* sempre em paisagem. Tela de toque em pé: a página inteira é girada 90°.
+   Janela alta em computador: o jogo fica em uma faixa horizontal, sem girar. */
 const toqueTela=matchMedia('(pointer:coarse)');
+const giravel=()=>toqueTela.matches||/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent)||(navigator.maxTouchPoints>0&&screen.height>screen.width);
 function ajustarTela(){const f=document.activeElement;if(f&&f.tagName==='INPUT'&&f.type!=='checkbox')return; // teclado aberto muda a altura
- const d=toqueTela.matches&&innerHeight>innerWidth,b=document.body;b.classList.toggle('deitado',d);document.documentElement.classList.toggle('empe',d);b.style.width=d?innerHeight+'px':'';b.style.height=d?innerWidth+'px':'';if(tela==='jogo')Mapa.medir()}
-addEventListener('resize',ajustarTela);addEventListener('orientationchange',()=>setTimeout(ajustarTela,250));document.addEventListener('focusout',()=>setTimeout(ajustarTela,300));
-/* no navegador do tablet ou celular, tela cheia permite travar o giro de verdade */
-function travarPaisagem(){const e=document.documentElement;if(!toqueTela.matches||document.fullscreenElement||!e.requestFullscreen||!document.fullscreenEnabled)return;
- Promise.resolve(e.requestFullscreen({navigationUI:'hide'})).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{}).then(()=>setTimeout(ajustarTela,300))}
+ const w=innerWidth,h=innerHeight,pe=h>w,d=pe&&giravel(),c=pe&&!d,b=document.body,r=document.documentElement;b.classList.toggle('deitado',d);b.classList.toggle('faixa',c);r.classList.toggle('empe',d);
+ b.style.width=d?h+'px':c?w+'px':'';b.style.height=d?w+'px':c?w*.625+'px':'';if(tela==='jogo')Mapa.medir()}
+addEventListener('resize',ajustarTela);addEventListener('orientationchange',()=>{ajustarTela();setTimeout(ajustarTela,250);setTimeout(ajustarTela,800)});document.addEventListener('focusout',()=>setTimeout(ajustarTela,300));
+document.addEventListener('fullscreenchange',()=>setTimeout(ajustarTela,300));if(toqueTela.addEventListener)toqueTela.addEventListener('change',ajustarTela);
+/* tela cheia permite travar o giro de verdade; tenta no primeiro toque e sempre que o aparelho estiver em pé */
+let tentouTrava=false;
+function travarPaisagem(){const e=document.documentElement,trava=()=>screen.orientation&&screen.orientation.lock?screen.orientation.lock('landscape'):0,fim=()=>setTimeout(ajustarTela,300);
+ if(!giravel())return;if(tentouTrava&&innerWidth>innerHeight)return;tentouTrava=true;
+ if(document.fullscreenElement){Promise.resolve().then(trava).catch(()=>{}).then(fim);return}
+ if(!e.requestFullscreen||!document.fullscreenEnabled)return;Promise.resolve(e.requestFullscreen({navigationUI:'hide'})).then(trava).catch(()=>{}).then(fim)}
+document.addEventListener('click',e=>{if(!e.target.closest('input,label'))travarPaisagem()},true);
 addEventListener('contextmenu',e=>e.preventDefault());
 $('#mesa').checked=mesa;botoesMusica();
 Mapa.prontas.then(()=>Mapa.pedir());if(document.fonts)document.fonts.load('20px Lilita').catch(()=>{});
