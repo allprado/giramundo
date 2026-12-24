@@ -153,7 +153,7 @@ function perguntar(k,t,v,minha){const q=sacar(k,t),ops=embaralha(q.slice(1,6).ma
   Som.errado();dizer((n<0?'O tempo acabou!':'Não é essa!')+`<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`);setTimeout(tentar,1300)}
  function acabar(g){fim=true;const pts=g<0?0:VALOR[tent];S.jogados[k]={i:g,ok:g>=0};ops.forEach((o,i)=>bts(i).forEach(b=>{b.disabled=true;if(o.c)b.classList.add('boa');else if(!b.classList.contains('ma'))b.classList.add('apaga')}));
   cab(g>=0?1:5);dizer(g>=0?`Acertou!<br>Mais ${pontos(pts)} para ${nm(g)}`:'Ninguém acertou.<br>A resposta está em verde',g>=0?`${nm(g)} acertou!<br>Mais ${pontos(pts)}`:null);
-  const f=fechar(g,pts,k,v,minha);setTimeout(()=>{if(minha!==sessao||!L[0].isConnected)return;cada('.rel',e=>{const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';b.style.marginLeft='auto';e.appendChild(b);b.onclick=()=>{cada('.seguir',x=>x.disabled=true);f.seguir()}})},700)}
+  const f=fechar(g,pts,k,v,minha);setTimeout(()=>{if(minha!==sessao||!L[0].isConnected)return;cada('.rel',e=>{const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';b.style.marginLeft='auto';e.classList.add('feito');e.appendChild(b);b.onclick=()=>{cada('.seguir',x=>x.disabled=true);f.seguir()}})},700)}
  tentar()}
 
 /* dica após um erro no mapa: continente errado ou direção a partir do país marcado */

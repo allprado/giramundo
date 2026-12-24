@@ -170,14 +170,16 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 @keyframes vez{0%{transform:scale(.3);opacity:0}13%{transform:scale(1.08);opacity:1}20%{transform:scale(1)}86%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gcx.vez{animation:surge .2s}}
 
-/* pergunta: dois lados iguais no modo mesa, um só fora dele */
-.dupla{width:100%;height:100%;display:flex;flex-direction:column-reverse}.dupla .enun{font-size:calc(var(--f)*1rem)}body:not(.mesa) .dupla .l1{display:none}
+/* pergunta: dois lados iguais no modo mesa (esquerda e direita, cada um na cor do jogador); um só fora dele */
+.dupla{width:100%;height:100%;display:flex}.dupla .enun{font-size:calc(var(--f)*1rem)}body:not(.mesa) .dupla .l1{display:none}
 .virado #modal.divide{transform:none}
 .mesa .dupla{gap:.5rem;background:var(--papel)}
-.mesa .dupla .perg{height:auto;flex:1 1 0;min-height:0;overflow:hidden;padding:1rem 1.8rem 1.1rem;gap:1.8rem}.mesa .dupla .l1{transform:rotate(180deg)}
-.mesa .dupla .esq{min-height:0;min-width:0}.mesa .dupla .quem{font-size:1.15rem}.mesa .dupla .quem .av{width:4rem;height:4rem}.mesa .dupla .quem b{font-size:1.5rem}.mesa .dupla .quem .band{width:3.4rem;height:2.55rem}
-.mesa .dupla .enun{font-size:calc(var(--f)*.82rem);min-height:0}
+.mesa .dupla .perg{width:auto;flex:1 1 0;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:1rem;padding:1.3rem 1.6rem 1.5rem;background:#C4500A}.mesa .dupla .l1{transform:rotate(180deg);background:#2446C4}
+.mesa .dupla .esq{flex:1;min-width:0;gap:.6rem}.mesa .dupla .quem{font-size:1.15rem}.mesa .dupla .quem .av{width:4.4rem;height:4.4rem}.mesa .dupla .quem b{font-size:1.6rem}.mesa .dupla .quem .band{width:3.8rem;height:2.85rem;flex:none}
+.mesa .dupla .enun{font-size:calc(var(--f)*.88rem);min-height:0}
 .mesa .dupla .rel{height:5.6rem;gap:1rem}.mesa .dupla .rel svg{width:5.6rem;height:5.6rem}.mesa .dupla .msg{font-size:1.5rem}
-.mesa .dupla .ops{gap:.6rem}.mesa .dupla .op{max-height:4.2rem;border-radius:1.1rem;padding:.2rem 1rem;font-size:1.5rem;line-height:1.05;box-shadow:0 .25rem 0 rgba(0,0,0,.28)}.mesa .dupla .op .l{width:2.6rem;height:2.6rem}
+.mesa .dupla .ops{flex:none;height:25rem;gap:.7rem}.mesa .dupla .op{max-height:none;border-radius:1.2rem;padding:.2rem 1rem;font-size:1.6rem;line-height:1.05;box-shadow:0 .25rem 0 rgba(0,0,0,.28)}.mesa .dupla .op .l{width:2.8rem;height:2.8rem}
 .mesa .dupla .perg::after{content:'';position:absolute;inset:0;background:#0B2338;opacity:0;transition:opacity .3s;pointer-events:none}.mesa .dupla .espera::after{opacity:.38}
-.mesa #ganho.meia{top:50%;height:50%}.mesa.virado #ganho.meia{top:0}
+.mesa #ganho.meia{width:50%}.mesa.virado #ganho.meia{left:50%}
+.mesa .meia .gcx.vez{flex-direction:column;gap:1rem;text-align:center;padding:1.8rem 2.4rem 2rem}.mesa .meia .vn{max-width:32rem;zoom:.8}
+.mesa .dupla .feito svg{display:none}.mesa .dupla .msg{min-width:0;overflow-wrap:anywhere}.mesa .dupla .seguir{flex:none}
