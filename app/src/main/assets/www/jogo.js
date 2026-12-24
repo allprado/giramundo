@@ -27,7 +27,7 @@ document.querySelectorAll('.bmus').forEach(b=>b.onclick=()=>{Som.alternar('m');S
 $('#mesa').onchange=e=>{Som.toque();mudarMesa(e.target.checked)};
 function mostrar(t){tela=t;tirarGanho();orientar(0);Mapa.mudo(null);toque=null;const dv=$('#dica');if(dv)dv.remove();for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
 function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),2200)}
-function modal(h){const m=$('#modal');m.classList.toggle('divide',h.includes('class="dupla"'));m.innerHTML=h;m.hidden=!h;aoVirarMesa=null}
+function modal(h){const m=$('#modal');m.classList.toggle('divide',h.includes('class="dupla"'));m.innerHTML=h;m.hidden=!h;aoVirarMesa=null;Hino.parar()}
 let aoVirarMesa=null; // redesenha a pergunta se o modo mesa mudar no meio dela
 
 /* ---------- início ---------- */
@@ -60,7 +60,7 @@ $('#bComecar').onclick=()=>{Som.toque();const n=cad.map(c=>c.nome.trim());const 
  const js=cad.map((c,i)=>({nome:n[i],av:c.av}));guarda.por('gm_jogadores',js);iniciar(js,$('#repetir').checked)};
 
 /* ---------- partida ---------- */
-function iniciar(js,repetir){S={p:js.map(j=>({nome:j.nome,av:j.av,pts:0,selos:[],st:Array.from({length:8},()=>[0,0])})),vez:sorteia(2),jogados:{},marcados:[],bandeiras:[],capitais:[],meta,rodada:1,repetir:!!repetir};abrirJogo()}
+function iniciar(js,repetir){S={p:js.map(j=>({nome:j.nome,av:j.av,pts:0,selos:[],st:Array.from({length:9},()=>[0,0])})),vez:sorteia(2),jogados:{},marcados:[],bandeiras:[],capitais:[],hinos:[],meta,rodada:1,repetir:!!repetir};abrirJogo()}
 function abrirJogo(){Som.init();Mapa.mudo(null);festa.parar();Mapa.definirEstado(k=>{const j=S.jogados[k];return j?{cor:j.ok?CORES[j.i]:'#8A9AA6',ok:j.ok}:0});Mapa.destacar(null);modal('');mostrar('jogo');Mapa.atualizar();Mapa.todo();paineis();rodada()}
 function paineis(novo){[0,1].forEach(i=>{const p=S.p[i],e=$('#painel'+i);e.classList.toggle('vez',S.vez===i);const u=p.selos.slice(-15);
  e.innerHTML=`${av(i)}<div class="nome lil">${nm(i)}</div><div class="etq">Vez de jogar</div><div class="pontos ${novo===i?'bum':''}">${p.pts}<small>de ${S.meta}</small></div><div class="prog"><i style="width:${Math.min(100,p.pts/S.meta*100)}%"></i></div><div class="passaporte" aria-label="Países conquistados">${Array.from({length:15},(_,n)=>u[n]?`<div class="selo ok ${novo===i&&n===u.length-1?'novo':''}" style="--r:${(n*37)%31-15}deg;background-image:url(${urlB(u[n][0])})"><b>${u[n][1]}</b></div>`:'<div class="selo"></div>').join('')}</div>`})}
@@ -70,13 +70,13 @@ async function rodada(){const minha=++sessao;fecharConf();if(!livres().length){S
  salvar();paineis();Mapa.destacar(null);Mapa.atualizar();Mapa.ativar(false);
  const v=S.vez;orientar(v);$('#faixa').innerHTML=`Rodada ${S.rodada}: vez de ${nm(v)}`;modal('');mostrarVez(v,`Rodada ${S.rodada}`);await espera(TEMPO_VEZ);if(minha!==sessao)return; /* a bússola só entra depois do cartão */
  const arco=(a,b,c)=>{const p=g=>`${(100+96*Math.sin(g*Math.PI/180)).toFixed(2)} ${(100-96*Math.cos(g*Math.PI/180)).toFixed(2)}`;return `<path d="M100 100L${p(a)}A96 96 0 0 1 ${p(b)}Z" fill="${c}" stroke="#FFF9E8" stroke-width="2.500"/>`};
- modal(`<div class="cx"><h2>Rodada de ${nm(v)}: o que a bússola decide?</h2><div class="bus"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#17324D"/>${arco(-36,36,'#12966B')}${arco(36,108,CORES[1])}${arco(108,180,'#7A4FD0')}${arco(180,252,'#E8466A')}${arco(252,324,CORES[0])}<g font-family="Lilita" font-size="12" text-anchor="middle" fill="#fff"><g transform="translate(83 14) scale(1.400)" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g><text x="100" y="60">Mapa</text><path transform="translate(5 -1)" d="M49 134v30M50 135c8-6 14 5 24 0v15c-10 5-16-6-24 0z" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="175">Bandeira</text><path transform="translate(-6 -1)" d="M139 134l14 8v3h-28v-3zM128 147h4v11h-4zM137 147h4v11h-4zM146 147h4v11h-4zM125 160h28v4h-28z"/><text x="130" y="175">Capital</text></g></svg>${av(0)}${av(1)}<div class="gira" style="transform:rotate(180deg)"><svg viewBox="0 0 200 200" width="100%" height="100%"><path d="M100 22L111 100H89Z" fill="#FFD23F" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><path d="M100 150L111 100H89Z" fill="#fff" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="100" r="9" fill="#17324D"/></svg></div></div><div class="res lil"><button class="bt grande sol" id="bGirar">${nm(v)}, gire a bússola</button></div></div>`);
+ modal(`<div class="cx"><h2>Rodada de ${nm(v)}: o que a bússola decide?</h2><div class="bus"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#17324D"/>${arco(-30,30,'#12966B')}${arco(30,90,CORES[1])}${arco(90,150,'#7A4FD0')}${arco(150,210,'#0B7C93')}${arco(210,270,'#E8466A')}${arco(270,330,CORES[0])}<g font-family="Lilita" font-size="12" text-anchor="middle" fill="#fff"><g transform="translate(83 14) scale(1.400)" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g><text x="100" y="60">Mapa</text><path transform="translate(-14 -28)" d="M49 134v30M50 135c8-6 14 5 24 0v15c-10 5-16-6-24 0z" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><text x="47" y="149">Bandeira</text><path transform="translate(14 -28)" d="M139 134l14 8v3h-28v-3zM128 147h4v11h-4zM137 147h4v11h-4zM146 147h4v11h-4zM125 160h28v4h-28z"/><text x="153" y="149">Capital</text><g transform="translate(83 137) scale(1.35)"><path d="M9 18V5l12-2v13" fill="none" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.200"/><circle cx="18" cy="16" r="3.200"/></g><text x="100" y="182">Hino</text></g></svg>${av(0)}${av(1)}<div class="gira" style="transform:rotate(90deg)"><svg viewBox="0 0 200 200" width="100%" height="100%"><path d="M100 22L111 100H89Z" fill="#FFD23F" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><path d="M100 150L111 100H89Z" fill="#fff" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="100" r="9" fill="#17324D"/></svg></div></div><div class="res lil"><button class="bt grande sol" id="bGirar">${nm(v)}, gire a bússola</button></div></div>`);
  await clique('#bGirar');if(minha!==sessao)return;
- const quem=sorteia(5),alvo=360*5+[288,72,360,216,144][quem]+(Math.random()*56-28);$('.res').textContent='';
- await girar($('.gira'),alvo,3200,15,180);if(minha!==sessao)return;Som.tema();
- $('.res').innerHTML=quem>1?['Desafio do mapa!','Desafio da bandeira!','Desafio da capital!'][quem-2]:quem===v?`${nm(v)} escolhe o próprio país!`:`${nm(quem)} escolhe o país!`;
+ const quem=sorteia(6),alvo=360*5+[300,60,360,240,120,180][quem]+(Math.random()*46-23);$('.res').textContent='';
+ await girar($('.gira'),alvo,3200,15,90);if(minha!==sessao)return;Som.tema();
+ $('.res').innerHTML=quem>1?['Desafio do mapa!','Desafio da bandeira!','Desafio da capital!','Desafio do hino!'][quem-2]:quem===v?`${nm(v)} escolhe o próprio país!`:`${nm(quem)} escolhe o país!`;
  await espera(1700);if(minha!==sessao)return;modal('');
- if(quem===2){desafio(v,minha);return}if(quem>2){desafioGrade(quem===3,v,minha);return}
+ if(quem===2){desafio(v,minha);return}if(quem===5){desafioHino(v,minha);return}if(quem>2){desafioGrade(quem===3,v,minha);return}
  const k=await escolher(quem,v,minha);if(minha!==sessao)return;
  const t=await sortearTema(k,v,minha);if(minha!==sessao)return;
  perguntar(k,t,v,minha)}
@@ -112,8 +112,8 @@ async function sortearTema(k,v,minha){orientar(v);$('#faixa').innerHTML=`Destino
  await espera(1500);return t}
 
 /* cronômetro por tentativa; pausa com o menu aberto */
-function relogio(minha,aoMudar,aoFim,total){total=total||TEMPO;const c={pausado:!$('#menu').hidden,ativo:true,parar(){c.ativo=false;if(cron===c)cron=null}};cron=c;let resta=total,seg=total,ult=performance.now();aoMudar(total,1);
- const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0)Som.segundo(s<=5)}aoMudar(s,Math.max(0,resta)/total);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
+function relogio(minha,aoMudar,aoFim,total,mudo){total=total||TEMPO;const c={pausado:!$('#menu').hidden,ativo:true,parar(){c.ativo=false;if(cron===c)cron=null}};cron=c;let resta=total,seg=total,ult=performance.now();aoMudar(total,1);
+ const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0&&!mudo)Som.segundo(s<=5)}aoMudar(s,Math.max(0,resta)/total);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
 const corTempo=s=>s<=4?'#E0344B':s<=8?'#F08A00':'#1FA65A';
 
 /* pontos ganhos em destaque no centro da tela */
@@ -130,28 +130,51 @@ function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push
  const venceu=g>=0&&p.pts>=S.meta;S.rodada++;S.vez=1-v;guarda.por('gm_partida3',venceu?null:S);
  return{venceu,async seguir(){tirarGanho();Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
 
+/* toca o trecho do hino com um som de metais sintetizado; contexto próprio para poder pausar junto com o jogo */
+const Hino=(()=>{let A=null,saida,vivo=null;
+ function init(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;A=new C();const c=A.createDynamicsCompressor(),v=A.createConvolver(),w=A.createGain(),n=A.sampleRate*1.6|0,b=A.createBuffer(2,n,A.sampleRate);saida=A.createGain();saida.gain.value=.6;
+  for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}v.buffer=b;w.gain.value=.2;saida.connect(c);saida.connect(v);v.connect(w);w.connect(c);c.connect(A.destination);return true}
+ function nota(g,t,n,q,f){const h=440*Math.pow(2,(n-69)/12),e=A.createGain(),p=A.createBiquadFilter(),k=.13*Math.pow(f/7.800,1.400),z=t+Math.max(.06,q);p.type='lowpass';p.Q.value=.6;p.frequency.setValueAtTime(h*1.500,t);p.frequency.linearRampToValueAtTime(Math.min(h*5,7000),t+.06);p.frequency.linearRampToValueAtTime(h*3,z+.02);
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(k,t+.03);e.gain.linearRampToValueAtTime(k*.7,z);e.gain.linearRampToValueAtTime(0,z+.14);[['sawtooth',-5],['sawtooth',6],['triangle',0]].forEach(([y,d])=>{const o=A.createOscillator();o.type=y;o.frequency.value=h;o.detune.value=d;o.connect(p);o.start(t);o.stop(z+.2)});p.connect(e);e.connect(g)}
+ function parar(){if(!vivo)return;const g=vivo.g;clearInterval(vivo.t);vivo=null;try{g.gain.cancelScheduledValues(A.currentTime);g.gain.setTargetAtTime(0,A.currentTime,.05)}catch(e){}setTimeout(()=>g.disconnect(),500)}
+ function tocar(h){parar();try{if(!A&&!init())return;A.resume();const g=A.createGain(),z=A.currentTime+.12,n=h.n;let i=0;g.connect(saida);
+  // agenda as notas aos poucos, para não pesar em tablets simples
+  const f=()=>{while(i<n.length&&z+n[i]/100<A.currentTime+.6){nota(g,Math.max(A.currentTime,z+n[i]/100),n[i+1],n[i+2]/100,n[i+3]);i+=4}if(i>=n.length&&vivo)clearInterval(vivo.t)};vivo={g,t:setInterval(f,120)};f()}catch(e){}}
+ return{tocar,parar,pausar(p){if(A)p?A.suspend():A.resume()},ativo:()=>!!vivo}})();
+
 /* pergunta: até 5 tentativas alternadas, valendo 5, 4, 3, 2 e 1 */
 function sacar(k,t){const id=k+t,b=PERGUNTAS[k][t];let u=usadas[id]||[];if(u.length>=b.length)u=u.slice(-1);const l=b.map((_,i)=>i).filter(i=>!u.includes(i)),f=l.filter(i=>b[i][6]),m=l.filter(i=>!b[i][6]),q=f.length&&(!m.length||Math.random()<1/3)?f:m,i=q[sorteia(q.length)];u.push(i);usadas[id]=u;guarda.por('gm_usadas',usadas);return b[i]}
 /* a tela tem dois lados iguais: no modo mesa cada jogador lê o seu, e só o da vez aceita toque; fora dele, só o primeiro aparece */
-function perguntar(k,t,v,minha){const q=sacar(k,t),ops=embaralha(q.slice(1,6).map((x,i)=>({x,c:i===0})));let tent=0,quem=v,trava=true,rel=null,fim=false;Som.baixar(true);
- const lado=n=>`<div class="perg l${n}" style="--t:${TEMAS[t].c}"><div class="esq"><div class="quem"></div><div class="enun" style="--f:${q[0].length>95?2.3:q[0].length>65?2.6:3}">${esq(q[0])}</div><div class="rel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="38" fill="none" stroke="#DCE6EC" stroke-width="10"/><circle class="arco" cx="50" cy="50" r="38" fill="none" stroke-width="10" stroke-dasharray="238.760" transform="rotate(-90 50 50)"/><text class="seg" x="50" y="61" text-anchor="middle" font-family="Lilita" font-size="31" fill="#17324D"></text></svg><div class="msg" role="status"></div></div></div><div class="ops">${ops.map((o,i)=>`<button class="op" data-n="${i}" style="animation-delay:${i*.06}s"><span class="l">${LETRAS[i]}</span><span>${esq(o.x)}</span></button>`).join('')}</div></div>`;
+function perguntar(k,t,v,minha){const q=sacar(k,t);quiz({k,v,minha,cat:t,cor:TEMAS[t].c,enun:esq(q[0]),f:q[0].length>95?2.3:q[0].length>65?2.6:3,certa:q[1],erradas:q.slice(2,6),marca:true,
+ sub:()=>`${TEMAS[t].n}, ${PAISES[k].n}. Nível ${q[6]?'fácil':'médio ou difícil'}`,band:()=>true})}
+/* desafio do hino: toca um trecho, mostra a letra traduzida e pede o país; o relógio só anda depois da música */
+const HINO_GEMEO=[['FI','EE'],['GB','LI'],['GR','CY']];
+function desafioHino(v,minha){let l=Object.keys(HINOS).filter(k=>!S.hinos.includes(k));if(!l.length){S.hinos=[];l=Object.keys(HINOS)}const k=l[sorteia(l.length)],h=HINOS[k];S.hinos.push(k);
+ const fora=HINO_GEMEO.find(g=>g.includes(k))||[],perto=Object.keys(PAISES).filter(o=>o!==k&&!fora.includes(o)).sort((a,b)=>Math.hypot(PAISES[a].x-PAISES[k].x,PAISES[a].y-PAISES[k].y)-Math.hypot(PAISES[b].x-PAISES[k].x,PAISES[b].y-PAISES[k].y));
+ const e=embaralha(perto.slice(0,10)).slice(0,2);for(const o of embaralha(Object.keys(HINOS)))if(e.length<4&&o!==k&&!e.includes(o)&&!fora.includes(o))e.push(o);
+ orientar(v);quiz({k,v,minha,cat:8,cor:'#0B7C93',enun:`<div class="hino"><small>${k==='ES'?'Sobre a letra':'Trecho da letra, em português'}</small><q>${h.l.map(esq).join('<br>')}</q><b>De que país é este hino?</b></div>`,f:h.l.join('').length>85?1.9:2.2,certa:PAISES[k].n,erradas:e.map(o=>PAISES[o].n),hino:h,sub:fim=>fim?`Hino: ${PAISES[k].n}`:'Desafio do hino',band:fim=>fim})}
+function quiz(P){const{k,v,minha}=P,ops=embaralha([P.certa,...P.erradas].map((x,i)=>({x,c:i===0})));let tent=0,quem=v,trava=true,rel=null,fim=false;Som.baixar(true);
+ const lado=n=>`<div class="perg l${n}${P.hino?' comhino':''}" style="--t:${P.cor}"><div class="esq"><div class="quem"></div><div class="enun" style="--f:${P.f}">${P.enun}</div><div class="rel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="38" fill="none" stroke="#DCE6EC" stroke-width="10"/><circle class="arco" cx="50" cy="50" r="38" fill="none" stroke-width="10" stroke-dasharray="238.760" transform="rotate(-90 50 50)"/><text class="seg" x="50" y="61" text-anchor="middle" font-family="Lilita" font-size="31" fill="#17324D"></text></svg><div class="msg" role="status"></div>${P.hino?'<button class="bt branco ouvir"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.200" fill="currentColor"/><circle cx="18" cy="16" r="3.200" fill="currentColor"/></svg>Ouvir</button>':''}</div></div><div class="ops">${ops.map((o,i)=>`<button class="op" data-n="${i}" style="animation-delay:${i*.06}s"><span class="l">${LETRAS[i]}</span><span>${esq(o.x)}</span></button>`).join('')}</div></div>`;
  modal(`<div class="dupla">${lado(0)}${lado(1)}</div>`);
  const L=[...document.querySelectorAll('.dupla .perg')],cada=(s,f)=>L.forEach((l,i)=>l.querySelectorAll(s).forEach(e=>f(e,i))),bts=n=>L.map(l=>l.querySelectorAll('.op')[n]);let cara0,txt=['',''];
  const daVez=i=>mesa?i===quem:i===0;
- const cab=cara=>{cara0=cara;L.forEach((l,i)=>{const p=mesa?i:quem,a=daVez(i);l.classList.toggle('ativa',a);l.classList.toggle('espera',!a&&!fim);l.querySelector('.quem').innerHTML=`${av(p,a?cara:undefined)}<div><b>${nm(p)}${fim&&mesa?'':a?' responde':', aguarde'}</b>${TEMAS[t].n}, ${PAISES[k].n}. Nível ${q[6]?'fácil':'médio ou difícil'}</div><div class="band" ${bandeira(k)}></div>`;l.querySelector('.msg').innerHTML=txt[a?0:1]})};
+ const cab=cara=>{cara0=cara;L.forEach((l,i)=>{const p=mesa?i:quem,a=daVez(i);l.classList.toggle('ativa',a);l.classList.toggle('espera',!a&&!fim);l.querySelector('.quem').innerHTML=`${av(p,a?cara:undefined)}<div><b>${nm(p)}${fim&&mesa?'':a?' responde':', aguarde'}</b>${P.sub(fim)}</div>${P.band(fim)?`<div class="band" ${bandeira(k)}></div>`:''}`;l.querySelector('.msg').innerHTML=txt[a?0:1]})};
  const dizer=(a,b)=>{txt=[a,b==null?a:b];cada('.msg',(e,i)=>e.innerHTML=txt[daVez(i)?0:1])};
  const tempo=(s,p)=>{cada('.seg',e=>e.textContent=s);cada('.arco',e=>{e.setAttribute('stroke',corTempo(s));e.setAttribute('stroke-dashoffset',238.76*(1-p))})};
  aoVirarMesa=()=>cab(cara0);
+ if(P.hino)cada('.ouvir',(b,i)=>b.onclick=()=>{if(!trava&&daVez(i)&&cron&&!cron.pausado&&rel&&!rel.ouvindo)Hino.tocar(P.hino)});
  cada('.ops',(o,i)=>o.onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled&&!trava&&daVez(i)&&cron&&!cron.pausado)responder(+b.dataset.n)});
  function tentar(){if(minha!==sessao)return;if(tent&&emPausa()){setTimeout(tentar,300);return}quem=tent%2?1-v:v;orientar(quem);cab();const vale=`Valendo ${pontos(VALOR[tent])}`;dizer(vale+(tent?'':'<br>Toque na resposta certa'),`Vez de ${nm(quem)}<br>${vale}`);
   tempo(TEMPO,1);if(tent)mostrarVez(quem,vale,minha,valer);else valer()}
- function valer(){trava=false;rel=relogio(minha,(s,p)=>{tempo(s,p);cada('.rel',e=>e.classList.toggle('fim',s<=4&&s>0))},()=>responder(-1))}
- function responder(n){if(trava)return;trava=true;rel.parar();cada('.rel',e=>e.classList.remove('fim'));const ok=n>=0&&ops[n].c,st=S.p[quem].st[t];st[1]++;cada('.op',b=>b.style.animation='none');
+ function valer(){trava=false;if(P.hino&&!tent){dizer('Ouça o hino!<br>Já pode responder',`${nm(quem)} está ouvindo<br>Valendo ${pontos(VALOR[0])}`);Hino.tocar(P.hino);cada('.seg',e=>e.textContent='♪');
+   rel=relogio(minha,()=>{},()=>{dizer(`Valendo ${pontos(VALOR[0])}<br>Toque na resposta certa`,`Vez de ${nm(quem)}<br>Valendo ${pontos(VALOR[0])}`);correr()},P.hino.d,true);rel.ouvindo=true;return}correr()}
+ function correr(){rel=relogio(minha,(s,p)=>{tempo(s,p);cada('.rel',e=>e.classList.toggle('fim',s<=4&&s>0))},()=>responder(-1))}
+ function responder(n){if(trava)return;trava=true;rel.parar();Hino.parar();cada('.rel',e=>e.classList.remove('fim'));const ok=n>=0&&ops[n].c,st=S.p[quem].st[P.cat];st[1]++;cada('.op',b=>b.style.animation='none');
   if(ok){st[0]++;acabar(quem);return}
   if(n>=0)bts(n).forEach(b=>{b.disabled=true;b.classList.add('ma')});cab(5);tent++;
   if(tent>=VALOR.length){acabar(-1);return}
   Som.errado();dizer((n<0?'O tempo acabou!':'Não é essa!')+`<br>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}`);setTimeout(tentar,1300)}
- function acabar(g){fim=true;const pts=g<0?0:VALOR[tent];S.jogados[k]={i:g,ok:g>=0};ops.forEach((o,i)=>bts(i).forEach(b=>{b.disabled=true;if(o.c)b.classList.add('boa');else if(!b.classList.contains('ma'))b.classList.add('apaga')}));
+ function acabar(g){fim=true;const pts=g<0?0:VALOR[tent];if(P.marca)S.jogados[k]={i:g,ok:g>=0};cada('.ouvir',b=>b.remove());ops.forEach((o,i)=>bts(i).forEach(b=>{b.disabled=true;if(o.c)b.classList.add('boa');else if(!b.classList.contains('ma'))b.classList.add('apaga')}));
   cab(g>=0?1:5);dizer(g>=0?`Acertou!<br>Mais ${pontos(pts)} para ${nm(g)}`:'Ninguém acertou.<br>A resposta está em verde',g>=0?`${nm(g)} acertou!<br>Mais ${pontos(pts)}`:null);
   const f=fechar(g,pts,k,v,minha);setTimeout(()=>{if(minha!==sessao||!L[0].isConnected)return;cada('.rel',e=>{const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';b.style.marginLeft='auto';e.classList.add('feito');e.appendChild(b);b.onclick=()=>{cada('.seguir',x=>x.disabled=true);f.seguir()}})},700)}
  tentar()}
@@ -209,7 +232,7 @@ function desafioGrade(flag,v,minha){const usados=flag?S.bandeiras:S.capitais,tod
  tentar()}
 
 /* placar e final */
-function tabela(){const o=[0,1].sort((a,b)=>S.p[b].pts-S.p[a].pts);return `<table><thead><tr><th>Posição</th><th></th><th>Pontos</th>${TEMAS.map((t,i)=>`<th>${i?t.n:'Turismo'}</th>`).join('')}<th>Mapa</th><th>Bandeiras</th><th>Capitais</th><th>Acertos</th></tr></thead><tbody>${o.map((i,n)=>{const p=S.p[i],a=p.st.reduce((s,x)=>s+x[0],0),q=p.st.reduce((s,x)=>s+x[1],0);return `<tr><td>${n&&S.p[o[0]].pts===p.pts?1:n+1}º</td><td class="nm">${avatarSvg(p.av,CORES[i])}${nm(i)}</td><td class="pt">${p.pts}</td>${p.st.map(x=>`<td>${x[1]?x[0]+' de '+x[1]:'–'}</td>`).join('')}<td>${q?Math.round(a/q*100)+'%':'–'}</td></tr>`}).join('')}</tbody></table>`}
+function tabela(){const o=[0,1].sort((a,b)=>S.p[b].pts-S.p[a].pts);return `<table><thead><tr><th>Posição</th><th></th><th>Pontos</th>${TEMAS.map((t,i)=>`<th>${i?t.n:'Turismo'}</th>`).join('')}<th>Mapa</th><th>Bandeiras</th><th>Capitais</th><th>Hinos</th><th>Acertos</th></tr></thead><tbody>${o.map((i,n)=>{const p=S.p[i],a=p.st.reduce((s,x)=>s+x[0],0),q=p.st.reduce((s,x)=>s+x[1],0);return `<tr><td>${n&&S.p[o[0]].pts===p.pts?1:n+1}º</td><td class="nm">${avatarSvg(p.av,CORES[i])}${nm(i)}</td><td class="pt">${p.pts}</td>${p.st.map(x=>`<td>${x[1]?x[0]+' de '+x[1]:'–'}</td>`).join('')}<td>${q?Math.round(a/q*100)+'%':'–'}</td></tr>`}).join('')}</tbody></table>`}
 function final(v){sessao++;orientar(v);Som.vitoria();festa.soltar(160);let n=0;clearInterval(final.t);final.t=setInterval(()=>{if(++n>6||tela!=='jogo')clearInterval(final.t);else festa.soltar(70)},900);
  $('#faixa').innerHTML=`${nm(v)} venceu!`;
  modal(`<div class="cx camp">${avatarSvg(Object.assign({},S.p[v].av,{chapeu:3}),CORES[v],1)}<h2 style="font-size:3.200rem">${nm(v)} deu a volta ao mundo!</h2>${tabela()}<div class="botoes"><button class="bt grande sol" id="fRev">Revanche</button><button class="bt grande branco" id="fNova">Trocar jogadores</button><button class="bt grande branco" id="fIni">Início</button></div></div>`);
@@ -217,17 +240,17 @@ function final(v){sessao++;orientar(v);Som.vitoria();festa.soltar(160);let n=0;c
  $('#fRev').onclick=sai(()=>(meta=S.meta,iniciar(S.p,S.repetir)));$('#fNova').onclick=sai(abrirCadastro);$('#fIni').onclick=sai(()=>mostrar('inicio'))}
 
 /* menu (pausa o cronômetro e cobre a pergunta) */
-function fecharMenu(){$('#menu').hidden=true;if(cron)cron.pausado=false}
-function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pausado=true;const e=Som.estado();
+function fecharMenu(){$('#menu').hidden=true;Hino.pausar(false);if(cron)cron.pausado=false}
+function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pausado=true;Hino.pausar(true);const e=Som.estado();
  $('#menu').innerHTML=`<div class="cx" style="min-width:52rem"><h2>Partida pausada</h2>${tabela()}<div class="botoes"><button class="bt branco" id="mSom">Sons: ${e.ligado?'ligados':'desligados'}</button><button class="bt branco" id="mMus">Música: ${e.musica?'ligada':'desligada'}</button><button class="bt branco" id="mMesa">Modo mesa: ${mesa?'ligado':'desligado'}</button><button class="bt branco" id="mReg">Como jogar</button></div><div class="botoes"><button class="bt grande sol" id="mVolta">Voltar ao jogo</button><button class="bt grande verm" id="mSair">Sair da partida</button></div></div>`;$('#menu').hidden=false;
  $('#mSom').onclick=()=>{Som.alternar('s');Som.toque();$('#menu').hidden=true;abrirMenu()};$('#mMus').onclick=()=>{Som.alternar('m');Som.toque();botoesMusica();$('#menu').hidden=true;abrirMenu()};
  $('#mMesa').onclick=()=>{Som.toque();mudarMesa(!mesa);$('#menu').hidden=true;abrirMenu()};
  $('#mReg').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true;abrirMenu()})};$('#mVolta').onclick=()=>{Som.toque();fecharMenu()};
  $('#mSair').onclick=()=>{Som.toque();sessao++;cron=null;resolvePais=null;Som.baixar(false);fecharConf();modal('');$('#menu').hidden=true;mostrar('inicio')}}
-function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa (com dicas a cada erro e ${TEMPO_MAPA} segundos por tentativa) ou achar sua bandeira ou capital entre 10 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar e, nas perguntas, se divide em duas, uma para cada lado.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
+function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira, capital ou hino.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa (com dicas a cada erro e ${TEMPO_MAPA} segundos por tentativa) ou achar sua bandeira ou capital entre 10 opções. No hino, ouçam a música e descubram o país entre 5.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar e, nas perguntas, se divide em duas, uma para cada lado.</li></ol><p class="cred">Hinos: arranjos MIDI de Maicarons, “National Anthems of the World”, adaptados (CC BY 4.0).</p><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
 
 $('#bJogar').onclick=()=>{Som.toque();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
-$('#bContinuar').onclick=()=>{Som.toque();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};
+$('#bContinuar').onclick=()=>{Som.toque();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.hinos=S.hinos||[];S.p.forEach(p=>{while(p.st.length<9)p.st.push([0,0])});abrirJogo()}};
 $('#bRegras').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true})};$('#bMenu').onclick=()=>{Som.toque();abrirMenu()};
 $('#chips').innerHTML=`<button data-c="">Mundo</button>`+Object.keys(CONT).map(c=>`<button data-c="${c}" style="--k:${CONT[c].c}"><i></i>${CONT[c].n}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;Som.voo();b.dataset.c?Mapa.irCont(b.dataset.c):Mapa.todo()};
@@ -240,7 +263,7 @@ const festa=(()=>{const c=$('#festa'),g=c.getContext('2d');let ps=[],r=0,u=0;con
 
 /* sistema: botão voltar do Android, segundo plano, tamanho */
 window.voltar=function(){if(!$('#menu').hidden){const b=$('#rOk')||$('#mVolta');if(b)b.click();return 1}if(tela==='jogo'){if($('#fLista'))$('#fLista').click();else if($('#cNao'))$('#cNao').click();else if($('#fIni'))$('#fIni').click();else abrirMenu();return 1}if(tela==='cadastro'){mostrar('inicio');return 1}return 0};
-document.addEventListener('visibilitychange',()=>{Som.pausa(document.hidden);if(document.hidden&&cron)abrirMenu()});
+document.addEventListener('visibilitychange',()=>{Som.pausa(document.hidden);if(document.hidden){Hino.pausar(true);if(cron)abrirMenu()}});
 /* sempre em paisagem. Tela de toque em pé: a página inteira é girada 90°.
    Janela alta em computador: o jogo fica em uma faixa horizontal, sem girar. */
 const toqueTela=matchMedia('(pointer:coarse)');

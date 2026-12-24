@@ -16,3 +16,7 @@ Mapa: Natural Earth (domínio público). Bandeiras: flag-icons (MIT). Fontes: Li
 ## Pasta ferramentas
 
 Scripts e textos usados para gerar o mapa, as bandeiras e o banco de perguntas. São referência: os caminhos neles precisam de ajuste para rodar em outro computador, e o app não depende deles.
+
+## Créditos dos hinos
+
+Os trechos do Desafio do Hino (`hinos.js`) foram adaptados dos arranjos MIDI de [National Anthems of the World — OpenTTD Base Music](https://github.com/Maicarons/openttd-national-anthem), de Maicarons, sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Foram recortados, simplificados e convertidos em notas tocadas pelo próprio jogo. As letras são trechos anteriores a 1929, em tradução livre.
