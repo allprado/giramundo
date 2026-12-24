@@ -151,6 +151,8 @@ body.deitado{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(9
 .abal{display:flex;gap:.5rem;margin-bottom:.7rem}.abal button{flex:1;border:.25rem solid transparent;border-radius:.9rem;min-height:3rem;background:var(--k);color:#fff;font-family:Lilita;font-size:1.3rem;text-shadow:0 .1rem .2rem rgba(0,0,0,.55);opacity:.6}.abal button.on{opacity:1;border-color:var(--tinta)}
 .lista .cont{grid-auto-flow:column;grid-template-columns:repeat(5,1fr);gap:.3rem .6rem;align-content:start}.lista .cont button{min-height:3.15rem;max-height:3.4rem;margin:0}
 .opg{grid-template-rows:repeat(2,1fr);gap:1.3rem}.opg button{font-size:2rem;padding:.8rem}.bnd span{width:100%}.opg i{font-size:1.3rem;margin-top:.4rem}
+/* dica do desafio do mapa */
+#dica{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--sol);color:var(--tinta);border:.3rem solid #fff;border-radius:1.5rem;padding:.7rem 1.6rem;font-family:Lilita;font-size:2.4rem;line-height:1.1;display:flex;align-items:center;gap:.9rem;white-space:nowrap;box-shadow:0 .4rem 0 rgba(9,45,70,.45);animation:sobe .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}#dica svg{width:2.8rem;height:2.8rem;flex:none}
 </style></head>
 <body>
 <section id="inicio" class="tela">
@@ -5048,7 +5050,7 @@ const Mapa=(()=>{
   zoom(f){const n=Math.max(1,Math.min(26,z*f));voar(x,y,n,250)},ponto(k){const p=PAISES[k]&&!marcas?PAISES[k]:{x:MUNDO[k][1],y:MUNDO[k][2]},b=cv.getBoundingClientRect(),s=virado()?-1:1;const lx=vw/2+s*(p.x-x)*esc(),ly=vh/2+s*(p.y-y)*esc();return deitado()?[b.left+vh-ly,b.top+lx]:[b.left+lx,b.top+ly]},base(){if(suja||!base)refazer();return base}}
 })();
 </script><script>'use strict';
-const TEMPO=15,VALOR=[5,4,3,2,1],METAS=[30,100,10], // mínimo, máximo e passo da meta de pontos
+const TEMPO=15,TEMPO_MAPA=20,VALOR=[5,4,3,2,1],METAS=[30,100,10], // mínimo, máximo e passo da meta de pontos
  $=s=>document.querySelector(s);
 const TEMAS=[
  {n:'Pontos Turísticos',c:'#E8466A',i:'<path d="M12 2l9 5v2H3V7zM5 11h3v7H5zM10.500 11h3v7h-3zM16 11h3v7h-3zM3 19.500h18V22H3z"/>'},
@@ -5074,7 +5076,7 @@ function mudarMesa(v){mesa=v;guarda.por('gm_mesa',v?1:null);$('#mesa').checked=v
 function botoesMusica(){const on=Som.estado().musica;document.querySelectorAll('.bmus').forEach(b=>{b.setAttribute('aria-label',on?'Desligar a música':'Ligar a música');b.classList.toggle('off',!on);b.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor">${TEMAS[4].i}${on?'':'<path d="M3 3L21 21" stroke="#fff" stroke-width="6"/><path d="M3 3L21 21" stroke="#E0344B" stroke-width="3" stroke-linecap="round"/>'}</svg>Música ${on?'ligada':'desligada'}`})}
 document.querySelectorAll('.bmus').forEach(b=>b.onclick=()=>{Som.alternar('m');Som.init();Som.toque();botoesMusica()});
 $('#mesa').onchange=e=>{Som.toque();mudarMesa(e.target.checked)};
-function mostrar(t){tela=t;orientar(0);Mapa.mudo(null);toque=null;for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
+function mostrar(t){tela=t;orientar(0);Mapa.mudo(null);toque=null;const dv=$('#dica');if(dv)dv.remove();for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
 function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),2200)}
 function modal(h){const m=$('#modal');m.innerHTML=h;m.hidden=!h}
 
@@ -5160,8 +5162,8 @@ async function sortearTema(k,v,minha){orientar(v);$('#faixa').innerHTML=`Destino
  await espera(1500);return t}
 
 /* cronômetro por tentativa; pausa com o menu aberto */
-function relogio(minha,aoMudar,aoFim){const c={pausado:!$('#menu').hidden,ativo:true,parar(){c.ativo=false;if(cron===c)cron=null}};cron=c;let resta=TEMPO,seg=TEMPO,ult=performance.now();aoMudar(TEMPO,1);
- const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0)Som.segundo(s<=5)}aoMudar(s,Math.max(0,resta)/TEMPO);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
+function relogio(minha,aoMudar,aoFim,total){total=total||TEMPO;const c={pausado:!$('#menu').hidden,ativo:true,parar(){c.ativo=false;if(cron===c)cron=null}};cron=c;let resta=total,seg=total,ult=performance.now();aoMudar(total,1);
+ const f=t=>{if(!c.ativo||minha!==sessao)return;const d=Math.max(0,t-ult);ult=t;if(!c.pausado){resta-=Math.min(d,1000)/1000;const s=Math.max(0,Math.ceil(resta));if(s!==seg){seg=s;if(s>0)Som.segundo(s<=5)}aoMudar(s,Math.max(0,resta)/total);if(resta<=0){c.parar();aoFim();return}}requestAnimationFrame(f)};requestAnimationFrame(f);return c}
 const corTempo=s=>s<=4?'#E0344B':s<=8?'#F08A00':'#1FA65A';
 
 /* fecha a rodada: soma os pontos, salva e devolve a função do botão Continuar */
@@ -5187,21 +5189,30 @@ function perguntar(k,t,v,minha){const q=sacar(k,t),ops=embaralha(q.slice(1,6).ma
   const f=fechar(g,pts,k,v,minha);setTimeout(()=>{if(minha!==sessao||!$('.rel'))return;const b=document.createElement('button');b.className='bt grande sol seguir';b.textContent=f.venceu?'Ver o resultado':'Continuar';b.style.marginLeft='auto';$('.rel').appendChild(b);b.onclick=()=>{b.disabled=true;f.seguir()}},700)}
  tentar()}
 
+/* dica após um erro no mapa: continente errado ou direção a partir do país marcado */
+const CONT_TERRITORIO={GL:'AM',BM:'AM',FK:'AM',GS:'AM',PM:'AM',SH:'AF',IO:'AS',TF:'AF',EH:'AF',HM:'OC',NF:'OC'};
+function continenteDe(k){if(PAISES[k])return PAISES[k].o;if(CONT_TERRITORIO[k])return CONT_TERRITORIO[k];let m=1e9,c='';for(const o in PAISES){const d=Math.hypot(PAISES[o].x-MUNDO[k][1],PAISES[o].y-MUNDO[k][2]);if(d<m){m=d;c=PAISES[o].o}}return c}
+function dicaMapa(k,alvo){if(continenteDe(k)!==continenteDe(alvo))return{t:'Você errou o continente!',curta:'é em outro continente'};
+ const p=a=>[MUNDO[a][1],MUNDO[a][2]],a=p(k),b=p(alvo),g=(Math.round(Math.atan2(b[0]-a[0],a[1]-b[1])/(Math.PI/4))+8)%8,d=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'][g];
+ return{t:`Mais para o ${d}!`,curta:`mais para o ${d}`,g:g*45}}
+
 /* desafio do mapa: achar um país sorteado no mapa sem nomes, 5 chances alternadas */
 async function desafio(v,minha){let l=Object.keys(MUNDO).filter(k=>MUNDO[k][4]&&!S.marcados.includes(k));if(!l.length){S.marcados=[];l=Object.keys(MUNDO).filter(k=>MUNDO[k][4])}
- const alvo=l[sorteia(l.length)],nome=MUNDO[alvo][0],marcas={},rotulos=[];S.marcados.push(alvo);orientar(v);Mapa.mudo(marcas,rotulos);Mapa.todo();$('#faixa').textContent='';
- modal(`<div class="cx"><h2>Desafio do mapa</h2><p>Encontre e marque este país:</p><div class="alvo lil">${nome}</div><p>São 5 chances alternadas, valendo 5, 4, 3, 2 e 1 ponto.<br>Arraste o mapa e use dois dedos para aproximar.</p><div class="botoes"><button class="bt grande sol" id="bVai">${nm(v)} começa</button></div></div>`);
+ const alvo=l[sorteia(l.length)],nome=MUNDO[alvo][0],marcas={},rotulos=[];S.marcados.push(alvo);orientar(v);let dica=null;Mapa.mudo(marcas,rotulos);Mapa.todo();$('#faixa').textContent='';
+ modal(`<div class="cx"><h2>Desafio do mapa</h2><p>Encontre e marque este país:</p><div class="alvo lil">${nome}</div><p>São 5 chances alternadas, valendo 5, 4, 3, 2 e 1 ponto.<br>Cada tentativa dura ${TEMPO_MAPA} segundos, e cada erro rende uma dica.<br>Arraste o mapa e use dois dedos para aproximar.</p><div class="botoes"><button class="bt grande sol" id="bVai">${nm(v)} começa</button></div></div>`);
  await clique('#bVai');if(minha!==sessao)return;modal('');Som.baixar(true);let tent=0,quem=v,trava=true,rel=null;
  function tentar(){if(minha!==sessao)return;quem=tent%2?1-v:v;rotulos.forEach(o=>o.g=0);Mapa.pedir();S.vez=quem;paineis();S.vez=v;orientar(quem);trava=false;Mapa.ativar(true);
-  $('#faixa').innerHTML=`<span class="cr" id="cr"></span><span>${nm(quem)}, marque no mapa: <u>${nome}</u><small>Valendo ${pontos(VALOR[tent])}</small></span>`;const cr=$('#cr');
-  rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(null))}
+  $('#faixa').innerHTML=`<span class="cr" id="cr"></span><span>${nm(quem)}, marque no mapa: <u>${nome}</u><small>Valendo ${pontos(VALOR[tent])}${dica?'. Dica: '+dica.curta:''}</small></span>`;const cr=$('#cr');
+  rel=relogio(minha,s=>{cr.textContent=s;cr.style.background=corTempo(s)},()=>marcar(null),TEMPO_MAPA)}
  toque=k=>{if(trava||marcas[k])return;Som.toque();fecharConf();Mapa.destacar(k);const d=document.createElement('div');d.id='confirma';d.innerHTML='<h3>É este?</h3><button class="bt branco" id="cNao">Não</button><button class="bt sol" id="cSim">Marcar</button>';$('#mapaBox').appendChild(d);
   $('#cNao').onclick=()=>{Som.toque();fecharConf();Mapa.destacar(null)};$('#cSim').onclick=()=>marcar(k)};
  function marcar(k){if(trava)return;trava=true;rel.parar();fecharConf();Mapa.destacar(null);Mapa.ativar(false);const st=S.p[quem].st[5];st[1]++;
   if(k===alvo){st[0]++;acabar(quem);return}
-  if(k){marcas[k]='#E0344B';rotulos.push({k,t:MUNDO[k][0],c:'#C3203A',g:1});Mapa.atualizar()}tent++;const err=k?`Você marcou: ${MUNDO[k][0]}`:'O tempo acabou!';
+  if(k){marcas[k]='#E0344B';rotulos.push({k,t:MUNDO[k][0],c:'#C3203A',g:1});Mapa.atualizar()}tent++;const err=k?`Você marcou: ${MUNDO[k][0]}`:'O tempo acabou!';if(k)dica=dicaMapa(k,alvo);
   if(tent>=VALOR.length){acabar(-1,err);return}
-  Som.errado();$('#faixa').innerHTML=`<span>${err}<small>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}</small></span>`;setTimeout(tentar,2800)}
+  Som.errado();$('#faixa').innerHTML=`<span>${err}<small>Agora é ${nm(tent%2?1-v:v)}, valendo ${VALOR[tent]}</small></span>`;
+  if(k){const d=document.createElement('div');d.id='dica';d.innerHTML=(dica.g==null?'':`<svg viewBox="0 0 24 24" style="transform:rotate(${dica.g}deg)"><path d="M12 2l8 9h-5v11H9V11H4z" fill="currentColor"/></svg>`)+`<span>${dica.t}</span>`;$('#mapaBox').appendChild(d);setTimeout(()=>d.remove(),3300)}
+  setTimeout(tentar,k?3300:2300)}
  async function acabar(g,err){toque=null;const pts=g<0?0:VALOR[tent];marcas[alvo]='#1FA65A';rotulos.forEach(o=>o.g=0);rotulos.push({k:alvo,t:nome,c:'#14804A',g:1});Mapa.atualizar();const f=fechar(g,pts,alvo,v,minha);
   $('#faixa').innerHTML=g>=0?`Acertou! Mais ${pontos(pts)} para ${nm(g)}`:`<span>${err}<small>Ninguém achou. O país está em verde</small></span>`;
   await Mapa.irPais(alvo,1100);if(minha!==sessao)return;const d=document.createElement('div');d.id='confirma';d.innerHTML=`<div class="band" ${bandeira(alvo)}></div><h3>${nome}</h3><button class="bt sol" id="cSegue">${f.venceu?'Ver o resultado':'Continuar'}</button>`;$('#mapaBox').appendChild(d);$('#cSegue').onclick=()=>f.seguir()}
@@ -5242,7 +5253,7 @@ function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pa
  $('#mMesa').onclick=()=>{Som.toque();mudarMesa(!mesa);$('#menu').hidden=true;abrirMenu()};
  $('#mReg').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true;abrirMenu()})};$('#mVolta').onclick=()=>{Som.toque();fecharMenu()};
  $('#mSair').onclick=()=>{Som.toque();sessao++;cron=null;resolvePais=null;Som.baixar(false);fecharConf();modal('');$('#menu').hidden=true;mostrar('inicio')}}
-function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa ou achar sua bandeira ou capital entre 10 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
+function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira ou capital.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa (com dicas a cada erro e ${TEMPO_MAPA} segundos por tentativa) ou achar sua bandeira ou capital entre 10 opções.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar.</li></ol><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
 
 $('#bJogar').onclick=()=>{Som.toque();travarPaisagem();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
 $('#bContinuar').onclick=()=>{Som.toque();travarPaisagem();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.p.forEach(p=>{while(p.st.length<8)p.st.push([0,0])});abrirJogo()}};
