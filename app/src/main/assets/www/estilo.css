@@ -190,3 +190,4 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 .cred{font-size:.95rem!important;opacity:.75}
 .mesa .dupla .hino q{font-size:.83em;line-height:1.2}.mesa .dupla .hino b{font-size:1.75rem;margin-top:.5rem}.mesa .dupla .comhino .ops{height:23.5rem}
 .ouvir{min-width:8.6rem;justify-content:center}.ouvir .quad,.ouvir.tocando .nota{display:none}.ouvir.tocando .quad{display:inline}.ouvir.tocando{background:var(--sol)}
+.hino .pista{quotes:none}

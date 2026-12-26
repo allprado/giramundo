@@ -19,4 +19,4 @@ Scripts e textos usados para gerar o mapa, as bandeiras e o banco de perguntas. 
 
 ## Créditos dos hinos
 
-Os trechos do Desafio do Hino (`hinos.js`) foram adaptados dos arranjos MIDI de [National Anthems of the World — OpenTTD Base Music](https://github.com/Maicarons/openttd-national-anthem), de Maicarons, sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Foram recortados, simplificados e convertidos em notas tocadas pelo próprio jogo. As letras são trechos anteriores a 1929, em tradução livre.
+Os trechos do Desafio do Hino (`hinos.js`) foram adaptados dos arranjos MIDI de [National Anthems of the World — OpenTTD Base Music](https://github.com/Maicarons/openttd-national-anthem), de Maicarons, sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Foram recortados, simplificados e convertidos em notas tocadas pelo próprio jogo. Os da Suíça e da Croácia vêm de arquivos livres de Rabanus Flavus no Wikimedia Commons. As letras são trechos anteriores a 1929, em tradução livre; nos hinos de letra recente ou sem letra, o jogo mostra uma pista.

@@ -28,7 +28,7 @@ LV|Deus, abençoa a _____, / nossa querida pátria.
 IE|Soldados somos nós, / com a vida empenhada pela nossa ilha.
 MC|Ó principado, minha pátria, / como Deus é pródigo contigo!
 AD|O grande Carlos Magno, meu pai, / dos mouros me libertou.
-ES|Este hino não tem letra oficial. / Preste atenção só na música!
+ES*|Este hino não tem letra oficial. / Preste atenção só na música!
 MX|_____, ao grito de guerra, / preparai o aço e o cavalo!
 CO|Ó glória imarcescível! Ó júbilo imortal! / Em sulcos de dores, o bem já germina.
 VE|Glória ao bravo povo / que o jugo lançou fora!
@@ -61,3 +61,22 @@ AZ|_____! _____! / Ó terra gloriosa de filhos heroicos!
 IL|Ainda não se perdeu a nossa esperança, / a esperança antiga.
 LB|Todos nós! Pela pátria, / pela glória e pela bandeira!
 MT|A esta terra doce, mãe que nos deu o nome, / guarda, Senhor, como sempre guardaste.
+CH|Quando surges no rubor da manhã, / eu te vejo em um mar de luz, ó Senhor.
+HR|Nossa bela pátria, / ó querida terra heroica!
+EE|Minha pátria, minha felicidade e alegria, / como és bela!
+LI|Junto ao alto Reno repousa _____, / recostado nos picos dos Alpes.
+CY|Dos ossos sagrados ressurgida, / salve, ó salve, liberdade!
+ZA|Senhor, abençoa a África; / que o seu nome seja exaltado.
+LS|_____, terra dos nossos pais, / entre todas as terras és a mais bela.
+TZ*|A melodia nasceu no sul da África. / A letra, em suaíli, pede bênçãos para o continente e para o país.
+ZM*|A melodia nasceu em outro país da África. / A letra convida o povo a ficar de pé e cantar.
+SM*|Este hino não tem letra oficial. / A música foi inspirada em um canto religioso medieval.
+AT*|A letra fala de montanhas, de um rio e de um povo com talento para a arte. / A música já foi atribuída a Mozart.
+EG*|A letra é uma declaração de amor à pátria. / A música é de Sayed Darwish, mestre da canção árabe.
+MA*|A letra termina com o lema nacional: Deus, pátria e rei. / A música foi composta por um militar francês.
+AM*|A letra vem de um poema do século XIX. / Nele, uma irmã entrega ao irmão a bandeira que ela mesma teceu.
+SR*|É cantado em duas línguas: holandês e sranan, o crioulo local.
+FJ*|A música veio de um hino religioso americano. / O país é um arquipélago do Pacífico.
+MY*|A melodia já foi uma canção romântica popular. / A letra deseja um reinado feliz ao monarca.
+KE*|A melodia veio de uma canção de ninar do povo pokomo. / A letra, em suaíli, pede justiça, paz e liberdade.
+GN*|A melodia veio de um canto em homenagem a um chefe africano. / A letra, em francês, fala de liberdade e união.
