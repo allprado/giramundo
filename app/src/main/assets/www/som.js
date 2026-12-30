@@ -29,6 +29,8 @@ const Som=(()=>{
   tema(){[67,72,76].forEach((m,i)=>nota(hz(m),T()+i*.09,.3,'triangle',.4))},
   certo(){[60,64,67,72,76].forEach((m,i)=>{nota(hz(m+12),T()+i*.08,.4,'triangle',.45);nota(hz(m),T()+i*.08,.3,'square',.08)});chiado(T()+.35,.6,.15,6000,9000,1)},
   errado(){nota(300,T(),.28,'sawtooth',.22,0,180);nota(200,T()+.26,.5,'sawtooth',.24,0,90)},
+  casa(n){const m=[60,62,64,67,69][n%5]+12;nota(hz(m),T(),.22,'triangle',.5);chiado(T(),.03,.35,1800,700,2)},
+  volta(){nota(260,T(),.2,'triangle',.5,0,170);chiado(T(),.03,.3,900,400,2)},
   carimbo(){nota(150,T(),.16,'sine',.9,0,50);chiado(T(),.08,.6,900,300,1)},
   vitoria(){const m=[60,60,60,64,67,64,67,72,76,79,84],d=[0,.12,.24,.36,.6,.75,.9,1.050,1.250,1.450,1.650];m.forEach((n,i)=>{nota(hz(n+12),T()+d[i],.45,'triangle',.4);nota(hz(n),T()+d[i],.4,'square',.1);});for(let i=0;i<6;i++)chiado(T()+.4+i*.3,.4,.22,500,5000,1)}
  };

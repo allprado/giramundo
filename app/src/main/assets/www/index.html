@@ -15,7 +15,7 @@
 <section id="cadastro" class="tela" hidden>
   <header><button class="bt branco" id="bVoltarIni">Voltar</button><h2>Quem vai dar a volta ao mundo?</h2><button class="bt sol" id="bComecar">Começar!</button></header>
   <div id="fichas"></div>
-  <div class="opcoes"><div class="opcao passo">Pontos para vencer <button id="metaMenos" aria-label="Menos pontos">−</button><b id="meta" class="lil">50</b><button id="metaMais" aria-label="Mais pontos">+</button></div><label class="opcao"><input type="checkbox" id="mesa"><span class="chave"></span>Modo mesa: virar a tela</label>
+  <div class="opcoes"><div class="opcao passo">Pontos para vencer <button id="metaMenos" aria-label="Menos pontos">−</button><b id="meta" class="lil">50</b><button id="metaMais" aria-label="Mais pontos">+</button></div><label class="opcao"><input type="checkbox" id="mesa"><span class="chave"></span>Modo mesa: tabuleiro com peões</label>
   <label class="opcao"><input type="checkbox" id="repetir"><span class="chave"></span>Permitir repetir países</label></div>
 </section>
 
@@ -28,12 +28,14 @@
     </div>
     <div id="barra"><div id="chips"></div><button class="bt sol" id="bLista">Lista de países</button><button class="bt branco icone" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
   </main>
+  <div id="tabuleiro"><svg class="tb" aria-hidden="true"></svg><div class="pe pe0"></div><div class="pe pe1"></div></div>
   <aside class="painel p1" id="painel1"></aside>
 </section>
 
 <div id="modal" class="veu" hidden></div>
+<button class="bt branco icone bmt" id="bMenuT" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
 <div id="menu" class="veu" hidden></div>
 <div id="aviso" role="status"></div>
 <canvas id="festa"></canvas>
-<script src="dados.js"></script><script src="perguntas.js"></script><script src="capitais.js"></script><script src="hinos.js"></script><script src="avatar.js"></script><script src="som.js"></script><script src="mapa.js"></script><script src="jogo.js"></script>
+<script src="dados.js"></script><script src="perguntas.js"></script><script src="capitais.js"></script><script src="hinos.js"></script><script src="avatar.js"></script><script src="som.js"></script><script src="mapa.js"></script><script src="viagens.js"></script><script src="tabuleiro.js"></script><script src="jogo.js"></script>
 </body></html>

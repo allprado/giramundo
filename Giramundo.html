@@ -194,6 +194,24 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 .mesa .dupla .hino q{font-size:.83em;line-height:1.2}.mesa .dupla .hino b{font-size:1.75rem;margin-top:.5rem}.mesa .dupla .comhino .ops{height:23.5rem}
 .ouvir{min-width:8.6rem;justify-content:center}.ouvir .quad,.ouvir.tocando .nota{display:none}.ouvir.tocando .quad{display:inline}.ouvir.tocando{background:var(--sol)}
 .hino .pista{quotes:none}
+
+/* tabuleiro do modo mesa */
+#jogo{position:fixed}#tabuleiro{position:absolute;top:0;bottom:0;left:12.5rem;right:12.5rem;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow:hidden}
+.tab #tabuleiro{opacity:1;visibility:visible}.tb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nc{font-family:Lilita;text-anchor:middle;transform-origin:0 0;transition:transform .5s cubic-bezier(.4,0,.2,1)}.virado .nc{transform:rotate(180deg)}
+.pe{position:absolute;width:0;height:0;z-index:1;--pu:0}.pe1{transform:rotate(180deg)}.pe.anda{z-index:2}
+.pe .cp,.pe .cara{position:absolute;left:calc(var(--pt)*-.5);width:var(--pt);transform:translateY(calc(var(--pu)*var(--pt)*-.55)) scale(calc(1 + var(--pu)*.14))}
+.pe .cp{height:calc(var(--pt)*1.4);top:calc(var(--pt)*-1.05);filter:drop-shadow(0 .15rem .15rem rgba(9,45,70,.35))}
+.pe .cara{height:calc(var(--pt)*1.4);top:calc(var(--pt)*-1.05)}.pe .cara .av{position:absolute;left:17%;top:5.5%;width:66%;height:auto}
+.bmt{display:none;position:fixed;left:13.4rem;z-index:6;border:.18rem solid var(--tinta)}.tab .bmt{display:block}.tab #modal.cheia~.bmt{display:none}.tab #centro{visibility:hidden}
+.tab #modal .cx:not(.via):not(.camp){max-width:43rem}
+.tab #modal:not(.divide){background:rgba(9,45,70,.42)}
+.bus .av{width:5rem!important;height:5rem!important;top:10rem}.bus .av:nth-of-type(2){left:1.65rem}.bus .av:nth-of-type(3){right:1.65rem}
+/* imprevistos de viagem */
+.via{width:46rem;--v:#1F8A3B;padding:0 0 1.6rem;overflow:hidden}.via.ma{--v:#B3402A}
+.vtop{background:var(--v);color:#fff;font-family:Lilita;font-size:2rem;display:flex;align-items:center;justify-content:center;gap:1.2rem;padding:1rem}.vtop svg{width:4.6rem}.ma .vtop svg{transform:scaleX(-1)}
+.vcor{display:flex;align-items:center;gap:1.6rem;padding:1.6rem 2.4rem 1rem;text-align:left}.vcor .av{width:9rem;height:9rem;flex:none}.via .vcor p{font-size:1.85rem;line-height:1.25;font-weight:900;margin:0}
+.voq{font-family:Lilita;font-size:3.6rem;line-height:1;color:var(--v)}.voq small{display:block;font-size:1.7rem;color:var(--tinta);margin-top:.5rem}
 </style></head>
 <body>
 <section id="inicio" class="tela">
@@ -208,7 +226,7 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 <section id="cadastro" class="tela" hidden>
   <header><button class="bt branco" id="bVoltarIni">Voltar</button><h2>Quem vai dar a volta ao mundo?</h2><button class="bt sol" id="bComecar">Começar!</button></header>
   <div id="fichas"></div>
-  <div class="opcoes"><div class="opcao passo">Pontos para vencer <button id="metaMenos" aria-label="Menos pontos">−</button><b id="meta" class="lil">50</b><button id="metaMais" aria-label="Mais pontos">+</button></div><label class="opcao"><input type="checkbox" id="mesa"><span class="chave"></span>Modo mesa: virar a tela</label>
+  <div class="opcoes"><div class="opcao passo">Pontos para vencer <button id="metaMenos" aria-label="Menos pontos">−</button><b id="meta" class="lil">50</b><button id="metaMais" aria-label="Mais pontos">+</button></div><label class="opcao"><input type="checkbox" id="mesa"><span class="chave"></span>Modo mesa: tabuleiro com peões</label>
   <label class="opcao"><input type="checkbox" id="repetir"><span class="chave"></span>Permitir repetir países</label></div>
 </section>
 
@@ -221,10 +239,12 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
     </div>
     <div id="barra"><div id="chips"></div><button class="bt sol" id="bLista">Lista de países</button><button class="bt branco icone" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
   </main>
+  <div id="tabuleiro"><svg class="tb" aria-hidden="true"></svg><div class="pe pe0"></div><div class="pe pe1"></div></div>
   <aside class="painel p1" id="painel1"></aside>
 </section>
 
 <div id="modal" class="veu" hidden></div>
+<button class="bt branco icone bmt" id="bMenuT" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
 <div id="menu" class="veu" hidden></div>
 <div id="aviso" role="status"></div>
 <canvas id="festa"></canvas>
@@ -9857,6 +9877,8 @@ const Som=(()=>{
   tema(){[67,72,76].forEach((m,i)=>nota(hz(m),T()+i*.09,.3,'triangle',.4))},
   certo(){[60,64,67,72,76].forEach((m,i)=>{nota(hz(m+12),T()+i*.08,.4,'triangle',.45);nota(hz(m),T()+i*.08,.3,'square',.08)});chiado(T()+.35,.6,.15,6000,9000,1)},
   errado(){nota(300,T(),.28,'sawtooth',.22,0,180);nota(200,T()+.26,.5,'sawtooth',.24,0,90)},
+  casa(n){const m=[60,62,64,67,69][n%5]+12;nota(hz(m),T(),.22,'triangle',.5);chiado(T(),.03,.35,1800,700,2)},
+  volta(){nota(260,T(),.2,'triangle',.5,0,170);chiado(T(),.03,.3,900,400,2)},
   carimbo(){nota(150,T(),.16,'sine',.9,0,50);chiado(T(),.08,.6,900,300,1)},
   vitoria(){const m=[60,60,60,64,67,64,67,72,76,79,84],d=[0,.12,.24,.36,.6,.75,.9,1.050,1.250,1.450,1.650];m.forEach((n,i)=>{nota(hz(n+12),T()+d[i],.45,'triangle',.4);nota(hz(n),T()+d[i],.4,'square',.1);});for(let i=0;i<6;i++)chiado(T()+.4+i*.3,.4,.22,500,5000,1)}
  };
@@ -9942,6 +9964,139 @@ const Mapa=(()=>{
   mudo(m,r){marcas=m;rotulos=r||null;suja=true;document.body.classList.toggle('mudo',!!m);pedir()},irCont(c){const v=CONT[c].v;return voar(...v,700)},todo(){return voar(W/2,H/2,1,700)},
   zoom(f){const n=Math.max(1,Math.min(26,z*f));voar(x,y,n,250)},ponto(k){const p=PAISES[k]&&!marcas?PAISES[k]:{x:MUNDO[k][1],y:MUNDO[k][2]},b=cv.getBoundingClientRect(),s=virado()?-1:1;const lx=vw/2+s*(p.x-x)*esc(),ly=vh/2+s*(p.y-y)*esc();return deitado()?[b.left+vh-ly,b.top+lx]:[b.left+lx,b.top+ly]},base(){if(suja||!base)refazer();return base}}
 })();
+</script><script>/* justificativas dos imprevistos de viagem: [avance, volte] */
+const IMPREVISTOS=[[
+'Você ganhou milhas do seu cartão de crédito!',
+'A companhia aérea trocou seu assento por um na primeira classe!',
+'O vento soprou a favor e seu voo chegou uma hora mais cedo!',
+'Sua mala foi a primeira a aparecer na esteira do aeroporto!',
+'Um morador simpático ensinou um atalho que não está em nenhum mapa!',
+'Seu voo estava lotado. Você cedeu o lugar e ganhou uma passagem extra!',
+'Você acertou a pergunta do guia e ganhou um passeio de balão!',
+'A fila do museu estava vazia, e hoje a entrada era grátis!',
+'O hotel errou a reserva e deu a você a suíte presidencial!',
+'Você aprendeu a dizer "obrigado" em dez línguas e fez amigos por toda parte!',
+'Você pegou o trem-bala e viu a paisagem passar voando!',
+'Seu vídeo da viagem fez sucesso, e a pousada ofereceu mais uma noite!',
+'Uma caravana de camelos deu carona a você pelo deserto!',
+'Você achou uma moeda antiga na praia, e ela deu sorte!',
+'O capitão do navio convidou você para jantar e pegou um atalho pelo canal!',
+'Você fez a mala só com o que cabia na mochila e passou direto pelo embarque!',
+'O fuso horário jogou a seu favor: você ganhou um dia inteiro!',
+'Um festival de rua fechou o trânsito, e você seguiu dançando até a próxima cidade!',
+'Você achou uma promoção de madrugada: volta ao mundo pela metade do preço!',
+'Os golfinhos guiaram seu barco até o porto!'
+],[
+'Você ficou retido na alfândega! O queijo da vovó não podia entrar no país.',
+'Sua mala foi parar em outro continente. Volte para buscá-la!',
+'Você dormiu no trem e só acordou cinco estações depois!',
+'Você trocou o portão de embarque e quase foi para a Groenlândia!',
+'Um macaco levou seu passaporte e subiu na árvore mais alta!',
+'O despertador ficou no fuso horário errado, e o avião partiu sem você!',
+'Você provou a pimenta mais forte do mercado e passou o dia bebendo leite!',
+'Nevasca à vista! Todos os voos foram cancelados.',
+'O GPS mandou virar à direita, e você foi parar dentro de um lago!',
+'Um camelo teimoso sentou no meio do caminho e não quis mais andar!',
+'Você esqueceu o carregador no hotel e precisou voltar para buscá-lo!',
+'Sua foto demorou tanto que o ônibus do passeio foi embora!',
+'O elevador do mirante quebrou. Você vai descer os 1.600 degraus a pé!',
+'Uma gaivota roubou seu sanduíche e o mapa junto!',
+'Você pediu informação em mímica e foi mandado para o lado contrário!',
+'O barco ficou preso na maré baixa. Agora só amanhã!',
+'Seu passaporte venceu ontem! Volte para renovar.',
+'Você comprou tantas lembrancinhas que a mala não fechou mais!',
+'Um rebanho de ovelhas ocupou a estrada, e nenhuma tinha pressa!',
+'Você entrou na fila errada e esperou três horas pela roda-gigante das crianças!'
+]];
+</script><script>/* Tabuleiro do modo mesa: uma casa por ponto da meta, desenhado em SVG conforme o tamanho da tela.
+   Ele fica parado na mesa: metade das paisagens olha para cada jogador e só os números giram. */
+const Tab=(()=>{
+ const N1='#17324D',$t=document.getElementById('tabuleiro');
+ /* monumentos em quadros de 100 x 100, com o chão em y=100 */
+ const janela=(x,y,w,h,c)=>`<path d="M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}Z" fill="${c}"/>`;
+ const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const M={
+ eiffel:`<path d="M46 14C46 48 38 76 22 100H36C39 90 44 84 50 84S61 90 64 100H78C62 76 54 48 54 14Z" fill="#8A5A3C"/><path d="M50 14H54C54 48 62 76 78 100H64C61 90 56 84 50 84Z" fill="#6E4329"/><path d="M34 73H66V78H32ZM41 49H59V53.500H40ZM45.500 24H54.500V27.500H45Z" fill="#5A3420"/><path d="M50 2V14" stroke="#5A3420" stroke-width="2"/><path d="M43 57L56 70M57 57L44 70M46.500 31L53.500 46M53.500 31L46.500 46" stroke="#E9C8A4" stroke-width="1.100"/>`,
+ bigben:`<path d="M8 100V72H36V100Z" fill="#C99B5B"/>${rep(4,i=>janela(11+i*6,79,3.6,13,'#7A5530'))}<path d="M8 72l3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6V74H8Z" fill="#B4854A"/><path d="M38 34H64V100H38Z" fill="#E3BC7B"/><path d="M54 34H64V100H54Z" fill="#CFA260"/>${rep(3,i=>janela(42+i*7,62,4,30,'#8E6638'))}<path d="M36 31H66V35H36ZM36 57H66V60H36Z" fill="#A97B43"/><circle cx="51" cy="46" r="9" fill="#FFF9E8" stroke="#7A5530" stroke-width="2"/><path d="M51 40V46L55 49" fill="none" stroke="${N1}" stroke-width="1.800" stroke-linecap="round"/><path d="M38 31L45 20H57L64 31Z" fill="#4D6B78"/><path d="M46 20V15H56V20Z" fill="#E3BC7B"/><path d="M45 15L51 1L57 15Z" fill="#3C5663"/><path d="M66 100V84H92V100Z" fill="#C99B5B"/>${rep(4,i=>janela(69+i*6,88,3.4,8,'#7A5530'))}`,
+ coliseu:`<path d="M4 100V52Q4 44 26 41L58 38V52L78 56L96 66V100Z" fill="#D9B98B"/><path d="M58 38V52L78 56L96 66V100H70V60Z" fill="#C4A071"/><path d="M4 60Q50 54 96 68V71Q50 58 4 64ZM4 80Q50 74 96 82V85Q50 78 4 84Z" fill="#B08A5C"/>${rep(8,i=>janela(8+i*11.3,86-(i<4?i*.6:(7-i)*.3),6.600,14,'#7C5B38'))}${rep(8,i=>janela(8+i*11.3,66-(i<4?i*.8:(6-i)*.9),6.600,12,'#8A6741'))}${rep(5,i=>janela(8+i*10,48-i*.9,5.600,9,'#8A6741'))}`,
+ pisa:`<g transform="rotate(5 50 100)"><path d="M36 98V24H64V98Z" fill="#F7F1E1"/><path d="M55 98V24H64V98Z" fill="#DDD3BD"/>${rep(6,i=>`<path d="M34 ${24+i*12.400}H66V${27.500+i*12.400}H34Z" fill="#C9BC9F"/>`+rep(5,j=>janela(37.3+j*5.400,29.5+i*12.400,3.400,6.400,'#A79877')))}<path d="M40 24V13H60V24Z" fill="#F7F1E1"/>${rep(3,j=>janela(42.500+j*5.600,15,3.600,8,'#A79877'))}<path d="M38 10.500H62V13.500H38Z" fill="#C9BC9F"/></g><path d="M22 100Q50 92 82 100Z" fill="#7FB65C"/>`,
+ moinho:`<path d="M34 100L40 46H62L68 100Z" fill="#B5553F"/><path d="M53 46H62L68 100H56Z" fill="#964231"/><path d="M36 82H66.300L67 88H35.300Z" fill="#FFF3DC"/><path d="M38 47Q51 27 64 47Z" fill="#3F5D57"/>${janela(47,86,8,14,'#4A2A20')}<circle cx="51" cy="60" r="3.400" fill="#FFE7A8"/><g transform="rotate(20 51 42)"><path d="M51 42V4M51 42H89M51 42V80M51 42H13" stroke="#5A3420" stroke-width="2.200"/>${rep(4,i=>`<path transform="rotate(${i*90} 51 42)" d="M52 6H60V34H52Z" fill="#FFF9E8" stroke="#5A3420" stroke-width="1"/><path transform="rotate(${i*90} 51 42)" d="M52 13H60M52 20H60M52 27H60M56 6V34" stroke="#C9A98A" stroke-width=".9"/>`)}</g><circle cx="51" cy="42" r="3" fill="#5A3420"/>`,
+ liberdade:`<path d="M28 100V90H72V100ZM33 90V72H67V90Z" fill="#D8C3A0"/><path d="M52 72H67V90H52Z" fill="#C2AA82"/><path d="M31 70H69V74H31Z" fill="#B99E74"/><path d="M41 70Q39 48 44 36L57 36Q62 50 60 70Z" fill="#6DB5A0"/><path d="M50 36H57Q62 50 60 70H51Z" fill="#4F9886"/><path d="M44 40L35 13L39 12L50 34Z" fill="#6DB5A0"/><path d="M33.500 13H41L39.500 8H35Z" fill="#4F9886"/><path d="M37 8Q32 3 37.500-3Q42 3 38 8Z" fill="#FFC53A"/><circle cx="50.500" cy="29" r="5.600" fill="#82C6B2"/><path d="M44.500 26L41 20 46.500 22.500 47 16 50.500 21 54 16 54.500 22.500 60 20 56.500 26Z" fill="#4F9886"/><path d="M55 44L65 40L68 51L58 54Z" fill="#82C6B2"/><path d="M46 46Q48 58 45 69M52 48Q54 58 52 69" stroke="#3F8272" stroke-width="1.300" fill="none"/>`,
+ pao:`<path d="M52 100Q54 74 62 50Q68 26 78 27Q90 29 94 62Q96 82 99 100Z" fill="#5E7F64"/><path d="M78 27Q90 29 94 62Q96 82 99 100H84Q86 60 78 27Z" fill="#46644F"/><path d="M62 52Q67 38 72 34M60 66Q64 56 66 52" stroke="#93AF8E" stroke-width="2" fill="none"/><path d="M2 100Q6 76 20 73Q36 71 44 84Q52 92 58 100Z" fill="#6E9A62"/><path d="M20 73Q36 71 44 84Q52 92 58 100H36Q36 82 20 73Z" fill="#557E50"/><path d="M27 73L75 27" stroke="${N1}" stroke-width="1"/><g transform="translate(47 48)"><path d="M4 5V9" stroke="${N1}" stroke-width="1.300"/><rect x="-2" y="8" width="13" height="8" rx="2.500" fill="#FFD23F"/><path d="M0 10H4V13H0ZM5.500 10H9V13H5.500Z" fill="#2B6C86"/></g>`,
+ moai:`<path d="M6 100Q50 88 94 100Z" fill="#8DB05A"/><path d="M34 98V52Q34 26 50 24Q68 23 67 44L66 98Z" fill="#8C8F93"/><path d="M56 24Q68 25 67 44L66 98H55Z" fill="#6C7075"/><path d="M34 48Q48 41 66 48V53Q48 47 34 53Z" fill="#5A5E63"/><path d="M46 50H54L57 70Q50 74 43 70Z" fill="#A6A9AC"/><path d="M42 78H58V81H42Z" fill="#4E5257"/><path d="M30 50H34V72H30ZM67 50H70.500V72H67Z" fill="#7B7F84"/><path d="M37 24Q36 12 51 12Q66 12 65 24Z" fill="#B5553F"/><g transform="translate(66 46) scale(.55)"><path d="M34 98V52Q34 26 50 24Q68 23 67 44L66 98Z" fill="#9A9DA1"/><path d="M34 48Q48 41 66 48V53Q48 47 34 53Z" fill="#676B70"/><path d="M46 50H54L57 70Q50 74 43 70Z" fill="#B3B6B9"/><path d="M42 78H58V81H42Z" fill="#5C6065"/></g>`,
+ chichen:`<path d="M2 100L8 90H92L98 100Z" fill="#C9AE7C"/>${rep(6,i=>`<path d="M${8+i*5} ${90-i*9}H${92-i*5}L${88.500-i*5} ${81-i*9}H${11.500+i*5}Z" fill="${i%2?'#D9C08F':'#CDB27F'}"/>`)}<path d="M39 90L43 36H57L61 90Z" fill="#EFDDB4"/>${rep(10,i=>`<path d="M${40+i*.35} ${86-i*5}H${60-i*.35}" stroke="#B2935D" stroke-width="1.100"/>`)}<path d="M37 36V20H63V36Z" fill="#D9C08F"/><path d="M35 17H65V22H35Z" fill="#B2935D"/><path d="M42 36V25H46V36ZM48 36V25H52V36ZM54 36V25H58V36Z" fill="#6D5330"/>`,
+ cactos:`<path d="M10 100Q50 90 90 100Z" fill="#C9A96A"/><path d="M50 100V38" stroke="#3F8A5A" stroke-width="12" stroke-linecap="round"/><path d="M50 76H32V58M50 66H69V48" fill="none" stroke="#3F8A5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 100V38" stroke="#2F6E47" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="31" r="4" fill="#FF6B8B"/>`,
+ piramides:`<path d="M44 100L72 44L100 100Z" fill="#E2AE55"/><path d="M72 44L100 100H80Z" fill="#B98234"/><path d="M0 100L38 24L78 100Z" fill="#F3C76B"/><path d="M38 24L78 100H50Z" fill="#C98F3C"/><path d="M12 78H22M20 64H31M8 90H24M30 78H40M27 90H38" stroke="#D9A64C" stroke-width="1.600"/><path d="M38 24L31.500 36.500 36 35 40 38 43 34Z" fill="#FFF0C9"/>`,
+ taj:`<path d="M2 100V92H98V100Z" fill="#D9C9BD"/><path d="M8 92V34H12.500V92ZM87.500 92V34H92V92Z" fill="#F7EFE8"/><path d="M6.500 34Q10.200 24 14 34ZM86 34Q89.800 24 93.500 34ZM6.800 54H13.700V57H6.800ZM86.300 54H93.200V57H86.300Z" fill="#D9C9BD"/><path d="M22 92V56H78V92Z" fill="#FFF9F3"/><path d="M62 92V56H78V92Z" fill="#E9DCD1"/><path d="M36 50Q28 34 50 17Q72 34 64 50Z" fill="#FFFDF9"/><path d="M50 17Q72 34 64 50H54Q62 34 50 17Z" fill="#E3D4C8"/><path d="M50 8V17" stroke="#E0A93A" stroke-width="2"/><path d="M36 50H64V56H36Z" fill="#EADDD2"/><path d="M24 50Q21 43 29 37Q37 43 34 50ZM66 50Q63 43 71 37Q79 43 76 50Z" fill="#F7EFE8"/><path d="M24 50H34V56H24ZM66 50H76V56H66Z" fill="#E0D0C4"/><path d="M40 92V58H60V92Z" fill="#F1E4DA"/><path d="M43 92V72Q43 65 50 60Q57 65 57 72V92Z" fill="#8FA7B8"/>${[25.5,68].map(x=>`<path d="M${x} 72V66Q${x} 62 ${x+3.3} 59Q${x+6.6} 62 ${x+6.6} 66V72ZM${x} 90V83Q${x} 79 ${x+3.3} 76Q${x+6.6} 79 ${x+6.6} 83V90Z" fill="#A9BAC6"/>`).join('')}`,
+ petra:`<path d="M2 100Q0 40 14 14Q40 2 66 8Q94 12 97 50V100Z" fill="#C96A4A"/><path d="M66 8Q94 12 97 50V100H82Q86 40 66 8Z" fill="#A84F36"/><path d="M22 100V56H78V100Z" fill="#E59A74"/><path d="M20 56H80V60H20ZM20 60L50 46L80 60Z" fill="#F1B08A"/><path d="M28 48V28H38V48ZM62 48V28H72V48Z" fill="#E59A74"/><path d="M26 28L33 21H40V28ZM74 28L67 21H60V28Z" fill="#F1B08A"/><path d="M43 47V30H57V47Z" fill="#E59A74"/><path d="M41 30L50 17L59 30Z" fill="#F1B08A"/><circle cx="50" cy="15" r="2.600" fill="#F1B08A"/>${[24,33,42,54,63,72].map(x=>`<path d="M${x} 62H${x+4}V100H${x}Z" fill="#FBD0B0"/>`).join('')}<path d="M46.500 100V72H53.500V100ZM47 47V35H53V47Z" fill="#5C2A20"/>`,
+ baoba:`<path d="M6 100Q50 90 94 100Z" fill="#B98A3E"/><path d="M36 98Q42 70 38 46L20 32M62 98Q58 70 62 46L82 31M50 60V22M44 48L34 22M56 48L67 22" stroke="#8B5E3C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M35 99Q43 70 38 45H62Q57 70 65 99Z" fill="#9C6B45"/><path d="M53 45H62Q57 70 65 99H55Z" fill="#7C5133"/><path d="M8 30Q12 18 26 24Q30 10 44 16Q54 6 64 15Q78 10 80 23Q94 22 93 32Q80 38 70 31Q58 34 50 27Q40 35 30 31Q18 38 8 30Z" fill="#5E8F45"/><path d="M44 16Q54 6 64 15Q78 10 80 23Q94 22 93 32Q84 28 74 27Q60 27 44 16Z" fill="#78AC57"/>`,
+ fuji:`<path d="M0 100L34 40Q50 22 66 40L100 100Z" fill="#6C86B8"/><path d="M56 32L66 40L100 100H72Q66 60 56 32Z" fill="#536C9C"/><path d="M34 40Q50 22 66 40L74 54L66 50L60 58L52 50L44 59L36 50L26 54Z" fill="#fff"/><g fill="#D8452E"><path d="M30 100V66H35V100ZM65 100V66H70V100ZM22 60H78V65H22ZM27 72H73V76H27ZM48 65H52V72H48Z"/><path d="M18 53Q50 60 82 53L80 60H20Z"/></g><path d="M17 51Q50 58 83 51L82 54.500Q50 61 18 54.500Z" fill="${N1}"/>`,
+ pagode:`${rep(4,i=>`<path d="M${32+i*2.500} ${92-i*19}V${78-i*19}H${68-i*2.500}V${92-i*19}Z" fill="#FFF1DC"/><path d="M${46+i*.4} ${92-i*19}V${81-i*19}H${54-i*.4}V${92-i*19}Z" fill="#A8432F"/><path d="M${18+i*3.500} ${80-i*19}Q${30+i*2} ${77-i*19} ${36+i*2} ${69-i*19}H${64-i*2}Q${70-i*2} ${77-i*19} ${82-i*3.500} ${80-i*19}Q${50} ${76-i*19} ${18+i*3.500} ${80-i*19}Z" fill="${i%2?'#B9412C':'#C94C34'}"/>`)}<path d="M50 12V1" stroke="#D9A22E" stroke-width="2.200"/><path d="M47 9H53M47.700 5.500H52.300" stroke="#D9A22E" stroke-width="1.600"/><path d="M26 100V92H74V100Z" fill="#9BA7AE"/><path d="M4 100Q2 84 14 82Q26 84 24 100ZM78 100Q76 80 88 78Q100 80 98 100Z" fill="#F7A8C0"/>`,
+ muralha:`<path d="M0 100V78Q20 58 44 66T100 50V100Z" fill="#7FA35C"/><path d="M0 92Q24 70 46 78T100 64V78Q70 82 48 90T0 100Z" fill="#CBB48C"/><path d="M0 92Q24 70 46 78T100 64" stroke="#A98F63" stroke-width="4" stroke-dasharray="4 3" fill="none"/><path d="M36 82V46H64V82Z" fill="#D8C49E"/><path d="M53 82V46H64V82Z" fill="#B9A176"/><path d="M33 46V38H38V42H43V38H48V42H53V38H58V42H62V38H67V46Z" fill="#C7B086"/>${rep(3,i=>janela(40+i*8,54,4.6,10,'#6B5638'))}<path d="M82 66V42H98V62Z" fill="#CBB48C"/><path d="M80 42V37H84V40H88V37H92V40H96V37H100V42Z" fill="#B9A176"/>`,
+ opera:`<path d="M2 100V90H98V100Z" fill="#C98F6B"/><path d="M6 90V84H94V90Z" fill="#E3B391"/><path d="M12 84Q12 58 34 48Q36 70 32 84Z" fill="#FFFDF6"/><path d="M34 48Q36 70 32 84H40Q42 64 34 48Z" fill="#CBD6DC"/><path d="M28 84Q28 44 58 26Q61 60 54 84Z" fill="#FFFDF6"/><path d="M58 26Q61 60 54 84H64Q68 50 58 26Z" fill="#CBD6DC"/><path d="M56 84Q58 54 78 42Q81 66 76 84Z" fill="#FFFDF6"/><path d="M78 42Q81 66 76 84H83Q86 60 78 42Z" fill="#CBD6DC"/><path d="M76 84Q78 68 91 62Q93 74 90 84Z" fill="#FFFDF6"/><path d="M36 84Q38 54 57 33M44 84Q47 60 58 42M18 84Q20 66 33 54M63 84Q66 62 77 50" stroke="#DCE4E6" stroke-width="1.400" fill="none"/><path d="M0 100Q12 96 25 100T50 100T75 100T100 100V102H0Z" fill="#4FB3CF"/>`,
+ basilio:`<path d="M10 100V74H90V100Z" fill="#B5432F"/><path d="M10 74H90V78H10Z" fill="#FFF1DC"/>${rep(7,i=>janela(14+i*11,84,6,16,'#FFF1DC'))}${[[16,50,14,'#2E9C78','#FFD23F'],[70,50,14,'#3B78C9','#fff'],[31,40,13,'#E8A030','#C2412D'],[56,40,13,'#C2412D','#FFF1DC']].map(([x,y,w,a,b])=>`<path d="M${x} 74V${y}H${x+w}V74Z" fill="#CF5B43"/><path d="M${x} ${y}H${x+w}V${y+3}H${x}Z" fill="#FFF1DC"/><path d="M${x} ${y}C${x-5} ${y-10} ${x+w/2-2} ${y-13} ${x+w/2} ${y-20}C${x+w/2+2} ${y-13} ${x+w+5} ${y-10} ${x+w} ${y}Z" fill="${a}"/><path d="M${x+2} ${y-1}Q${x} ${y-9} ${x+w/2} ${y-18}M${x+w-3} ${y-1}Q${x+w} ${y-9} ${x+w/2} ${y-18}M${x+w/2} ${y-1}V${y-16}" stroke="${b}" stroke-width="1.700" fill="none"/>`).join('')}<path d="M42 74V44L50 14L58 44V74Z" fill="#CF5B43"/><path d="M50 14L58 44V74H51Z" fill="#A83E2B"/><path d="M41 44H59V47H41Z" fill="#FFF1DC"/><path d="M45 17C42 11 49 9 50 4C51 9 58 11 55 17Z" fill="#E0A93A"/>`};
+ const arvore=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-.12 0V-.7H.12V0Z" fill="#7C5133"/><circle cy="-1.150" r=".62" fill="${c}"/><circle cx=".2" cy="-1.300" r=".34" fill="#fff" opacity=".18"/></g>`;
+ const palma=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-.1 0Q.05-1 .3-1.900L.45-1.850Q.25-1 .15 0Z" fill="#8B5E3C"/>${[-160,-125,-60,-20,15,165].map(a=>`<path transform="translate(.38 -1.900) rotate(${a})" d="M0 0Q.5-.35 1.050 .1Q.5-.05 0 0Z" fill="#2F8A57"/>`).join('')}</g>`;
+ const pinheiro=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-.1 0V-.4H.1V0Z" fill="#6B4630"/><path d="M-.6-.3L0-1.300L.6-.3ZM-.48-.9L0-1.800L.48-.9ZM-.34-1.450L0-2.150L.34-1.450Z" fill="#2F6E5A"/></g>`;
+ const nuvem=(x,y,s,o)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-1.500 .4A.5.5 0 0 1-1.300-.5A.8.8 0 0 1 .1-.8A.65.65 0 0 1 1.200-.3A.38.38 0 0 1 1.300 .4Z" fill="#fff" opacity="${o||.85}"/>`;
+ /* cada faixa é um pequeno panorama: céu, morros ao longe, chão e monumentos */
+ const CENAS={
+  mar:{ceu:['#7FD3E6','#DDF5EE'],m:['#8CC7B4','#5FAE96'],chao:'#F4DCA0',agua:'#3DAFC9',l:['pao','moai','chichen','liberdade'],v:palma},
+  europa:{ceu:['#9AD0F0','#EAF6E6'],m:['#A9D08E','#83BA6B'],chao:'#6FAE57',l:['eiffel','moinho','coliseu','bigben','pisa'],v:(x,y,s)=>arvore(x,y,s,'#4E9A50')},
+  deserto:{ceu:['#F9B56B','#FFE7BF'],m:['#EBA861','#DD9148'],chao:'#E9BE72',sol:'#FFF1C4',l:['piramides','taj','baoba','petra','cactos'],v:palma},
+  oriente:{ceu:['#C9A7E0','#FFD9DC'],m:['#A9A3D6','#8AA0C4'],chao:'#7DB08A',sol:'#FFF4DE',l:['fuji','pagode','muralha','opera','basilio'],v:pinheiro},
+  mundoA:{ceu:['#8CCBEE','#E9F6E4'],m:['#A9D08E','#83BA6B'],chao:'#6FAE57',l:['eiffel','moinho','coliseu','bigben'],v:(x,y,s)=>arvore(x,y,s,'#4E9A50')},
+  mundoB:{ceu:['#F7B27A','#FFE3D0'],m:['#C99BC0','#B07FA8'],chao:'#DDB26C',sol:'#FFF1C4',l:['taj','fuji','piramides','opera'],v:palma}};
+ let G=null,casa=[0,0],viva=0;
+ /* geometria em rem: fileiras em serpentina, da partida embaixo à chegada no alto */
+ function geo(w,h,n){const F=n<=40?3:5,larg=F===3?5.2:3.7,m=larg/2+1.100,p=(h-2*m)/(F-1),r=p/2,xe=m+r-.2,xd=w-m-r+.2,seg=[];let L=0;
+  for(let i=0;i<F;i++){const y=h-m-i*p,d=i%2?-1:1,a=i===0?m-.4:d>0?xe:xd,b=i===F-1?(d>0?w-m+.4:m-.4):d>0?xd:xe;seg.push({t:0,a,b,y,d,l:Math.abs(b-a),s:L});L+=Math.abs(b-a);if(i<F-1){seg.push({t:1,cx:b,cy:y-r,d,l:Math.PI*r,s:L});L+=Math.PI*r}}
+  const pt=s=>{const g=seg.find(g=>s<=g.s+g.l)||seg[seg.length-1],u=s-g.s;if(!g.t)return[g.a+g.d*u,g.y,g.d>0?0:Math.PI];const f=u/r;return[g.cx+g.d*r*Math.sin(f),g.cy+r*Math.cos(f),g.d>0?-f:Math.PI+f]};
+  const ini=larg*1.35,fim=1.500,u=(L-ini)/(n-1+fim),ini_s=k=>k<1?0:ini+(k-1)*u,fim_s=k=>k<1?ini:k>=n?L:ini+k*u;
+  return{w,h,n,F,larg,m,p,r,L,pt,u,de:ini_s,ate:fim_s,meio:k=>(ini_s(k)+fim_s(k))/2}}
+ const f2=v=>v.toFixed(2);
+ function telha(g,a,b,lg){const q=Math.max(1,Math.ceil((b-a)/.9)),e=[],d=[];for(let i=0;i<=q;i++){const[x,y,t]=g.pt(a+(b-a)*i/q),nx=-Math.sin(t)*lg/2,ny=Math.cos(t)*lg/2;e.push(f2(x+nx)+' '+f2(y+ny));d.unshift(f2(x-nx)+' '+f2(y-ny))}return'M'+e.concat(d).join('L')+'Z'}
+ const COR=['#FFF6DF','#FFCF5C','#F59A86','#9ADBC8','#93BDEB'];
+ function faixa(g,i,nome,vira){const c=CENAS[nome],w=g.w,H=g.p+(i===0||i===g.F-2?g.m:0),lv=g.larg/2,ch=H-lv,base=vira?(i===g.F-2?H-g.m-lv:H-lv):(i===0?H-g.m-lv:H-lv),topo=vira?(i===0?g.m+lv:lv):(i===g.F-2?g.m+lv:lv),alto=base-topo;
+  const id='c'+i,y0=vira?0:0,horiz=base-alto*.3,dir=i%2===0?1:-1; /* dir: lado da curva desta faixa */
+  const livre=dir>0?[6,w-g.m-g.larg/2-.6]:[g.m+g.larg/2+.6,w-1.500],[a,b]=vira?[w-livre[1],w-livre[0]]:livre;
+  const onda=(y,amp,k,cor)=>{let s=`M0 ${f2(H)}V${f2(y)}`;const n=Math.ceil(w/7);for(let j=0;j<n;j++){const x1=(j+1)*w/n;s+=`Q${f2((j+.5)*w/n)} ${f2(y-amp*(1+Math.sin(j*2.3+k)*.6))} ${f2(x1)} ${f2(y)}`}return`<path d="${s}V${f2(H)}Z" fill="${cor}"/>`};
+  const l=c.l,cab=Math.max(2,Math.min(l.length,Math.round((b-a)/(alto*(g.F===3?.8:.92))))),t=Math.min(alto*1.02,(b-a)/cab*.98),pas=(b-a)/cab;let s=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.ceu[0]}"/><stop offset=".8" stop-color="${c.ceu[1]}"/></linearGradient></defs><rect width="${f2(w)}" height="${f2(H)}" fill="url(#${id})"/>`;
+  if(c.sol)s+=`<circle cx="${f2(a+pas*.98)}" cy="${f2(topo+alto*.36)}" r="${f2(alto*.17)}" fill="${c.sol}"/>`;
+  for(let j=0;j<cab;j++)s+=nuvem(a+pas*(j+.95),topo+alto*(.16+(j%2)*.1),alto*.085,.75);
+  s+=onda(horiz,alto*.3,i,c.m[0])+onda(horiz+alto*.1,alto*.17,i+2,c.m[1]);
+  if(c.agua)s+=`<rect y="${f2(horiz+alto*.06)}" width="${f2(w)}" height="${f2(H)}" fill="${c.agua}"/>`+`<path d="M0 ${f2(horiz+alto*.12)}H${f2(w)}" stroke="#fff" stroke-width=".1" stroke-dasharray="2.500 3 1 4" opacity=".7"/>`;
+  s+=`<path d="M0 ${f2(H)}V${f2(base-alto*.1)}Q${f2(w/4)} ${f2(base-alto*.18)} ${f2(w/2)} ${f2(base-alto*.1)}T${f2(w)} ${f2(base-alto*.1)}V${f2(H)}Z" fill="${c.chao}"/>`;
+  for(let j=0;j<=cab;j++){const x=a+pas*j;s+=c.v(f2(x+(j?0:.6)),f2(base-alto*.05),f2(alto*(.13+(j%2)*.03)))}
+  for(let j=0;j<cab;j++)s+=`<g transform="translate(${f2(a+pas*(j+.5)-t/2)} ${f2(base-t*.97)}) scale(${(t/100).toFixed(4)})">${M[l[j]]}</g>`;
+  const y=i===g.F-2?0:g.h-g.m-(i+1)*g.p;
+  return`<g transform="${vira?`translate(${f2(w)} ${f2(y+H)}) rotate(180)`:`translate(0 ${f2(y)})`}">${s}</g>`}
+ function desenhar(){const rem=parseFloat(getComputedStyle(document.documentElement).fontSize),w=$t.offsetWidth/rem,h=$t.offsetHeight/rem;if(!w||!S)return;const n=S.meta;if(G&&G.n===n&&Math.abs(G.w-w)<.05&&Math.abs(G.h-h)<.05){soltos();return}
+  const g=G=geo(w,h,n),q=g.F-1,no=q===2?['mundoA','mundoB']:['mar','europa','deserto','oriente'];let s='';
+  for(let i=0;i<q;i++)s+=faixa(g,i,no[i],i>=q/2);
+  s+=`<path d="${telha(g,0,g.L,g.larg+1.05)}" transform="translate(0 .28)" fill="${N1}" opacity=".35"/><path d="${telha(g,0,g.L,g.larg+1.05)}" fill="#FFF9E8" stroke="#D9A93C" stroke-width=".22" stroke-linejoin="round"/>`;
+  const lb=Math.min(g.u*.56,g.larg*.42,2.150);
+  for(let k=1;k<=n;k++){const[x,y]=g.pt(g.meio(k)),dez=k%10===0&&k<n,fim=k===n;s+=`<path d="${telha(g,g.de(k)+.07,g.ate(k)-.07,g.larg)}" fill="${fim?'#E0A93A':dez?N1:COR[k%5]}"/>`;
+   if(!fim)s+=`<g transform="translate(${f2(x)} ${f2(y)})"><text class="nc" font-size="${f2(lb)}" y="${f2(lb*.35)}" fill="${dez?'#FFD23F':N1}">${k}</text></g>`}
+  {const[x,y]=g.pt(g.de(1)/2);s+=`<path d="${telha(g,.12,g.de(1)-.07,g.larg)}" fill="#1FA65A"/><g transform="translate(${f2(x)} ${f2(y)})"><text class="nc" font-size="${f2(g.larg*.27)}" y="${f2(g.larg*.09)}" fill="#fff">Partida</text></g>`}
+  {const[x,y]=g.pt(g.meio(n)),R=Math.min(g.larg*.78,3.600);s+=`<g transform="translate(${f2(x)} ${f2(y)})"><circle r="${f2(R*.86)}" fill="${N1}" opacity=".3" cy=".2"/><circle r="${f2(R*.86)}" fill="#FFD23F" stroke="#fff" stroke-width=".25"/><circle r="${f2(R*.7)}" fill="none" stroke="#C98F1E" stroke-width=".13"/><g class="nc"><path transform="scale(${f2(R*.05)}) translate(0 -6.500)" d="M-7-7H7V-5H10V-2Q10 3 5 3.500Q3.500 6 1.500 6.500V9H5V11.500H-5V9H-1.500V6.500Q-3.500 6-5 3.500Q-10 3-10-2V-5H-7ZM-7-3H-8.200Q-8 1-6 1.500ZM7-3H8.200Q8 1 6 1.500Z" fill="${N1}"/><text font-size="${f2(R*.24)}" y="${f2(R*.6)}" fill="${N1}">Chegada</text></g></g>`}
+  s+=`<rect x=".2" y=".2" width="${f2(w-.4)}" height="${f2(h-.4)}" fill="none" stroke="#FFF9E8" stroke-width=".4"/>`;
+  $t.querySelector('svg').setAttribute('viewBox',`0 0 ${f2(w)} ${f2(h)}`);$t.querySelector('svg').innerHTML=s;
+  document.getElementById('bMenuT').style.top=(h-g.m-g.p/2-1.600)+'rem';soltos()}
+ function soltos(){peoes();[0,1].forEach(i=>{const e=pe(i);e.innerHTML=corpo(i)});casa=S.p.map(p=>Math.min(S.meta,p.pts));por(0,casa[0]);por(1,casa[1])}
+ const pe=i=>$t.querySelector('.pe'+i);
+ const corpo=i=>`<svg class="cp" viewBox="0 0 60 84"><ellipse cx="30" cy="78" rx="25" ry="6" fill="#0B2338" opacity=".35"/><path d="M8 74Q8 66 15 63Q22 54 23 40H37Q38 54 45 63Q52 66 52 74Q52 79 30 79Q8 79 8 74Z" fill="${CORES[i]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M34 42Q36 55 43 64Q48 68 48 74" fill="none" stroke="#0B2338" stroke-width="3" opacity=".22"/><circle cx="30" cy="25" r="23" fill="${CORES[i]}" stroke="#fff" stroke-width="3"/></svg><div class="cara">${avatarSvg(S.p[i].av,'rgba(255,255,255,.35)')}</div>`;
+ function peoes(){const t=Math.max(3.100,Math.min(4.400,G.larg*.95));$t.style.setProperty('--pt',t+'rem')}
+ /* s é a posição em casas (0 é a partida); aceita frações durante o movimento */
+ function por(i,c,pulo){const k=Math.floor(c),f=c-k,a=G.meio(k),b=G.meio(Math.min(G.n,k+1)),[x,y,t]=G.pt(a+(b-a)*f),junto=Math.abs(casa[0]-casa[1])<1?1:0,d=(i?1:-1)*Math.min(1.500,G.larg*.34)*junto,e=pe(i);
+  e.style.left=(x+Math.cos(t)*d*(k<1?1.2:1)*(Math.abs(Math.cos(t))>.5?1:0))+'rem';e.style.top=(y+(Math.abs(Math.cos(t))>.5?0:d))+'rem';e.style.setProperty('--pu',(pulo||0))}
+ const suave=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+ /* anda casa por casa até a posição nova; cada casa faz um som */
+ async function andar(i,ate,minha){if(!G)return;ate=Math.max(0,Math.min(G.n,ate));const d=Math.sign(ate-casa[i]);const e=pe(i);e.classList.add('anda');const eu=++viva;await espera(350);
+  while(casa[i]!==ate&&minha===sessao&&eu===viva){const de=casa[i],ms=330;await new Promise(ok=>{const t0=performance.now();const q=t=>{if(minha!==sessao||eu!==viva)return ok();const p=Math.max(0,Math.min(1,(t-t0)/ms));por(i,de+d*suave(p),Math.sin(Math.PI*p));if(p<1)requestAnimationFrame(q);else ok()};requestAnimationFrame(q)});
+   if(minha!==sessao||eu!==viva)break;casa[i]=de+d;por(0,casa[0]);por(1,casa[1]);d>0?Som.casa(casa[i]):Som.volta();await espera(70)}
+  e.classList.remove('anda');if(minha===sessao)await espera(500)}
+ return{desenhar,andar,onde:()=>casa.slice(),geo:()=>G}})();
 </script><script>'use strict';
 const TEMPO=15,TEMPO_MAPA=20,VALOR=[5,4,3,2,1],METAS=[30,100,10], // mínimo, máximo e passo da meta de pontos
  $=s=>document.querySelector(s);
@@ -9964,14 +10119,16 @@ const icone=(t,extra)=>`<svg viewBox="0 0 24 24" fill="#fff" ${extra||''}>${TEMA
 
 /* modo mesa: cada painel fica de frente para seu dono e o centro vira para quem deve agir */
 let mesa=!!guarda.ler('gm_mesa'),ator=0;
+let comMapa=false; // no modo mesa o fundo é o tabuleiro; o mapa só aparece quando é preciso achar um país
+function fundo(m){comMapa=m;const b=document.body,on=mesa&&tela==='jogo'&&!m,antes=b.classList.contains('tab');b.classList.toggle('tab',on);if(on&&!antes)Tab.desenhar()}
 function orientar(i){ator=i;document.body.classList.toggle('mesa',mesa);document.body.classList.toggle('virado',mesa&&i===1&&tela==='jogo')}
-function mudarMesa(v){mesa=v;guarda.por('gm_mesa',v?1:null);$('#mesa').checked=v;orientar(ator);if(aoVirarMesa)aoVirarMesa()}
+function mudarMesa(v){mesa=v;guarda.por('gm_mesa',v?1:null);$('#mesa').checked=v;orientar(ator);fundo(comMapa);if(aoVirarMesa)aoVirarMesa()}
 function botoesMusica(){const on=Som.estado().musica;document.querySelectorAll('.bmus').forEach(b=>{b.setAttribute('aria-label',on?'Desligar a música':'Ligar a música');b.classList.toggle('off',!on);b.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor">${TEMAS[4].i}${on?'':'<path d="M3 3L21 21" stroke="#fff" stroke-width="6"/><path d="M3 3L21 21" stroke="#E0344B" stroke-width="3" stroke-linecap="round"/>'}</svg>Música ${on?'ligada':'desligada'}`})}
 document.querySelectorAll('.bmus').forEach(b=>b.onclick=()=>{Som.alternar('m');Som.init();Som.toque();botoesMusica()});
 $('#mesa').onchange=e=>{Som.toque();mudarMesa(e.target.checked)};
-function mostrar(t){tela=t;tirarGanho();orientar(0);Mapa.mudo(null);toque=null;const dv=$('#dica');if(dv)dv.remove();for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
+function mostrar(t){tela=t;document.body.classList.remove('tab');tirarGanho();orientar(0);Mapa.mudo(null);toque=null;const dv=$('#dica');if(dv)dv.remove();for(const s of ['inicio','cadastro','jogo'])$('#'+s).hidden=s!==t;if(t==='jogo')Mapa.medir();if(t==='inicio')fundoInicio()}
 function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),2200)}
-function modal(h){const m=$('#modal');m.classList.toggle('divide',h.includes('class="dupla"'));m.innerHTML=h;m.hidden=!h;aoVirarMesa=null;Hino.parar()}
+function modal(h){const m=$('#modal');m.classList.toggle('divide',h.includes('class="dupla"'));m.classList.toggle('cheia',/class="(dupla|perg gradeb|cx camp)/.test(h));m.innerHTML=h;m.hidden=!h;aoVirarMesa=null;Hino.parar()}
 let aoVirarMesa=null; // redesenha a pergunta se o modo mesa mudar no meio dela
 
 /* ---------- início ---------- */
@@ -10004,33 +10161,41 @@ $('#bComecar').onclick=()=>{Som.toque();const n=cad.map(c=>c.nome.trim());const 
  const js=cad.map((c,i)=>({nome:n[i],av:c.av}));guarda.por('gm_jogadores',js);iniciar(js,$('#repetir').checked)};
 
 /* ---------- partida ---------- */
-function iniciar(js,repetir){S={p:js.map(j=>({nome:j.nome,av:j.av,pts:0,selos:[],st:Array.from({length:9},()=>[0,0])})),vez:sorteia(2),jogados:{},marcados:[],bandeiras:[],capitais:[],hinos:[],meta,rodada:1,repetir:!!repetir};abrirJogo()}
-function abrirJogo(){Som.init();Mapa.mudo(null);festa.parar();Mapa.definirEstado(k=>{const j=S.jogados[k];return j?{cor:j.ok?CORES[j.i]:'#8A9AA6',ok:j.ok}:0});Mapa.destacar(null);modal('');mostrar('jogo');Mapa.atualizar();Mapa.todo();paineis();rodada()}
+function iniciar(js,repetir){S={p:js.map(j=>({nome:j.nome,av:j.av,pts:0,selos:[],st:Array.from({length:9},()=>[0,0])})),vez:sorteia(2),jogados:{},marcados:[],bandeiras:[],capitais:[],hinos:[],viagens:[[],[]],meta,rodada:1,repetir:!!repetir};abrirJogo()}
+function abrirJogo(){Som.init();Mapa.mudo(null);festa.parar();Mapa.definirEstado(k=>{const j=S.jogados[k];return j?{cor:j.ok?CORES[j.i]:'#8A9AA6',ok:j.ok}:0});Mapa.destacar(null);modal('');mostrar('jogo');Mapa.atualizar();Mapa.todo();paineis();fundo(false);if(mesa)Tab.desenhar();rodada()}
 function paineis(novo){[0,1].forEach(i=>{const p=S.p[i],e=$('#painel'+i);e.classList.toggle('vez',S.vez===i);const u=p.selos.slice(-15);
  e.innerHTML=`${av(i)}<div class="nome lil">${nm(i)}</div><div class="etq">Vez de jogar</div><div class="pontos ${novo===i?'bum':''}">${p.pts}<small>de ${S.meta}</small></div><div class="prog"><i style="width:${Math.min(100,p.pts/S.meta*100)}%"></i></div><div class="passaporte" aria-label="Países conquistados">${Array.from({length:15},(_,n)=>u[n]?`<div class="selo ok ${novo===i&&n===u.length-1?'novo':''}" style="--r:${(n*37)%31-15}deg;background-image:url(${urlB(u[n][0])})"><b>${u[n][1]}</b></div>`:'<div class="selo"></div>').join('')}</div>`})}
 const salvar=()=>guarda.por('gm_partida3',S);
 const livres=()=>Object.keys(PAISES).filter(k=>S.repetir||!S.jogados[k]);
 async function rodada(){const minha=++sessao;fecharConf();if(!livres().length){S.jogados={};aviso('Todos os países foram visitados. O mapa foi reaberto!')}
  salvar();paineis();Mapa.destacar(null);Mapa.atualizar();Mapa.ativar(false);
- const v=S.vez;orientar(v);$('#faixa').innerHTML=`Rodada ${S.rodada}: vez de ${nm(v)}`;modal('');mostrarVez(v,`Rodada ${S.rodada}`);await espera(TEMPO_VEZ);if(minha!==sessao)return; /* a bússola só entra depois do cartão */
- const arco=(a,b,c)=>{const p=g=>`${(100+96*Math.sin(g*Math.PI/180)).toFixed(2)} ${(100-96*Math.cos(g*Math.PI/180)).toFixed(2)}`;return `<path d="M100 100L${p(a)}A96 96 0 0 1 ${p(b)}Z" fill="${c}" stroke="#FFF9E8" stroke-width="2.500"/>`};
- modal(`<div class="cx"><h2>Rodada de ${nm(v)}: o que a bússola decide?</h2><div class="bus"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#17324D"/>${arco(-30,30,'#12966B')}${arco(30,90,CORES[1])}${arco(90,150,'#7A4FD0')}${arco(150,210,'#0B7C93')}${arco(210,270,'#E8466A')}${arco(270,330,CORES[0])}<g font-family="Lilita" font-size="12" text-anchor="middle" fill="#fff"><g transform="translate(83 14) scale(1.400)" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g><text x="100" y="60">Mapa</text><path transform="translate(-14 -28)" d="M49 134v30M50 135c8-6 14 5 24 0v15c-10 5-16-6-24 0z" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><text x="47" y="149">Bandeira</text><path transform="translate(14 -28)" d="M139 134l14 8v3h-28v-3zM128 147h4v11h-4zM137 147h4v11h-4zM146 147h4v11h-4zM125 160h28v4h-28z"/><text x="153" y="149">Capital</text><g transform="translate(83 137) scale(1.35)"><path d="M9 18V5l12-2v13" fill="none" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.200"/><circle cx="18" cy="16" r="3.200"/></g><text x="100" y="182">Hino</text></g></svg>${av(0)}${av(1)}<div class="gira" style="transform:rotate(90deg)"><svg viewBox="0 0 200 200" width="100%" height="100%"><path d="M100 22L111 100H89Z" fill="#FFD23F" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><path d="M100 150L111 100H89Z" fill="#fff" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="100" r="9" fill="#17324D"/></svg></div></div><div class="res lil"><button class="bt grande sol" id="bGirar">${nm(v)}, gire a bússola</button></div></div>`);
+ const v=S.vez;orientar(v);fundo(false);$('#faixa').innerHTML=`Rodada ${S.rodada}: vez de ${nm(v)}`;modal('');mostrarVez(v,`Rodada ${S.rodada}`);await espera(TEMPO_VEZ);if(minha!==sessao)return; /* a bússola só entra depois do cartão */
+ const arco=(g,c,h)=>{const p=a=>`${(100+96*Math.sin(a*Math.PI/180)).toFixed(2)} ${(100-96*Math.cos(a*Math.PI/180)).toFixed(2)}`,x=(100+67*Math.sin(g*Math.PI/180)).toFixed(1),y=(100-67*Math.cos(g*Math.PI/180)).toFixed(1);return `<path d="M100 100L${p(g-22.5)}A96 96 0 0 1 ${p(g+22.5)}Z" fill="${c}" stroke="#FFF9E8" stroke-width="2.500"/>${h?`<g transform="translate(${x} ${y})">${h}</g>`:''}`};
+ const uni=mesa?'casas':'pontos',seta=d=>`<path transform="scale(${d} 1)" d="M-13-15H-1V-21L14-10L-1 1V-5H-13Z" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>`;
+ modal(`<div class="cx"><h2>Rodada de ${nm(v)}: o que a bússola decide?</h2><div class="bus"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#17324D"/><g font-family="Lilita" font-size="10.500" text-anchor="middle" fill="#fff">${arco(0,'#12966B','<g transform="translate(-13 -25) scale(1.080)" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g><text y="12">Mapa</text>')}${arco(45,'#1F8A3B',seta(1)+`<text y="12">${mesa?'Avance':'Ganhe'}</text><text y="22">5 ${uni}</text>`)}${arco(90,CORES[1])}${arco(135,'#6A3FC0','<path transform="translate(-139 -155)" d="M139 134l14 8v3h-28v-3zM128 147h4v9h-4zM137 147h4v9h-4zM146 147h4v9h-4zM125 157h28v4h-28z"/><text y="18">Capital</text>')}${arco(180,'#0B7C93','<g transform="translate(-14 -17) scale(1.150)"><path d="M9 18V5l12-2v13" fill="none" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.200"/><circle cx="18" cy="16" r="3.200"/></g><text y="21">Hino</text>')}${arco(225,'#C22F55','<path transform="translate(-61 -156)" d="M49 134v28M50 135c8-6 14 5 24 0v15c-10 5-16-6-24 0z" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><text x="1" y="17" font-size="9.500">Bandeira</text>')}${arco(270,CORES[0])}${arco(315,'#8A2F1B',seta(-1)+`<text y="12">${mesa?'Volte':'Perca'}</text><text y="22">5 ${uni}</text>`)}</g></svg>${av(0)}${av(1)}<div class="gira" style="transform:rotate(112.5deg)"><svg viewBox="0 0 200 200" width="100%" height="100%"><path d="M100 22L111 100H89Z" fill="#FFD23F" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><path d="M100 150L111 100H89Z" fill="#fff" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="100" r="9" fill="#17324D"/></svg></div></div><div class="res lil"><button class="bt grande sol" id="bGirar">${nm(v)}, gire a bússola</button></div></div>`);
  await clique('#bGirar');if(minha!==sessao)return;
- const quem=sorteia(6),alvo=360*5+[300,60,360,240,120,180][quem]+(Math.random()*46-23);$('.res').textContent='';
- await girar($('.gira'),alvo,3200,15,90);if(minha!==sessao)return;Som.tema();
- $('.res').innerHTML=quem>1?['Desafio do mapa!','Desafio da bandeira!','Desafio da capital!','Desafio do hino!'][quem-2]:quem===v?`${nm(v)} escolhe o próprio país!`:`${nm(quem)} escolhe o país!`;
+ const quem=sorteia(8),alvo=360*5+[270,90,360,225,135,180,45,315][quem]+(Math.random()*34-17);$('.res').textContent='';
+ await girar($('.gira'),alvo,3200,15,112.5);if(minha!==sessao)return;Som.tema();
+ $('.res').innerHTML=quem>1?['Desafio do mapa!','Desafio da bandeira!','Desafio da capital!','Desafio do hino!',`${mesa?'Avance':'Ganhe'} 5 ${uni}!`,`${mesa?'Volte':'Perca'} 5 ${uni}!`][quem-2]:quem===v?`${nm(v)} escolhe o próprio país!`:`${nm(quem)} escolhe o país!`;
  await espera(1700);if(minha!==sessao)return;modal('');
- if(quem===2){desafio(v,minha);return}if(quem===5){desafioHino(v,minha);return}if(quem>2){desafioGrade(quem===3,v,minha);return}
+ if(quem>5){viagem(v,quem===6,minha);return}if(quem===2){desafio(v,minha);return}if(quem===5){desafioHino(v,minha);return}if(quem>2){desafioGrade(quem===3,v,minha);return}
  const k=await escolher(quem,v,minha);if(minha!==sessao)return;
  const t=await sortearTema(k,v,minha);if(minha!==sessao)return;
  perguntar(k,t,v,minha)}
 const clique=s=>new Promise(r=>{$(s).addEventListener('click',()=>{Som.toque();r()},{once:true})});
 function girar(el,alvo,ms,passo,ini){ini=ini||0;return new Promise(ok=>{const t0=performance.now();let u=0;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms)),a=ini+(alvo-ini)*(1-Math.pow(1-p,3.200));el.style.transform=`rotate(${a}deg)`;const q=Math.floor(a/passo);if(q!==u){u=q;Som.giro()}if(p<1)requestAnimationFrame(f);else ok()};requestAnimationFrame(f)})}
 
+/* imprevistos de viagem: andam 5 casas para a frente ou para trás e passam a vez */
+function viagem(v,bom,minha){const l=IMPREVISTOS[bom?0:1];S.viagens=S.viagens||[[],[]];const u=S.viagens[bom?0:1];let livre=l.map((_,i)=>i).filter(i=>!u.includes(i));if(!livre.length){u.length=0;livre=l.map((_,i)=>i)}const n=livre[sorteia(livre.length)];u.push(n);
+ const p=S.p[v],antes=p.pts;p.pts=bom?Math.min(S.meta,antes+5):Math.max(0,antes-5);const d=Math.abs(p.pts-antes),venceu=p.pts>=S.meta;S.rodada++;S.vez=1-v;guarda.por('gm_partida3',venceu?null:S);
+ const oque=d===0?(mesa?'Você já está na partida!':'Você ainda não tem pontos!'):mesa?`${bom?'Avance':'Volte'} ${d} casa${d>1?'s':''}${bom?'!':''}`:`${bom?'Ganhe':'Perca'} ${pontos(d)}${bom?'!':''}`,fim=venceu?'Você chegou ao fim da viagem!':bom?`A vez passa para ${nm(1-v)}`:d?'e perca a vez':'Desta vez, só perde a vez';
+ orientar(v);bom?Som.certo():Som.errado();modal(`<div class="cx via ${bom?'boa':'ma'}"><div class="vtop"><svg viewBox="0 0 64 40"><path d="M4 22l10-2 12 1L16 4h7l16 17 16 1c6 .5 6 6 0 6.500l-16 .5L30 38h-6l4-9-14-.500L4 30z" fill="#fff" stroke="#17324D" stroke-width="2.500" stroke-linejoin="round"/></svg><span>${bom?'Boa notícia, viajante!':'Imprevisto na viagem!'}</span></div><div class="vcor">${av(v,bom?1:5)}<p>${l[n]}</p></div><div class="voq">${oque}<small>${fim}</small></div><div class="botoes"><button class="bt grande sol" id="bVia">Continuar</button></div></div>`);
+ clique('#bVia').then(async()=>{if(minha!==sessao)return;modal('');fundo(false);paineis(v);if(mesa)await Tab.andar(v,p.pts,minha);else await espera(900);if(minha!==sessao)return;venceu?final(v):rodada()})}
+
 /* escolha do país */
 let resolvePais=null,conf=null;
 function fecharConf(){const c=$('#confirma');if(c)c.remove();conf=null}
-function escolher(quem,v,minha){orientar(quem);$('#faixa').innerHTML=quem===v?`${nm(v)}, escolha um país no mapa ou na lista`:`${nm(quem)}, escolha um país para ${nm(v)}`;
+function escolher(quem,v,minha){orientar(quem);fundo(true);$('#faixa').innerHTML=quem===v?`${nm(v)}, escolha um país no mapa ou na lista`:`${nm(quem)}, escolha um país para ${nm(v)}`;
  Mapa.ativar(true);return new Promise(r=>{resolvePais=k=>{resolvePais=null;Mapa.ativar(false);fecharConf();r(k)}})}
 function candidato(k){if(!resolvePais)return;if(!S.repetir&&S.jogados[k]){Som.errado();aviso(PAISES[k].n+' já foi jogado');return}
  Som.toque();fecharConf();conf=k;Mapa.destacar(k);const d=document.createElement('div');d.id='confirma';
@@ -10072,7 +10237,7 @@ function tirarGanho(){clearTimeout(tirarGanho.t);const d=$('#ganho');if(d)d.remo
 /* fecha a rodada: soma os pontos, salva e devolve a função do botão Continuar */
 function fechar(g,pts,k,v,minha){const p=S.p[g];if(g>=0){p.pts+=pts;p.selos.push([k,pts]);mostrarGanho(g,pts);Som.certo();festa.soltar(70)}else{mostrarGanho(-1,0);Som.errado()}
  const venceu=g>=0&&p.pts>=S.meta;S.rodada++;S.vez=1-v;guarda.por('gm_partida3',venceu?null:S);
- return{venceu,async seguir(){tirarGanho();Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
+ return{venceu,async seguir(){tirarGanho();Som.toque();Som.baixar(false);modal('');fecharConf();toque=null;Mapa.mudo(null);Mapa.ativar(false);Mapa.destacar(null);$('#faixa').textContent='';paineis(g);if(g>=0)Som.carimbo();Mapa.todo();fundo(false);if(mesa&&g>=0)await Tab.andar(g,p.pts,minha);else await espera(g>=0?1300:700);if(minha!==sessao)return;venceu?final(g):rodada()}}}
 
 /* toca o trecho do hino com um som de metais sintetizado; contexto próprio para poder pausar junto com o jogo */
 const Hino=(()=>{let A=null,saida,vivo=null;const avisar=()=>document.querySelectorAll('.ouvir').forEach(b=>{b.classList.toggle('tocando',!!vivo);b.lastChild.textContent=vivo?'Parar':'Ouvir'});
@@ -10134,7 +10299,7 @@ function dicaMapa(k,alvo){if(continenteDe(k)!==continenteDe(alvo))return{t:'Voc�
 
 /* desafio do mapa: achar um país sorteado no mapa sem nomes, 5 chances alternadas */
 async function desafio(v,minha){let l=Object.keys(MUNDO).filter(k=>MUNDO[k][4]&&!S.marcados.includes(k));if(!l.length){S.marcados=[];l=Object.keys(MUNDO).filter(k=>MUNDO[k][4])}
- const alvo=l[sorteia(l.length)],nome=MUNDO[alvo][0],marcas={},rotulos=[];S.marcados.push(alvo);orientar(v);let dica=null;Mapa.mudo(marcas,rotulos);Mapa.todo();$('#faixa').textContent='';
+ const alvo=l[sorteia(l.length)],nome=MUNDO[alvo][0],marcas={},rotulos=[];S.marcados.push(alvo);orientar(v);fundo(true);let dica=null;Mapa.mudo(marcas,rotulos);Mapa.todo();$('#faixa').textContent='';
  modal(`<div class="cx"><h2>Desafio do mapa</h2><p>Encontre e marque este país:</p><div class="alvo lil">${nome}</div><p>São 5 chances alternadas, valendo 5, 4, 3, 2 e 1 ponto.<br>Cada tentativa dura ${TEMPO_MAPA} segundos, e cada erro rende uma dica.<br>Arraste o mapa e use dois dedos para aproximar.</p><div class="botoes"><button class="bt grande sol" id="bVai">${nm(v)} começa</button></div></div>`);
  await clique('#bVai');if(minha!==sessao)return;modal('');Som.baixar(true);let tent=0,quem=v,trava=true,rel=null;
  /* a dica fica na tela até o próximo erro ou o fim do desafio; menor durante a vez seguinte */
@@ -10193,11 +10358,11 @@ function abrirMenu(){if(tela!=='jogo'||!$('#menu').hidden)return;if(cron)cron.pa
  $('#mMesa').onclick=()=>{Som.toque();mudarMesa(!mesa);$('#menu').hidden=true;abrirMenu()};
  $('#mReg').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true;abrirMenu()})};$('#mVolta').onclick=()=>{Som.toque();fecharMenu()};
  $('#mSair').onclick=()=>{Som.toque();sessao++;cron=null;resolvePais=null;Som.baixar(false);fecharConf();modal('');$('#menu').hidden=true;mostrar('inicio')}}
-function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, ou sorteia um desafio: mapa, bandeira, capital ou hino.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa (com dicas a cada erro e ${TEMPO_MAPA} segundos por tentativa) ou achar sua bandeira ou capital entre 10 opções. No hino, ouçam a música e descubram o país entre 5.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>Com o tablet deitado na mesa, sentem-se frente a frente e liguem o modo mesa: a tela vira para quem deve jogar e, nas perguntas, se divide em duas, uma para cada lado.</li></ol><p class="cred">Hinos: arranjos MIDI de Maicarons, “National Anthems of the World”, adaptados (CC BY 4.0). Suíça e Croácia: Rabanus Flavus, Wikimedia Commons.</p><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
+function regras(ao){$('#menu').innerHTML=`<div class="cx"><h2>Como jogar</h2><ol class="regras"><li>Na sua vez, gire a bússola. Ela decide quem escolhe o país da pergunta, você ou o adversário, sorteia um desafio (mapa, bandeira, capital ou hino) ou traz um imprevisto de viagem: ande 5 para a frente ou para trás e passe a vez.</li><li>Escolhido o país, gire a roleta para descobrir o tema. A pergunta tem 5 alternativas e ${TEMPO} segundos por tentativa.</li><li>Quem erra ou deixa o tempo acabar passa a vez ao outro. O acerto vale 5 pontos na primeira tentativa, depois 4, 3, 2 e 1.</li><li>Nos desafios, o jogo sorteia um país. Os dois alternam 5 chances, com os mesmos pontos, para marcá-lo no mapa (com dicas a cada erro e ${TEMPO_MAPA} segundos por tentativa) ou achar sua bandeira ou capital entre 10 opções. No hino, ouçam a música e descubram o país entre 5.</li><li>Vence quem atingir primeiro a meta escolhida no início, entre 30 e 100 pontos.</li><li>No modo mesa, o tablet fica deitado entre os dois e vira um tabuleiro, com uma casa para cada ponto da meta. Os peões andam conforme os pontos, e a tela se volta para quem deve jogar.</li></ol><p class="cred">Hinos: arranjos MIDI de Maicarons, “National Anthems of the World”, adaptados (CC BY 4.0). Suíça e Croácia: Rabanus Flavus, Wikimedia Commons.</p><div class="botoes"><button class="bt grande sol" id="rOk">Entendi</button></div></div>`;$('#menu').hidden=false;$('#rOk').onclick=()=>{Som.toque();ao()}}
 
 $('#bJogar').onclick=()=>{Som.toque();abrirCadastro()};$('#bVoltarIni').onclick=()=>{Som.toque();mostrar('inicio')};
 $('#bContinuar').onclick=()=>{Som.toque();S=guarda.ler('gm_partida3');if(S){S.bandeiras=S.bandeiras||[];S.capitais=S.capitais||[];S.hinos=S.hinos||[];S.p.forEach(p=>{while(p.st.length<9)p.st.push([0,0])});abrirJogo()}};
-$('#bRegras').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true})};$('#bMenu').onclick=()=>{Som.toque();abrirMenu()};
+$('#bRegras').onclick=()=>{Som.toque();regras(()=>{$('#menu').hidden=true})};$('#bMenu').onclick=$('#bMenuT').onclick=()=>{Som.toque();abrirMenu()};
 $('#chips').innerHTML=`<button data-c="">Mundo</button>`+Object.keys(CONT).map(c=>`<button data-c="${c}" style="--k:${CONT[c].c}"><i></i>${CONT[c].n}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;Som.voo();b.dataset.c?Mapa.irCont(b.dataset.c):Mapa.todo()};
 $('#zoom').onclick=e=>{const b=e.target.closest('button');if(b){Som.toque();Mapa.zoom(+b.dataset.z)}};
@@ -10216,7 +10381,7 @@ const toqueTela=matchMedia('(pointer:coarse)');
 const giravel=()=>toqueTela.matches||/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent)||(navigator.maxTouchPoints>0&&screen.height>screen.width);
 function ajustarTela(){const f=document.activeElement;if(f&&f.tagName==='INPUT'&&f.type!=='checkbox')return; // teclado aberto muda a altura
  const w=innerWidth,h=innerHeight,pe=h>w,d=pe&&giravel(),c=pe&&!d,b=document.body,r=document.documentElement;b.classList.toggle('deitado',d);b.classList.toggle('faixa',c);r.classList.toggle('empe',d);
- b.style.width=d?h+'px':c?w+'px':'';b.style.height=d?w+'px':c?w*.625+'px':'';if(tela==='jogo')Mapa.medir()}
+ b.style.width=d?h+'px':c?w+'px':'';b.style.height=d?w+'px':c?w*.625+'px':'';if(tela==='jogo'){Mapa.medir();if(b.classList.contains('tab'))Tab.desenhar()}}
 addEventListener('resize',ajustarTela);addEventListener('orientationchange',()=>{ajustarTela();setTimeout(ajustarTela,250);setTimeout(ajustarTela,800)});document.addEventListener('focusout',()=>setTimeout(ajustarTela,300));
 document.addEventListener('fullscreenchange',()=>setTimeout(ajustarTela,300));if(toqueTela.addEventListener)toqueTela.addEventListener('change',ajustarTela);
 /* tela cheia permite travar o giro de verdade; tenta no primeiro toque e sempre que o aparelho estiver em pé */
