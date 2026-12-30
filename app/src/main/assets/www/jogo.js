@@ -23,7 +23,7 @@ let mesa=!!guarda.ler('gm_mesa'),ator=0;
 let comMapa=false; // no modo mesa o fundo é o tabuleiro; o mapa só aparece quando é preciso achar um país
 function fundo(m){comMapa=m;const b=document.body,on=mesa&&tela==='jogo'&&!m,antes=b.classList.contains('tab');b.classList.toggle('tab',on);if(on&&!antes)Tab.desenhar()}
 function orientar(i){ator=i;document.body.classList.toggle('mesa',mesa);document.body.classList.toggle('virado',mesa&&i===1&&tela==='jogo')}
-function mudarMesa(v){mesa=v;guarda.por('gm_mesa',v?1:null);$('#mesa').checked=v;orientar(ator);fundo(comMapa);if(aoVirarMesa)aoVirarMesa()}
+function mudarMesa(v){mesa=v;guarda.por('gm_mesa',v?1:null);$('#mesa').checked=v;orientar(ator);if(v&&S&&tela==='jogo')Tab.arrumar();fundo(comMapa);if(aoVirarMesa)aoVirarMesa()}
 function botoesMusica(){const on=Som.estado().musica;document.querySelectorAll('.bmus').forEach(b=>{b.setAttribute('aria-label',on?'Desligar a música':'Ligar a música');b.classList.toggle('off',!on);b.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor">${TEMAS[4].i}${on?'':'<path d="M3 3L21 21" stroke="#fff" stroke-width="6"/><path d="M3 3L21 21" stroke="#E0344B" stroke-width="3" stroke-linecap="round"/>'}</svg>Música ${on?'ligada':'desligada'}`})}
 document.querySelectorAll('.bmus').forEach(b=>b.onclick=()=>{Som.alternar('m');Som.init();Som.toque();botoesMusica()});
 $('#mesa').onchange=e=>{Som.toque();mudarMesa(e.target.checked)};
@@ -63,7 +63,7 @@ $('#bComecar').onclick=()=>{Som.toque();const n=cad.map(c=>c.nome.trim());const 
 
 /* ---------- partida ---------- */
 function iniciar(js,repetir){S={p:js.map(j=>({nome:j.nome,av:j.av,pts:0,selos:[],st:Array.from({length:9},()=>[0,0])})),vez:sorteia(2),jogados:{},marcados:[],bandeiras:[],capitais:[],hinos:[],viagens:[[],[]],meta,rodada:1,repetir:!!repetir};abrirJogo()}
-function abrirJogo(){Som.init();Mapa.mudo(null);festa.parar();Mapa.definirEstado(k=>{const j=S.jogados[k];return j?{cor:j.ok?CORES[j.i]:'#8A9AA6',ok:j.ok}:0});Mapa.destacar(null);modal('');mostrar('jogo');Mapa.atualizar();Mapa.todo();paineis();fundo(false);if(mesa)Tab.desenhar();rodada()}
+function abrirJogo(){Som.init();Mapa.mudo(null);festa.parar();Mapa.definirEstado(k=>{const j=S.jogados[k];return j?{cor:j.ok?CORES[j.i]:'#8A9AA6',ok:j.ok}:0});Mapa.destacar(null);modal('');mostrar('jogo');Mapa.atualizar();Mapa.todo();paineis();Tab.arrumar();fundo(false);rodada()}
 function paineis(novo){[0,1].forEach(i=>{const p=S.p[i],e=$('#painel'+i);e.classList.toggle('vez',S.vez===i);const u=p.selos.slice(-15);
  e.innerHTML=`${av(i)}<div class="nome lil">${nm(i)}</div><div class="etq">Vez de jogar</div><div class="pontos ${novo===i?'bum':''}">${p.pts}<small>de ${S.meta}</small></div><div class="prog"><i style="width:${Math.min(100,p.pts/S.meta*100)}%"></i></div><div class="passaporte" aria-label="Países conquistados">${Array.from({length:15},(_,n)=>u[n]?`<div class="selo ok ${novo===i&&n===u.length-1?'novo':''}" style="--r:${(n*37)%31-15}deg;background-image:url(${urlB(u[n][0])})"><b>${u[n][1]}</b></div>`:'<div class="selo"></div>').join('')}</div>`})}
 const salvar=()=>guarda.por('gm_partida3',S);

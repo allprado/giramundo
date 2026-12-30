@@ -197,7 +197,7 @@ body.faixa{position:fixed;left:0;top:50%;transform:translateY(-50%)}
 .tab #tabuleiro{opacity:1;visibility:visible}.tb{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nc{font-family:Lilita;text-anchor:middle;transform-origin:0 0;transition:transform .5s cubic-bezier(.4,0,.2,1)}.virado .nc{transform:rotate(180deg)}
 .pe{position:absolute;width:0;height:0;z-index:1;--pu:0}.pe1{transform:rotate(180deg)}.pe.anda{z-index:2}
-.pe .cp,.pe .cara{position:absolute;left:calc(var(--pt)*-.5);width:var(--pt);transform:translateY(calc(var(--pu)*var(--pt)*-.55)) scale(calc(1 + var(--pu)*.14))}
+.pe .cp,.pe .cara{position:absolute;left:calc(var(--pt)*-.5);width:var(--pt);transform:translateY(calc(var(--pu)*var(--pt)*-.95)) scale(calc(1 + var(--pu)*.18))}
 .pe .cp{height:calc(var(--pt)*1.4);top:calc(var(--pt)*-1.05);filter:drop-shadow(0 .15rem .15rem rgba(9,45,70,.35))}
 .pe .cara{height:calc(var(--pt)*1.4);top:calc(var(--pt)*-1.05)}.pe .cara .av{position:absolute;left:17%;top:5.5%;width:66%;height:auto}
 .bmt{display:none;position:fixed;left:13.4rem;z-index:6;border:.18rem solid var(--tinta)}.tab .bmt{display:block}.tab #modal.cheia~.bmt{display:none}.tab #centro{visibility:hidden}

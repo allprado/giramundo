@@ -73,7 +73,9 @@ const Tab=(()=>{
   s+=`<rect x=".2" y=".2" width="${f2(w-.4)}" height="${f2(h-.4)}" fill="none" stroke="#FFF9E8" stroke-width=".4"/>`;
   $t.querySelector('svg').setAttribute('viewBox',`0 0 ${f2(w)} ${f2(h)}`);$t.querySelector('svg').innerHTML=s;
   document.getElementById('bMenuT').style.top=(h-g.m-g.p/2-1.600)+'rem';soltos()}
- function soltos(){peoes();[0,1].forEach(i=>{const e=pe(i);e.innerHTML=corpo(i)});casa=S.p.map(p=>Math.min(S.meta,p.pts));por(0,casa[0]);por(1,casa[1])}
+ function soltos(){peoes();[0,1].forEach(i=>{const e=pe(i);e.innerHTML=corpo(i)});casa=casa.map(c=>Math.min(S.meta,c));por(0,casa[0]);por(1,casa[1])}
+ /* põe os peões direto no placar atual: só ao abrir a partida ou ligar o modo mesa; nos outros casos eles andam */
+ function arrumar(){viva++;casa=S.p.map(p=>Math.min(S.meta,p.pts));desenhar()}
  const pe=i=>$t.querySelector('.pe'+i);
  const corpo=i=>`<svg class="cp" viewBox="0 0 60 84"><ellipse cx="30" cy="78" rx="25" ry="6" fill="#0B2338" opacity=".35"/><path d="M8 74Q8 66 15 63Q22 54 23 40H37Q38 54 45 63Q52 66 52 74Q52 79 30 79Q8 79 8 74Z" fill="${CORES[i]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M34 42Q36 55 43 64Q48 68 48 74" fill="none" stroke="#0B2338" stroke-width="3" opacity=".22"/><circle cx="30" cy="25" r="23" fill="${CORES[i]}" stroke="#fff" stroke-width="3"/></svg><div class="cara">${avatarSvg(S.p[i].av,'rgba(255,255,255,.35)')}</div>`;
  function peoes(){const t=Math.max(3.100,Math.min(4.400,G.larg*.95));$t.style.setProperty('--pt',t+'rem')}
@@ -82,8 +84,8 @@ const Tab=(()=>{
   e.style.left=(x+Math.cos(t)*d*(k<1?1.2:1)*(Math.abs(Math.cos(t))>.5?1:0))+'rem';e.style.top=(y+(Math.abs(Math.cos(t))>.5?0:d))+'rem';e.style.setProperty('--pu',(pulo||0))}
  const suave=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
  /* anda casa por casa até a posição nova; cada casa faz um som */
- async function andar(i,ate,minha){if(!G)return;ate=Math.max(0,Math.min(G.n,ate));const d=Math.sign(ate-casa[i]);const e=pe(i);e.classList.add('anda');const eu=++viva;await espera(350);
-  while(casa[i]!==ate&&minha===sessao&&eu===viva){const de=casa[i],ms=330;await new Promise(ok=>{const t0=performance.now();const q=t=>{if(minha!==sessao||eu!==viva)return ok();const p=Math.max(0,Math.min(1,(t-t0)/ms));por(i,de+d*suave(p),Math.sin(Math.PI*p));if(p<1)requestAnimationFrame(q);else ok()};requestAnimationFrame(q)});
-   if(minha!==sessao||eu!==viva)break;casa[i]=de+d;por(0,casa[0]);por(1,casa[1]);d>0?Som.casa(casa[i]):Som.volta();await espera(70)}
+ async function andar(i,ate,minha){if(!G)return;ate=Math.max(0,Math.min(G.n,ate));const d=Math.sign(ate-casa[i]);const e=pe(i);e.classList.add('anda');const eu=++viva;await espera(450);
+  while(casa[i]!==ate&&minha===sessao&&eu===viva){const de=casa[i],ms=420;await new Promise(ok=>{const t0=performance.now();const q=t=>{if(minha!==sessao||eu!==viva)return ok();const p=Math.max(0,Math.min(1,(t-t0)/ms));por(i,de+d*suave(p),Math.sin(Math.PI*p));if(p<1)requestAnimationFrame(q);else ok()};requestAnimationFrame(q)});
+   if(minha!==sessao||eu!==viva)break;casa[i]=de+d;por(0,casa[0]);por(1,casa[1]);d>0?Som.casa(casa[i]):Som.volta();await espera(110)}
   e.classList.remove('anda');if(minha===sessao)await espera(500)}
- return{desenhar,andar,onde:()=>casa.slice(),geo:()=>G}})();
+ return{desenhar,arrumar,andar,onde:()=>casa.slice(),geo:()=>G}})();
