@@ -23,7 +23,7 @@ const IMPREVISTOS=[[
 ],[
 'Você ficou retido na alfândega! O queijo da vovó não podia entrar no país.',
 'Sua mala foi parar em outro continente. Volte para buscá-la!',
-'Você dormiu no trem e só acordou cinco estações depois!',
+'Você dormiu no trem e só acordou várias estações depois!',
 'Você trocou o portão de embarque e quase foi para a Groenlândia!',
 'Um macaco levou seu passaporte e subiu na árvore mais alta!',
 'O despertador ficou no fuso horário errado, e o avião partiu sem você!',
