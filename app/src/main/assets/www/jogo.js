@@ -12,7 +12,7 @@ const esq=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const guarda={ler(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},por(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const espera=ms=>new Promise(r=>setTimeout(r,ms)),sorteia=n=>Math.floor(Math.random()*n);
 function embaralha(a){for(let i=a.length-1;i>0;i--){const j=sorteia(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-let S=null,sessao=0,usadas=guarda.ler('gm_usadas')||{},cron=null,tela='inicio';
+let S=null,sessao=0,usadas=guarda.ler('gm_usadas2')||{},cron=null,tela='inicio';
 const av=(i,cara)=>avatarSvg(S.p[i].av,'rgba(255,255,255,.35)',cara),nm=i=>esq(S.p[i].nome);
 const urlB=k=>window.FLAGS?FLAGS[k]:`flags/${k}.webp`,bandeira=k=>`style="background-image:url(${urlB(k)})"`;
 const pontos=n=>n+(n===1?' ponto':' pontos');
@@ -153,7 +153,7 @@ const Hino=(()=>{let A=null,saida,vivo=null;const avisar=()=>document.querySelec
  return{tocar,parar,pausar(p){if(A)p?A.suspend():A.resume()},ativo:()=>!!vivo}})();
 
 /* pergunta: até 5 tentativas alternadas, valendo 5, 4, 3, 2 e 1 */
-function sacar(k,t){const id=k+t,b=PERGUNTAS[k][t];let u=usadas[id]||[];if(u.length>=b.length)u=u.slice(-1);const l=b.map((_,i)=>i).filter(i=>!u.includes(i)),f=l.filter(i=>b[i][6]),m=l.filter(i=>!b[i][6]),q=f.length&&(!m.length||Math.random()<1/3)?f:m,i=q[sorteia(q.length)];u.push(i);usadas[id]=u;guarda.por('gm_usadas',usadas);return b[i]}
+function sacar(k,t){const id=k+t,b=PERGUNTAS[k][t];let u=usadas[id]||[];if(u.length>=b.length)u=u.slice(-1);const l=b.map((_,i)=>i).filter(i=>!u.includes(i)),f=l.filter(i=>b[i][6]),m=l.filter(i=>!b[i][6]),q=f.length&&(!m.length||Math.random()<1/3)?f:m,i=q[sorteia(q.length)];u.push(i);usadas[id]=u;guarda.por('gm_usadas2',usadas);return b[i]}
 /* a tela tem dois lados iguais: no modo mesa cada jogador lê o seu, e só o da vez aceita toque; fora dele, só o primeiro aparece */
 function perguntar(k,t,v,minha){const q=sacar(k,t);quiz({k,v,minha,cat:t,cor:TEMAS[t].c,enun:esq(q[0]),f:q[0].length>95?2.3:q[0].length>65?2.6:3,certa:q[1],erradas:q.slice(2,6),marca:true,
  sub:()=>`${TEMAS[t].n}, ${PAISES[k].n}. Nível ${q[6]?'fácil':'médio ou difícil'}`,band:()=>true})}
