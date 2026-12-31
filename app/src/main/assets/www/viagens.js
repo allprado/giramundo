@@ -1,4 +1,4 @@
-/* justificativas dos imprevistos de viagem: [avance, volte] */
+/* justificativas dos imprevistos de viagem: [avance, perca a vez] */
 const IMPREVISTOS=[[
 'Você ganhou milhas do seu cartão de crédito!',
 'A companhia aérea trocou seu assento por um na primeira classe!',
@@ -22,7 +22,7 @@ const IMPREVISTOS=[[
 'Os golfinhos guiaram seu barco até o porto!'
 ],[
 'Você ficou retido na alfândega! O queijo da vovó não podia entrar no país.',
-'Sua mala foi parar em outro continente. Volte para buscá-la!',
+'Sua mala foi parar em outro continente. Agora é esperar por ela!',
 'Você dormiu no trem e só acordou várias estações depois!',
 'Você trocou o portão de embarque e quase foi para a Groenlândia!',
 'Um macaco levou seu passaporte e subiu na árvore mais alta!',
@@ -37,7 +37,7 @@ const IMPREVISTOS=[[
 'Uma gaivota roubou seu sanduíche e o mapa junto!',
 'Você pediu informação em mímica e foi mandado para o lado contrário!',
 'O barco ficou preso na maré baixa. Agora só amanhã!',
-'Seu passaporte venceu ontem! Volte para renovar.',
+'Seu passaporte venceu ontem! Agora é esperar pelo novo.',
 'Você comprou tantas lembrancinhas que a mala não fechou mais!',
 'Um rebanho de ovelhas ocupou a estrada, e nenhuma tinha pressa!',
 'Você entrou na fila errada e esperou três horas pela roda-gigante das crianças!'
