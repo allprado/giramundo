@@ -3,7 +3,7 @@ const CONT={EU:{n:'Europa',c:'#9B5DE5',v:[1035,215,4.300]},AM:{n:'América',c:'#
 const W=2000,H=1020;
 const Mapa=(()=>{
  const cv=document.getElementById('mapa'),g=cv.getContext('2d'),box=document.getElementById('mapaBox');
- const esfera=new Path2D(ESFERA),grade=new Path2D(GRADE);
+ const esfera=new Path2D(ESFERA),grade=new Path2D(GRADE),gelo=new Path2D(ANTARTICA); // a Antártica é só desenho: não entra nas listas nem recebe toque
  const terra=new Path2D(),paises={},todos={};
  for(const [k,d] of MAPA){todos[k]=new Path2D(d);if(PAISES[k])paises[k]=todos[k];else terra.addPath(todos[k])}
  const ordemPinos=Object.keys(PAISES).sort((a,b)=>(MUNDO[b]?MUNDO[b][3]:0)-(MUNDO[a]?MUNDO[a][3]:0));
@@ -15,7 +15,9 @@ const Mapa=(()=>{
  const esc=()=>vw/W*1.0*z;
  function pintar(q,f){f=f||1;
   q.fillStyle='#38C1DC';q.fill(esfera);q.strokeStyle='rgba(255,255,255,.28)';q.lineWidth=1.200*f;q.stroke(grade);
-  q.lineJoin='round';q.strokeStyle='rgba(9,92,120,.35)';q.lineWidth=5*f;q.stroke(terra);for(const k in paises)q.stroke(paises[k]);
+  q.lineJoin='round';q.save();q.clip(esfera);q.strokeStyle='rgba(9,92,120,.35)';q.lineWidth=5*f;q.stroke(gelo);q.fillStyle='#F7FCFF';q.fill(gelo);q.strokeStyle='#A9CFE0';q.lineWidth=1.100*f;q.stroke(gelo);q.restore();
+  q.fillStyle='#5E93AC';q.font='34px Lilita, Nunito, sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('Antártica',1040,972);
+  q.strokeStyle='rgba(9,92,120,.35)';q.lineWidth=5*f;q.stroke(terra);for(const k in paises)q.stroke(paises[k]);
   if(marcas){for(const k in todos){q.fillStyle=marcas[k]||'#FFE08A';q.fill(todos[k]);q.strokeStyle='#A9791F';q.lineWidth=1.100*f;q.stroke(todos[k])}return}
   q.fillStyle='#F4EBD0';q.fill(terra);q.strokeStyle='#CDBE94';q.lineWidth=.8*f;q.stroke(terra);
   for(const k in paises){const e=estado(k);q.fillStyle=e?'#F4EBD0':CONT[PAISES[k].o].c;q.fill(paises[k]);q.strokeStyle=e?'#CDBE94':'#fff';q.lineWidth=(e?.8:1.300)*f;q.stroke(paises[k])}
